@@ -1,27 +1,16 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useId, useRef, useState } from 'react'
 import Link from 'next/link'
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import { Menu, Search, X } from 'lucide-react'
-import { mainHeader, categoryNav } from '@/data/nav'
+import { ChevronDown, Menu, Search, X } from 'lucide-react'
+import { headerCities, headerMenus, mainHeader } from '@/data/nav'
 import { cn } from '@/lib/utils'
-import { EASE_REVEAL, useScrollState } from './useScrollState'
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from '@/components/ui/accordion'
+import MegaMenu from './MegaMenu'
+import { useScrollState } from './useScrollState'
 
 function LeafMark({ className }: { className?: string }) {
   return (
-    <svg
-      viewBox="0 0 28 28"
-      className={className}
-      aria-hidden
-      fill="none"
-    >
+    <svg viewBox="0 0 28 28" className={className} aria-hidden="true" fill="none">
       {/* Brief §7.0 — on the first visit per session the seedling draws itself
           here (stem, then leaf outline, then fill; ≤900ms). Pure CSS keyed off
           html[data-intro], set by an inline script before first paint, so the
@@ -49,231 +38,471 @@ function LeafMark({ className }: { className?: string }) {
   )
 }
 
+/** Native select styled as a chip. Zero JS, fully keyboard- and screen-reader-native. */
+function CitySelect({ form, tone, className }: { form?: string; tone: 'light' | 'dark'; className?: string }) {
+  const id = useId()
+  return (
+    <div className={cn('relative', className)}>
+      <label htmlFor={id} className="sr-only">
+        {mainHeader.cityLabel}
+      </label>
+      <select
+        id={id}
+        name="city"
+        form={form}
+        defaultValue={headerCities[0]}
+        className={cn(
+          'h-10 cursor-pointer appearance-none rounded-full border bg-transparent py-0 pr-8 pl-4 text-sm font-semibold transition-colors duration-300',
+          tone === 'dark'
+            ? 'border-white/35 text-white hover:border-white/70 [&>option]:text-ink'
+            : 'border-input-border text-ink hover:border-soil'
+        )}
+      >
+        {headerCities.map((c) => (
+          <option key={c} value={c}>
+            {c}
+          </option>
+        ))}
+      </select>
+      <ChevronDown
+        className="pointer-events-none absolute top-1/2 right-3 h-3.5 w-3.5 -translate-y-1/2 opacity-80"
+        aria-hidden="true"
+      />
+    </div>
+  )
+}
+
 interface HeaderProps {
-  /** 'transparent' = over a dark hero at top (home); 'solid' = always solid (stub pages) */
+  /** 'transparent' = over the dark hero at the top (home); 'solid' = always solid (inner pages) */
   variant?: 'transparent' | 'solid'
 }
 
+/**
+ * Brief §7.1. Transparent with white text over the hero, then a 64px frosted
+ * glass bar with ink text. Hides on scroll down, returns on scroll up.
+ *   ≥1400px   six menus, city + search field, Login, primary CTA
+ *             (brief says 1280; the six menus + field need ~1300px of row, so
+ *             the field collapses to an icon up to 1399px instead)
+ *   1024–1399 search becomes an icon, city becomes a chip
+ *   <1024px   everything moves into a full-screen menu
+ * No framer-motion: every transition here is CSS.
+ */
 export default function Header({ variant = 'transparent' }: HeaderProps) {
   const { scrolled, hidden } = useScrollState()
-  const reduced = useReducedMotion()
-  const [menuOpen, setMenuOpen] = useState(false)
+  const [openId, setOpenId] = useState<string | null>(null)
+  const [searchOpen, setSearchOpen] = useState(false)
+  const [mobileOpen, setMobileOpen] = useState(false)
 
-  const isSolid = variant === 'solid' || scrolled
+  const headerRef = useRef<HTMLElement>(null)
+  const panelRef = useRef<HTMLDivElement>(null)
+  const triggerRefs = useRef<(HTMLButtonElement | null)[]>([])
+  const dialogRef = useRef<HTMLDialogElement>(null)
+  const openTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
 
+  const uid = useId()
+  const searchFormId = `${uid}-search`
+  const solid = variant === 'solid' || scrolled || openId !== null || searchOpen
+  const tone = solid ? 'light' : 'dark'
+  const openMenu = headerMenus.find((m) => m.id === openId) ?? null
+
+  const clearTimers = () => {
+    if (openTimer.current) clearTimeout(openTimer.current)
+    if (closeTimer.current) clearTimeout(closeTimer.current)
+  }
+
+  const close = useCallback(() => {
+    if (openTimer.current) clearTimeout(openTimer.current)
+    if (closeTimer.current) clearTimeout(closeTimer.current)
+    setOpenId(null)
+  }, [])
+
+  /* Click outside / Escape anywhere closes the panel or the search */
   useEffect(() => {
-    document.body.style.overflow = menuOpen ? 'hidden' : ''
-    return () => {
-      document.body.style.overflow = ''
+    if (!openId && !searchOpen) return
+    const onPointer = (e: PointerEvent) => {
+      if (!headerRef.current?.contains(e.target as Node)) {
+        close()
+        setSearchOpen(false)
+      }
     }
-  }, [menuOpen])
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return
+      if (openId) {
+        const i = headerMenus.findIndex((m) => m.id === openId)
+        close()
+        triggerRefs.current[i]?.focus()
+      }
+      setSearchOpen(false)
+    }
+    document.addEventListener('pointerdown', onPointer)
+    document.addEventListener('keydown', onKey)
+    return () => {
+      document.removeEventListener('pointerdown', onPointer)
+      document.removeEventListener('keydown', onKey)
+    }
+  }, [openId, searchOpen, close])
+
+  /* Close any open panel when the bar hides on scroll — adjusted during render */
+  const [prevHidden, setPrevHidden] = useState(hidden)
+  if (prevHidden !== hidden) {
+    setPrevHidden(hidden)
+    if (hidden && openId) setOpenId(null)
+  }
+
+  /* Hover intent: 80ms to open, 160ms grace to close */
+  const hoverOpen = (id: string) => {
+    clearTimers()
+    openTimer.current = setTimeout(() => setOpenId(id), openId ? 0 : 80)
+  }
+  const hoverClose = () => {
+    clearTimers()
+    closeTimer.current = setTimeout(() => setOpenId(null), 160)
+  }
+
+  const focusFirstLink = () =>
+    requestAnimationFrame(() => panelRef.current?.querySelector<HTMLElement>('[data-mega-link]')?.focus())
+
+  /* Brief §7.1 — menus work by keyboard: ←/→ between menus, ↓ into a menu, Esc out */
+  const onTriggerKey = (e: React.KeyboardEvent<HTMLButtonElement>, i: number) => {
+    const n = headerMenus.length
+    const move = (to: number) => {
+      const j = (to + n) % n
+      triggerRefs.current[j]?.focus()
+      if (openId) setOpenId(headerMenus[j].id)
+    }
+    switch (e.key) {
+      case 'ArrowRight':
+        e.preventDefault()
+        move(i + 1)
+        break
+      case 'ArrowLeft':
+        e.preventDefault()
+        move(i - 1)
+        break
+      case 'Home':
+        e.preventDefault()
+        move(0)
+        break
+      case 'End':
+        e.preventDefault()
+        move(n - 1)
+        break
+      case 'ArrowDown':
+        e.preventDefault()
+        setOpenId(headerMenus[i].id)
+        focusFirstLink()
+        break
+    }
+  }
+
+  const onPanelKey = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    const links = Array.from(panelRef.current?.querySelectorAll<HTMLElement>('[data-mega-link]') ?? [])
+    const at = links.indexOf(document.activeElement as HTMLElement)
+    if (e.key === 'ArrowDown') {
+      e.preventDefault()
+      links[(at + 1) % links.length]?.focus()
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault()
+      if (at <= 0) triggerRefs.current[headerMenus.findIndex((m) => m.id === openId)]?.focus()
+      else links[at - 1]?.focus()
+    }
+  }
+
+  /* Close the panel when focus leaves the header entirely (e.g. Tab past the end) */
+  const onHeaderBlur = (e: React.FocusEvent) => {
+    if (!headerRef.current?.contains(e.relatedTarget as Node)) {
+      setOpenId(null)
+      setSearchOpen(false)
+    }
+  }
+
+  /* Full-screen menu: a native <dialog> gives focus trapping, Esc and an inert page */
+  const openMobile = () => {
+    dialogRef.current?.showModal()
+    document.documentElement.style.overflow = 'hidden'
+    setMobileOpen(true)
+  }
+  const closeMobile = () => dialogRef.current?.close()
+  useEffect(() => {
+    const d = dialogRef.current
+    if (!d) return
+    const onClose = () => {
+      document.documentElement.style.overflow = ''
+      setMobileOpen(false)
+    }
+    d.addEventListener('close', onClose)
+    return () => d.removeEventListener('close', onClose)
+  }, [])
+
+  // A render helper, not a component: a component defined inside Header would
+  // remount on every scroll-driven re-render and drop the visitor's typing.
+  const searchField = (autoFocus = false) => (
+    <div
+      className={cn(
+        'flex h-10 items-center gap-2 rounded-full border px-4 transition-colors duration-300',
+        tone === 'dark' ? 'border-white/35 bg-white/10' : 'border-input-border bg-white'
+      )}
+    >
+      <Search className="h-4 w-4 shrink-0 opacity-75" aria-hidden="true" />
+      <input
+        name="q"
+        type="search"
+        form={searchFormId}
+        autoFocus={autoFocus}
+        aria-label={mainHeader.searchLabel}
+        placeholder={mainHeader.searchPlaceholder}
+        className={cn(
+          'w-full min-w-0 bg-transparent text-sm outline-none',
+          tone === 'dark' ? 'text-white placeholder:text-white/80' : 'text-ink placeholder:text-ink-muted'
+        )}
+      />
+    </div>
+  )
 
   return (
     <>
-      <motion.div
-        className="fixed top-0 left-0 right-0 z-[60]"
-        animate={{ y: hidden && !menuOpen ? '-100%' : '0%' }}
-        transition={{ duration: reduced ? 0 : 0.35, ease: EASE_REVEAL }}
+      <header
+        ref={headerRef}
+        onBlur={onHeaderBlur}
+        className={cn(
+          'fixed inset-x-0 top-0 z-[60] transition-transform duration-[350ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none',
+          hidden && !openId && !searchOpen && !mobileOpen ? '-translate-y-full' : 'translate-y-0'
+        )}
       >
+        {/* The search inputs join this form through form= */}
+        <form id={searchFormId} action={mainHeader.searchAction} role="search" className="hidden" />
+
         <div
           className={cn(
-            'transition-[background-color,box-shadow,color] duration-300',
-            isSolid
-              ? 'bg-white text-ink shadow-[0_1px_0_rgba(59,38,24,0.06),0_4px_20px_rgba(59,38,24,0.06)]'
-              : 'bg-transparent text-white'
+            'relative transition-[background-color,box-shadow,color] duration-300',
+            solid ? 'es-glass border-b border-hairline text-ink' : 'text-white'
           )}
         >
+          {/* Soft top shade so white text reads over any hero frame */}
+          {!solid && (
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-32 bg-gradient-to-b from-espresso/55 to-transparent"
+            />
+          )}
+
           <div
             className={cn(
-              'max-w-[1240px] mx-auto px-4 md:px-8 flex items-center gap-4 lg:gap-6 transition-[height] duration-300',
-              isSolid ? 'h-16' : 'h-[72px]'
+              'mx-auto flex max-w-[1320px] items-center gap-3 px-4 transition-[height] duration-300 md:px-8 lg:gap-2 xl:gap-4',
+              solid ? 'h-16' : 'h-[72px]'
             )}
           >
-            {/* Logo */}
-            <Link href="/" className="flex items-center gap-2 shrink-0" aria-label="Earth Spaces — home">
-              <LeafMark
-                className={cn('w-7 h-7', isSolid ? 'text-green-700' : 'text-white')}
-              />
-              <span className="font-heading text-xl lg:text-[22px] font-bold tracking-tight">
-                {mainHeader.brand}
-              </span>
+            <Link href="/" className="flex shrink-0 items-center gap-2" aria-label={mainHeader.homeLabel}>
+              <LeafMark className={cn('h-7 w-7', solid ? 'text-leaf-deep' : 'text-white')} />
+              <span className="font-heading text-xl font-bold tracking-tight lg:text-[19px] xl:text-[21px]">{mainHeader.brand}</span>
             </Link>
 
-            {/* Search */}
-            <div className="hidden md:flex flex-1 max-w-md">
-              <div
+            {/* Six menus — 1024px and up */}
+            <nav aria-label="Main" className="hidden flex-1 justify-center lg:flex">
+              <ul className="flex items-center">
+                {headerMenus.map((m, i) => {
+                  const isOpen = openId === m.id
+                  return (
+                    <li key={m.id} onMouseEnter={() => hoverOpen(m.id)} onMouseLeave={hoverClose}>
+                      <button
+                        ref={(el) => {
+                          triggerRefs.current[i] = el
+                        }}
+                        id={`${uid}-trigger-${m.id}`}
+                        type="button"
+                        aria-expanded={isOpen}
+                        aria-controls={`${uid}-panel-${m.id}`}
+                        onClick={() => (isOpen ? close() : setOpenId(m.id))}
+                        onKeyDown={(e) => onTriggerKey(e, i)}
+                        className={cn(
+                          'relative flex h-11 items-center gap-1 rounded-full px-1.5 text-[13px] font-semibold whitespace-nowrap transition-colors duration-300 xl:px-2 xl:text-[14px]',
+                          tone === 'dark' ? 'hover:bg-white/10' : 'hover:bg-bg-warm',
+                          isOpen && (tone === 'dark' ? 'bg-white/10' : 'bg-bg-warm text-terracotta-text')
+                        )}
+                      >
+                        {m.label}
+                        <ChevronDown
+                          className={cn('hidden h-3.5 w-3.5 opacity-70 transition-transform duration-300 xl:block', isOpen && 'rotate-180')}
+                          aria-hidden="true"
+                        />
+                      </button>
+                    </li>
+                  )
+                })}
+              </ul>
+            </nav>
+
+            <div className="flex-1 lg:hidden" />
+
+            {/* Right cluster — 1024px and up */}
+            <div className="hidden shrink-0 items-center gap-1.5 lg:flex xl:gap-2">
+              <CitySelect form={searchFormId} tone={tone} />
+              <div className="hidden w-[200px] min-[1400px]:block 2xl:w-[240px]">{searchField()}</div>
+              <button
+                type="button"
+                onClick={() => {
+                  close()
+                  setSearchOpen((v) => !v)
+                }}
+                aria-expanded={searchOpen}
+                aria-controls={`${uid}-search-panel`}
                 className={cn(
-                  'flex items-center gap-2.5 w-full rounded-full px-4 py-2.5 text-sm transition-colors duration-300',
-                  isSolid
-                    ? 'bg-mist border border-soil-200 text-muted'
-                    : 'bg-white/15 border border-white/20 text-white/90 backdrop-blur-sm'
+                  'flex h-10 w-10 items-center justify-center rounded-full border transition-colors duration-300 min-[1400px]:hidden',
+                  tone === 'dark' ? 'border-white/35 hover:bg-white/10' : 'border-input-border hover:bg-bg-warm'
                 )}
               >
-                <Search className="w-4 h-4 shrink-0 opacity-70" aria-hidden />
-                <input
-                  type="text"
-                  placeholder={mainHeader.searchPlaceholder}
-                  className={cn(
-                    'w-full bg-transparent outline-none text-sm',
-                    isSolid
-                      ? 'text-ink placeholder:text-muted'
-                      : 'text-white placeholder:text-white/70'
-                  )}
-                  aria-label={mainHeader.searchPlaceholder}
-                />
-              </div>
-            </div>
-
-            <div className="flex-1 md:hidden" />
-
-            {/* Right actions */}
-            <div className="hidden lg:flex items-center gap-5 shrink-0 ml-auto">
-              <Link
-                href={mainHeader.nriLink.href}
-                className={cn(
-                  'text-sm font-medium transition-colors',
-                  isSolid ? 'text-ink hover:text-green-700' : 'text-white/90 hover:text-white'
-                )}
-              >
-                {mainHeader.nriLink.label}
-              </Link>
+                <Search className="h-4 w-4" aria-hidden="true" />
+                <span className="sr-only">{mainHeader.searchLabel}</span>
+              </button>
               <Link
                 href={mainHeader.login.href}
                 className={cn(
-                  'text-sm font-semibold rounded-full px-5 py-2 border transition-colors',
-                  isSolid
-                    ? 'border-soil-200 text-ink hover:border-green-700 hover:text-green-700'
-                    : 'border-white/40 text-white hover:bg-white/10'
+                  'flex h-10 items-center rounded-full px-2 text-sm font-semibold transition-colors duration-300 xl:px-3',
+                  tone === 'dark' ? 'hover:bg-white/10' : 'hover:bg-bg-warm'
                 )}
               >
                 {mainHeader.login.label}
               </Link>
               <Link
                 href={mainHeader.primaryCta.href}
-                className="relative inline-flex items-center rounded-full bg-terracotta text-white text-sm font-semibold px-5 py-2.5 hover:bg-terracotta-hover active:scale-[0.97] transition-[background-color,transform] duration-200"
+                className="es-liquid-edge relative inline-flex h-10 items-center rounded-full bg-terracotta px-5 text-sm font-semibold whitespace-nowrap text-white shadow-soft transition-colors duration-300 hover:bg-terracotta-hover"
               >
                 {mainHeader.primaryCta.label}
-                <span className="absolute -top-1.5 -right-1 rounded-full bg-marigold text-soil-900 text-[10px] font-bold leading-none px-1.5 py-[3px] shadow-sm">
-                  {mainHeader.primaryCta.badge}
-                </span>
               </Link>
             </div>
 
-            {/* Mobile hamburger */}
+            {/* Below 1024px */}
             <button
               type="button"
-              onClick={() => setMenuOpen(true)}
-              aria-label="Open menu"
+              onClick={openMobile}
+              aria-haspopup="dialog"
+              aria-expanded={mobileOpen}
               className={cn(
-                'lg:hidden w-10 h-10 flex items-center justify-center rounded-full transition-colors',
-                isSolid ? 'text-ink hover:bg-mist' : 'text-white hover:bg-white/10'
+                'flex h-11 w-11 items-center justify-center rounded-full transition-colors lg:hidden',
+                tone === 'dark' ? 'hover:bg-white/10' : 'hover:bg-bg-warm'
               )}
             >
-              <Menu className="w-6 h-6" />
+              <Menu className="h-6 w-6" aria-hidden="true" />
+              <span className="sr-only">{mainHeader.openMenu}</span>
             </button>
           </div>
         </div>
-      </motion.div>
 
-      {/* Mobile full-screen menu */}
-      <AnimatePresence>
-        {menuOpen && (
-          <motion.div
-            className="fixed inset-0 z-[80] bg-white flex flex-col"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: reduced ? 0 : 0.25, ease: EASE_REVEAL }}
-            role="dialog"
-            aria-modal="true"
-            aria-label="Menu"
-          >
-            <div className="flex items-center justify-between h-[72px] px-4 border-b border-soil-200">
-              <Link
-                href="/"
-                onClick={() => setMenuOpen(false)}
-                className="flex items-center gap-2"
-              >
-                <LeafMark className="w-7 h-7 text-green-700" />
-                <span className="font-heading text-xl font-bold text-ink tracking-tight">
-                  {mainHeader.brand}
-                </span>
-              </Link>
-              <button
-                type="button"
-                onClick={() => setMenuOpen(false)}
-                aria-label="Close menu"
-                className="w-10 h-10 flex items-center justify-center rounded-full text-ink hover:bg-mist"
-              >
-                <X className="w-6 h-6" />
-              </button>
-            </div>
-
-            <div className="flex-1 overflow-y-auto px-4 py-4">
-              <Accordion multiple={false} className="w-full">
-                {categoryNav.map((item) =>
-                  item.columns ? (
-                    <AccordionItem key={item.label} value={item.label}>
-                      <AccordionTrigger className="text-base font-semibold text-ink py-4">
-                        {item.label}
-                      </AccordionTrigger>
-                      <AccordionContent>
-                        <ul className="flex flex-col gap-1 pb-2">
-                          {item.columns.flatMap((col) => col.links).map((link) => (
-                            <li key={link.label}>
-                              <Link
-                                href={link.href}
-                                onClick={() => setMenuOpen(false)}
-                                className="block rounded-lg px-3 py-2.5 text-[15px] text-muted hover:text-green-700 hover:bg-mist transition-colors"
-                              >
-                                {link.label}
-                              </Link>
-                            </li>
-                          ))}
-                        </ul>
-                      </AccordionContent>
-                    </AccordionItem>
-                  ) : (
-                    <div key={item.label} className="border-b">
-                      <Link
-                        href={item.href}
-                        onClick={() => setMenuOpen(false)}
-                        className="block py-4 text-base font-semibold text-ink hover:text-green-700 transition-colors"
-                      >
-                        {item.label}
-                      </Link>
-                    </div>
-                  )
-                )}
-              </Accordion>
-
-              <div className="mt-6 flex flex-col gap-3">
-                <Link
-                  href={mainHeader.primaryCta.href}
-                  onClick={() => setMenuOpen(false)}
-                  className="relative inline-flex items-center justify-center rounded-full bg-terracotta text-white font-semibold px-6 py-3.5 active:scale-[0.97] transition-transform"
-                >
-                  {mainHeader.primaryCta.label}
-                </Link>
-                <Link
-                  href={mainHeader.login.href}
-                  onClick={() => setMenuOpen(false)}
-                  className="inline-flex items-center justify-center rounded-full border border-soil-200 text-ink font-semibold px-6 py-3.5"
-                >
-                  {mainHeader.login.label}
-                </Link>
-                <Link
-                  href={mainHeader.nriLink.href}
-                  onClick={() => setMenuOpen(false)}
-                  className="text-center text-sm font-medium text-muted py-2"
-                >
-                  {mainHeader.nriLink.label}
-                </Link>
+        {/* 1024–1279px: search drops down from the icon */}
+        {searchOpen && (
+          <div id={`${uid}-search-panel`} className="es-mega-in absolute inset-x-0 top-full pt-3 min-[1400px]:hidden">
+            <div className="mx-auto max-w-[1320px] px-4 md:px-8">
+              <div className="ml-auto max-w-md rounded-[24px] border border-hairline bg-white p-3 text-ink shadow-lifted">
+                {searchField(true)}
               </div>
             </div>
-          </motion.div>
+          </div>
         )}
-      </AnimatePresence>
+
+        {openMenu && (
+          <div onMouseEnter={clearTimers} onMouseLeave={hoverClose}>
+            <MegaMenu
+              ref={panelRef}
+              menu={openMenu}
+              id={`${uid}-panel-${openMenu.id}`}
+              labelledBy={`${uid}-trigger-${openMenu.id}`}
+              onNavigate={close}
+              onKeyDown={onPanelKey}
+            />
+          </div>
+        )}
+      </header>
+
+      {/* Full-screen menu, below 1024px */}
+      <dialog
+        ref={dialogRef}
+        aria-label={mainHeader.menuTitle}
+        data-lenis-prevent
+        className="es-sheet m-0 h-dvh max-h-none w-full max-w-none bg-white p-0 text-ink backdrop:bg-espresso/40 lg:hidden"
+      >
+        <div className="flex h-full flex-col">
+          <div className="flex h-[72px] shrink-0 items-center justify-between border-b border-hairline px-4">
+            <Link href="/" onClick={closeMobile} className="flex items-center gap-2" aria-label={mainHeader.homeLabel}>
+              <LeafMark className="h-7 w-7 text-leaf-deep" />
+              <span className="font-heading text-xl font-bold tracking-tight">{mainHeader.brand}</span>
+            </Link>
+            <button
+              type="button"
+              onClick={closeMobile}
+              className="flex h-11 w-11 items-center justify-center rounded-full hover:bg-bg-warm"
+            >
+              <X className="h-6 w-6" aria-hidden="true" />
+              <span className="sr-only">{mainHeader.closeMenu}</span>
+            </button>
+          </div>
+
+          <div className="flex-1 overflow-y-auto px-4 pt-4 pb-8">
+            <form action={mainHeader.searchAction} role="search" className="flex gap-2">
+              <CitySelect tone="light" className="shrink-0" />
+              <label className="flex h-10 min-w-0 flex-1 items-center gap-2 rounded-full border border-input-border px-4">
+                <Search className="h-4 w-4 shrink-0 text-ink-muted" aria-hidden="true" />
+                <span className="sr-only">{mainHeader.searchLabel}</span>
+                <input
+                  name="q"
+                  type="search"
+                  placeholder={mainHeader.searchPlaceholder}
+                  className="w-full min-w-0 bg-transparent text-sm outline-none placeholder:text-ink-muted"
+                />
+              </label>
+            </form>
+
+            <ul className="mt-4">
+              {headerMenus.map((m) => (
+                <li key={m.id} className="border-b border-hairline">
+                  {/* Native disclosure: works before hydration; name= keeps one open at a time */}
+                  <details name={`${uid}-mobile-nav`} className="group">
+                    <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between text-[17px] font-semibold [&::-webkit-details-marker]:hidden">
+                      {m.label}
+                      <ChevronDown
+                        className="h-5 w-5 text-ink-muted transition-transform duration-300 group-open:rotate-180"
+                        aria-hidden="true"
+                      />
+                    </summary>
+                    <ul className="pb-3">
+                      {m.columns
+                        .flatMap((c) => c.links)
+                        .map((l) => (
+                          <li key={l.label}>
+                            <Link
+                              href={l.href}
+                              onClick={closeMobile}
+                              className="block rounded-xl px-3 py-2.5 text-[15px] text-ink-muted transition-colors hover:bg-bg-warm hover:text-ink"
+                            >
+                              {l.label}
+                            </Link>
+                          </li>
+                        ))}
+                    </ul>
+                  </details>
+                </li>
+              ))}
+            </ul>
+
+            <div className="mt-6 flex flex-col gap-3">
+              <Link
+                href={mainHeader.primaryCta.href}
+                onClick={closeMobile}
+                className="inline-flex min-h-12 items-center justify-center rounded-full bg-terracotta px-6 font-semibold text-white transition-colors hover:bg-terracotta-hover"
+              >
+                {mainHeader.primaryCta.label}
+              </Link>
+              <Link
+                href={mainHeader.login.href}
+                onClick={closeMobile}
+                className="inline-flex min-h-12 items-center justify-center rounded-full border-2 border-soil px-6 font-semibold text-soil"
+              >
+                {mainHeader.login.label}
+              </Link>
+            </div>
+          </div>
+        </div>
+      </dialog>
     </>
   )
 }

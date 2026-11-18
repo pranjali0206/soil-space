@@ -1,6 +1,5 @@
 import ScrollProgress from '@/components/layout/ScrollProgress'
 import Header from '@/components/layout/Header'
-import StickyCategoryNav from '@/components/layout/StickyCategoryNav'
 import { FooterReveal } from '@/components/layout/Footer'
 import FloatingActions from '@/components/layout/FloatingActions'
 import MobileStickyCTA from '@/components/layout/MobileStickyCTA'
@@ -10,6 +9,7 @@ import JsonLd from '@/components/seo/JsonLd'
 import { faqs } from '@/data/faqs'
 import Hero from '@/components/sections/Hero'
 import CategoryStrip from '@/components/sections/CategoryStrip'
+import TrustBar from '@/components/sections/TrustBar'
 import TrustWhy from '@/components/sections/TrustWhy'
 
 // Below-the-fold sections ship as separate chunks (SSR kept) to spread hydration work
@@ -46,11 +46,11 @@ export default function Home() {
       <JsonLd data={faqJsonLd} />
       <ScrollProgress />
       <Header />
-      <StickyCategoryNav />
       <FooterReveal>
         <main>
           <Hero />
           <CategoryStrip />
+          <TrustBar />
           <TrustWhy />
           <SellEasyWay />
           <Comparison />

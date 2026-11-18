@@ -1,63 +1,137 @@
 'use client'
 
 import Link from 'next/link'
-import { motion, useReducedMotion } from 'framer-motion'
-import { icons, ArrowRight, type LucideIcon } from 'lucide-react'
-import type { CategoryNavItem } from '@/data/nav'
-import { EASE_REVEAL } from './useScrollState'
+import { forwardRef } from 'react'
+import {
+  ArrowRight,
+  ArrowUpRight,
+  BarChart3,
+  BookOpen,
+  Briefcase,
+  Building,
+  Building2,
+  Calculator,
+  Clock,
+  FileCheck,
+  FileSearch,
+  Gem,
+  Globe,
+  Home,
+  Landmark,
+  LandPlot,
+  ListChecks,
+  PanelsTopLeft,
+  PieChart,
+  Receipt,
+  Rocket,
+  Sparkles,
+  Stamp,
+  Store,
+  TrendingUp,
+  Vault,
+  Warehouse,
+  type LucideIcon,
+} from 'lucide-react'
+import type { HeaderMenu } from '@/data/nav'
+import { cn } from '@/lib/utils'
 
-function linkIcon(name?: string): LucideIcon | null {
-  if (!name) return null
-  return (icons as Record<string, LucideIcon>)[name] ?? null
+/*
+ * Explicit icon map. The previous version looked names up in lucide's full
+ * `icons` export, which drags every icon in the library into the bundle.
+ */
+const ICONS: Record<string, LucideIcon> = {
+  ArrowUpRight,
+  BarChart3,
+  BookOpen,
+  Briefcase,
+  Building,
+  Building2,
+  Calculator,
+  Clock,
+  FileCheck,
+  FileSearch,
+  Gem,
+  Globe,
+  Home,
+  Landmark,
+  LandPlot,
+  ListChecks,
+  PanelsTopLeft,
+  PieChart,
+  Receipt,
+  Rocket,
+  Sparkles,
+  Stamp,
+  Store,
+  TrendingUp,
+  Vault,
+  Warehouse,
 }
+
+const TINT = {
+  peach: 'bg-tint-peach',
+  sage: 'bg-tint-sage',
+  butter: 'bg-tint-butter',
+} as const
 
 interface MegaMenuProps {
-  item: CategoryNavItem
+  menu: HeaderMenu
+  id: string
+  labelledBy: string
   onNavigate: () => void
+  onKeyDown: (e: React.KeyboardEvent<HTMLDivElement>) => void
 }
 
-export default function MegaMenu({ item, onNavigate }: MegaMenuProps) {
-  const reduced = useReducedMotion()
-  if (!item.columns) return null
-
+/**
+ * Brief §7.1 — a mega-menu panel: link columns on the left, a featured card on
+ * the right. Opens with a soft fade and 12px rise (CSS, `es-mega-in`).
+ * Disclosure pattern: the trigger is a button with aria-expanded/aria-controls,
+ * the panel is a labelled region of ordinary links.
+ */
+const MegaMenu = forwardRef<HTMLDivElement, MegaMenuProps>(function MegaMenu(
+  { menu, id, labelledBy, onNavigate, onKeyDown },
+  ref
+) {
   return (
-    <motion.div
-      id={`mega-${item.label.replace(/\s+/g, '-').toLowerCase()}`}
+    <div
+      ref={ref}
+      id={id}
       role="region"
-      aria-label={`${item.label} menu`}
-      initial={{ opacity: 0, y: reduced ? 0 : 8 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: reduced ? 0 : 8 }}
-      transition={{ duration: reduced ? 0.1 : 0.3, ease: EASE_REVEAL }}
-      className="absolute left-0 right-0 top-full pt-2"
+      aria-labelledby={labelledBy}
+      onKeyDown={onKeyDown}
+      className="es-mega-in absolute inset-x-0 top-full pt-3"
     >
-      <div className="max-w-[1240px] mx-auto px-4 md:px-8">
-        <div className="rounded-[20px] bg-white shadow-[0_12px_32px_rgba(59,38,24,0.1)] border border-soil-200/60 p-8 flex gap-10">
-          <div className="flex-1 grid gap-10 grid-cols-[repeat(auto-fit,minmax(200px,1fr))]">
-            {item.columns.map((col, ci) => (
+      <div className="mx-auto max-w-[1320px] px-4 md:px-8">
+        <div className="flex gap-8 rounded-[28px] border border-hairline bg-white p-8 text-ink shadow-lifted">
+          <div className="grid flex-1 grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-x-8 gap-y-6">
+            {menu.columns.map((col, ci) => (
               <div key={ci}>
                 {col.heading && (
-                  <p className="text-xs font-semibold uppercase tracking-wider text-muted mb-3">
+                  <p className="mb-3 px-3 text-[12px] font-semibold tracking-[0.14em] text-ink-muted uppercase">
                     {col.heading}
                   </p>
                 )}
                 <ul className="flex flex-col gap-0.5">
                   {col.links.map((link) => {
-                    const Icon = linkIcon(link.icon)
+                    const Icon = link.icon ? ICONS[link.icon] : undefined
                     return (
                       <li key={link.label}>
                         <Link
                           href={link.href}
                           onClick={onNavigate}
-                          className="group flex items-center gap-3 rounded-xl px-3 py-2.5 hover:bg-mist transition-colors"
+                          data-mega-link
+                          className="group flex items-start gap-3 rounded-2xl px-3 py-2.5 transition-colors duration-300 hover:bg-bg-warm focus-visible:bg-bg-warm"
                         >
                           {Icon && (
-                            <span className="w-8 h-8 rounded-lg bg-green-50 flex items-center justify-center shrink-0 group-hover:bg-green-100 transition-colors">
-                              <Icon className="w-4 h-4 text-green-700" aria-hidden />
+                            <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-tint-sage transition-colors duration-300 group-hover:bg-tint-peach">
+                              <Icon className="h-4 w-4 text-leaf-deep" strokeWidth={1.5} aria-hidden="true" />
                             </span>
                           )}
-                          <span className="text-[15px] font-medium text-ink group-hover:text-green-700 transition-colors">
-                            {link.label}
+                          <span className="flex flex-col">
+                            <span className="text-[15px] font-semibold text-ink transition-colors duration-300 group-hover:text-terracotta-text">
+                              {link.label}
+                            </span>
+                            {link.hint && <span className="text-[13px] leading-snug text-ink-muted">{link.hint}</span>}
                           </span>
                         </Link>
                       </li>
@@ -68,26 +142,38 @@ export default function MegaMenu({ item, onNavigate }: MegaMenuProps) {
             ))}
           </div>
 
-          {item.promo && (
-            <div className="w-64 shrink-0 rounded-2xl bg-green-50 p-6 flex flex-col">
-              <p className="font-heading text-lg font-bold text-green-900 mb-2 leading-snug">
-                {item.promo.title}
-              </p>
-              <p className="text-sm text-muted leading-relaxed mb-5">
-                {item.promo.description}
-              </p>
-              <Link
-                href={item.promo.href}
-                onClick={onNavigate}
-                className="mt-auto inline-flex items-center gap-1.5 text-sm font-semibold text-green-700 hover:text-green-900 transition-colors"
-              >
-                {item.promo.cta}
-                <ArrowRight className="w-4 h-4" aria-hidden />
-              </Link>
-            </div>
-          )}
+          {/* Featured card */}
+          <div
+            className={cn(
+              'relative isolate flex w-[300px] shrink-0 flex-col overflow-hidden rounded-[24px] p-6',
+              TINT[menu.feature.tint]
+            )}
+          >
+            <div className="es-glow opacity-70" aria-hidden="true" />
+            <p className="relative text-[12px] font-semibold tracking-[0.14em] text-soil uppercase">
+              {menu.feature.eyebrow}
+            </p>
+            <p className="font-heading relative mt-3 text-[22px] leading-[1.15] font-bold text-soil">
+              {menu.feature.title}
+            </p>
+            <p className="relative mt-2 text-sm leading-relaxed text-ink-muted">{menu.feature.description}</p>
+            <Link
+              href={menu.feature.href}
+              onClick={onNavigate}
+              data-mega-link
+              className="group relative mt-auto inline-flex items-center gap-1.5 pt-6 text-sm font-semibold text-terracotta-text"
+            >
+              {menu.feature.cta}
+              <ArrowRight
+                className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
+                aria-hidden="true"
+              />
+            </Link>
+          </div>
         </div>
       </div>
-    </motion.div>
+    </div>
   )
-}
+})
+
+export default MegaMenu

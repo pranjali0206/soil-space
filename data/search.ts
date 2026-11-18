@@ -1,25 +1,27 @@
 export interface SearchField {
   name: string
   label: string
-  type: 'select' | 'text' | 'tel'
+  type: 'select' | 'text'
   options?: string[]
-  inputMode?: 'numeric' | 'tel' | 'text'
+  placeholder?: string
+  inputMode?: 'numeric' | 'text'
 }
 
 export interface SearchTab {
-  id: 'sell' | 'buy' | 'invest' | 'commercial' | 'rent'
+  id: 'sell' | 'buy' | 'invest'
   label: string
-  comingSoon?: boolean
   fields: SearchField[]
   button: string
-  href: string
+  /** Buy and Invest are plain GET searches; Sell opens the lead step instead */
+  action: string
 }
 
+// SAMPLE — TODO: REAL DATA — cities actually served
 export const searchCities = [
   'Delhi NCR',
   'Mumbai',
   'Pune',
-  'Bangalore',
+  'Bengaluru',
   'Hyderabad',
   'Lucknow',
   'Jaipur',
@@ -27,9 +29,10 @@ export const searchCities = [
 
 export const propertyTypes = [
   'Flat',
-  'House',
+  'House / villa',
   'Plot',
-  'Commercial',
+  'Shop or office',
+  'Warehouse',
   'Agricultural land',
 ]
 
@@ -55,86 +58,77 @@ export const investBudgets = [
   '₹5 Cr+',
 ]
 
-export const commercialTypes = [
-  'Shop',
-  'Office',
-  'Warehouse',
-  'Showroom',
-  'Building',
-]
-
-/** §5.2 — hero search card */
+/**
+ * Brief §7.2 — three tabs only: Sell in 24 hrs (default) · Buy · Invest.
+ * Commercial is a property type inside them; Rent stays hidden until launch.
+ */
 export const searchTabs: SearchTab[] = [
   {
     id: 'sell',
     label: 'Sell in 24 hrs',
     fields: [
-      { name: 'city', label: 'City', type: 'select', options: searchCities },
-      { name: 'type', label: 'Property type', type: 'select', options: propertyTypes },
-      { name: 'area', label: 'Approx. area (sq ft)', type: 'text', inputMode: 'numeric' },
-      { name: 'mobile', label: 'Mobile number', type: 'tel', inputMode: 'tel' },
+      { name: 'city', label: 'City', type: 'select', options: searchCities, placeholder: 'Select' },
+      { name: 'propertyType', label: 'Property type', type: 'select', options: propertyTypes, placeholder: 'Select' },
+      { name: 'size', label: 'Size (sq ft)', type: 'text', inputMode: 'numeric', placeholder: 'e.g. 1,200' },
     ],
-    button: 'Get my price estimate',
-    href: '/sell',
+    button: 'Get my offer',
+    action: '/sell',
   },
   {
     id: 'buy',
     label: 'Buy',
     fields: [
-      { name: 'city', label: 'City', type: 'select', options: searchCities },
-      { name: 'budget', label: 'Budget', type: 'select', options: buyBudgets },
-      { name: 'type', label: 'Property type', type: 'select', options: propertyTypes },
+      { name: 'city', label: 'City', type: 'select', options: searchCities, placeholder: 'Select' },
+      { name: 'budget', label: 'Budget', type: 'select', options: buyBudgets, placeholder: 'Any budget' },
+      { name: 'type', label: 'Property type', type: 'select', options: propertyTypes, placeholder: 'Any type' },
     ],
-    button: 'Explore verified homes',
-    href: '/buy',
+    button: 'Explore homes',
+    action: '/buy',
   },
   {
     id: 'invest',
     label: 'Invest',
     fields: [
-      { name: 'city', label: 'City', type: 'select', options: searchCities },
-      { name: 'goal', label: 'Goal', type: 'select', options: investGoals },
-      { name: 'budget', label: 'Budget', type: 'select', options: investBudgets },
+      { name: 'city', label: 'City', type: 'select', options: searchCities, placeholder: 'Select' },
+      { name: 'goal', label: 'Goal', type: 'select', options: investGoals, placeholder: 'Any goal' },
+      { name: 'budget', label: 'Budget', type: 'select', options: investBudgets, placeholder: 'Any budget' },
     ],
-    button: 'See investments',
-    href: '/invest',
-  },
-  {
-    id: 'commercial',
-    label: 'Commercial',
-    fields: [
-      { name: 'city', label: 'City', type: 'select', options: searchCities },
-      { name: 'type', label: 'Type', type: 'select', options: commercialTypes },
-      { name: 'budget', label: 'Budget', type: 'select', options: buyBudgets },
-    ],
-    button: 'Explore commercial spaces',
-    href: '/commercial',
-  },
-  {
-    id: 'rent',
-    label: 'Rent',
-    comingSoon: true,
-    fields: [],
-    button: 'Notify me',
-    href: '/contact',
+    button: 'See options',
+    action: '/invest',
   },
 ]
 
-export const rentComingSoon = {
-  pill: 'Coming soon',
-  message: 'Leave your number to get notified.',
+/** Sell, step 2 — only after city, type and size (brief §10) */
+export const sellLeadStep = {
+  title: 'Who should our team call?',
+  sub: 'An expert calls to book your free inspection. Your verified offer follows within 24 hours of it.',
+  name: 'Your name',
+  mobile: 'Mobile number',
+  email: 'Email (optional)',
+  back: 'Back',
+  submit: 'Request my offer',
+  sending: 'Sending…',
+  doneTitle: 'Thank you.',
+  done: 'An expert will call you shortly to book the inspection.',
+  /** shown while /api/lead is the stub that stores nothing */
+  donePreview: 'Preview build — your details were checked but not stored.',
+  startOver: 'Start again',
 }
 
+/** Brief §7.2 — hero copy */
 export const hero = {
-  eyebrow: 'India’s 24-hour property platform',
-  headline: 'Your land holds your story. We help you pass it on — in 24 hours.',
-  sub: 'Verified offer and token money within 24 hours. Transparent price, legal checks done for you, zero running around.',
-  watchLink: '▶ Watch how it works',
+  /** Kicker, small italic serif */
+  kicker: 'Your land holds your story.',
+  /** LEGAL REVIEW (brief §10): the hero headline is signed off before launch. */
+  headline: 'Sell your property in 24 hours.',
+  sub: 'A verified offer and token money within 24 hours of inspection. Registration in 3–15 days.',
+  /** The small line under the card — must stay readable (≥4.5:1) */
+  qualifier:
+    'Offer timing applies to document-ready properties after inspection. Registration and full payout take 3–15 days.',
   /**
    * Background film (brief §9, video V1). Null until the Higgsfield phase
-   * delivers it — the hero renders its espresso fallback instead of requesting
-   * a file that does not exist (that request was the site's only console 404).
-   * Shape: CinematicVideoSources from components/media/CinematicVideo.
+   * delivers it — until then the hero shows its espresso fallback rather than
+   * requesting a file that does not exist.
    */
   media: null as null | {
     desktopWebm: string
@@ -144,8 +138,4 @@ export const hero = {
     posterAvif: string
     posterWebp: string
   },
-  /** "Watch how it works" explainer. The link hides until this exists. */
-  howItWorksVideo: null as string | null,
-  footnote:
-    '*For document-ready properties: verified offer and token within 24 hours of inspection. Registration as per government process. Papers not ready? We fix them first.',
 }

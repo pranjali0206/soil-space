@@ -362,6 +362,23 @@ body {
   animation: es-fade-up 0.7s var(--ease-earth) both;
 }
 
+/* Transform-only rise for large text blocks near the fold. No opacity change,
+   so the block is painted at first paint and can be the LCP element at FCP
+   time; an opacity fade would hold LCP until the animation actually runs,
+   which waits behind hydration on a busy main thread. */
+@keyframes es-rise {
+  from {
+    transform: translateY(20px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.es-rise {
+  animation: es-rise 0.8s var(--ease-earth) both;
+}
+
 /* Image settle — 1.08 → 1.0 over 1.4s (brief §4) */
 @keyframes es-settle {
   from {
@@ -374,6 +391,84 @@ body {
 
 .es-settle {
   animation: es-settle 1.4s var(--ease-earth) both;
+}
+
+/* Mega-menu and search panel — soft fade and 12px rise (brief §7.1) */
+@keyframes es-mega-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.es-mega-in {
+  animation: es-mega-in 0.3s var(--ease-earth) both;
+}
+
+/* Full-screen mobile menu (<dialog>) */
+dialog.es-sheet[open] {
+  animation: es-fade-up 0.35s var(--ease-earth) both;
+}
+
+/* Hero headline mask reveal — each word rises out of its own clip box.
+   Transform only (no opacity) so the text is a paintable LCP candidate. */
+@keyframes es-mask-up {
+  from {
+    transform: translateY(105%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.es-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.es-mask > span {
+  display: inline-block;
+  animation: es-mask-up 0.45s var(--ease-earth) both;
+}
+
+/* Sticker tile lift — 6px on hover (brief §7.3) */
+.es-lift {
+  transition: transform 0.3s var(--ease-earth);
+}
+@media (hover: hover) and (pointer: fine) {
+  .es-lift:hover {
+    transform: translateY(-6px);
+  }
+}
+
+/* Reading progress — scroll-driven, zero JS */
+.es-progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 3px;
+  z-index: 70;
+  background: var(--leaf);
+  transform-origin: left center;
+  transform: scaleX(0);
+  pointer-events: none;
+}
+@supports (animation-timeline: scroll()) {
+  .es-progress {
+    animation: es-progress linear both;
+    animation-timeline: scroll(root);
+  }
+}
+@keyframes es-progress {
+  to {
+    transform: scaleX(1);
+  }
 }
 
 /* Brass light sweep — Platinum card only */
@@ -465,6 +560,11 @@ body {
 
   .es-hero-word,
   .es-fade-up,
+  .es-rise,
+  .es-mega-in,
+  .es-mask > span,
+  .es-lift:hover,
+  dialog.es-sheet[open],
   .es-settle,
   .es-brass-sweep,
   .es-glow {
@@ -475,6 +575,10 @@ body {
 
   .es-reveal-ready [data-reveal] {
     opacity: 1;
+  }
+
+  .es-progress {
+    display: none;
   }
 }
 

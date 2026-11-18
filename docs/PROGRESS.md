@@ -5,11 +5,12 @@
 
 ## Current phase
 
-**Phase 2 (Foundation) — complete and committed.**
+**Phase 4 — Act 1 (sections 0–4) — complete and committed.** Phase 3 (Higgsfield) is still deferred until Q8 is answered.
 
-**You chose to run Act 1 before Higgsfield.** Phase 3 (video) is deferred until you answer Q8; the hero keeps its espresso fallback and `<CinematicVideo />` takes the film later with no layout change.
-
-**Exact next step:** on "continue", start **Phase 4 — Act 1** (sections 0–4: intro, header, hero, category strip, trust bar). Migrate those sections from framer-motion to GSAP/CSS and to server components where possible; retire the legacy colour aliases they use. Open Act 1 questions Q4, Q5, Q11 will be built on my recommended defaults unless you answer first: rebuild the trust bar with "Sample" tags, keep your category-strip heading, keep the "Sell your property in 24 hours." headline with a Legal-review tag. End with desktop + mobile sheets, JS size and a Lighthouse check, then commit.
+**Exact next step:** on "continue", start **Phase 4 — Act 2** (sections 5–8: Sell the easy way · Earth Spaces vs traditional + We handle the hard parts · Our promises · Check your value). Migrate those sections off framer-motion to GSAP/CSS and server components; retire the legacy colour aliases they use. Act 2 open points, built on these defaults unless you answer first:
+- **Our promises (§7)** is your current "A promise this big deserves an explanation" section (TrustWhy). It sits right after the trust bar today; the brief places it after the comparison. Default: **move it to the §7 position**, keep your heading and intro, with the brief's six promise cards and the Earth Spaces Assured badge beneath.
+- **Fee-waiver promise** ("Offer within 24 hours of inspection, or the service fee is waived") ships with a dev-only **Legal review** tag until you sign it off.
+- **Check your value** becomes the brief's sunset band (ink text) with grain and glow; the "Why this price?" rows show **Sample** source and date until real data exists.
 
 ---
 
@@ -52,6 +53,23 @@
 | Horizontal overflow | not measured | **none** at all 7 widths | none |
 | Console errors | 1 (hero 404) | **0** | 0 |
 
+**After Act 1** (median of 6 Lighthouse runs, production build):
+
+| | Phase 2 | Act 1 | Target |
+|---|---|---|---|
+| Performance | 48 | **67** (range 64–68) | 90+ |
+| Accessibility / Best practices / SEO | 100 / 100 / 100 | **100 / 100 / 100** | 90+ |
+| LCP | 5.9 s | **1.4 s** (range 1.37–1.78) | < 2.5 s ✓ |
+| TBT | 2.1 s (noisy) | **~4.2 s** (range 3.6–6.2, very noisy — see note) | — |
+| CLS | 0 | **0** | < 0.05 ✓ |
+| Home initial JS, gzipped | 615 KB | **415 KB** | ≤ 150 KB |
+| axe contrast (full page) | 0 | **0** at 360 / 1024 / 1440 | 0 |
+| Horizontal overflow / console errors | none / 0 | **none / 0** at 7 widths | — |
+
+TBT note: this machine runs VS Code, Chrome, your `npm run dev` on :3000 and another project's Vite server during measurement, and Lighthouse's simulated throttling multiplies whatever main-thread time it observes. Eight runs of one unchanged build ranged 37 to 67. JS weight and LCP are the trustworthy signals here; TBT gets re-measured on a quiet machine in Phase 5. What still costs main-thread time is the Act 2–5 sections hydrating on load (one ~3 s chunk under 4x throttling).
+
+LCP note: the headline's word masks are `inline-block`, so Chrome treats each word as its own small LCP candidate and picks the category-strip heading instead. That is fine as long as that heading paints at first paint, which is why large near-fold text uses `.es-rise` (transform only), never an opacity fade.
+
 Performance did not move, as expected: Phase 2 adds foundations but does not yet touch the ~25 framer-motion sections. The main-thread breakdown confirms it — one chunk spends ~2.3 s hydrating those sections; GSAP's own chunk costs ~51 ms and loads after idle. The GSAP migration and server-component conversion happen act by act in Phase 4.
 
 ### npm audit
@@ -72,6 +90,15 @@ Performance did not move, as expected: Phase 2 adds foundations but does not yet
 - **2026-11-18 — Act 1 before Higgsfield.** Phase 3 deferred until Q8 is answered.
 - **2026-11-18 — Q14: headings stay bold.** Your earlier instruction wins over the brief's 500–600.
 - **2026-11-18 — Q13 (partial): `shadcn` moved to devDependencies (pinned 4.23.0); deleted** `UtilityBar.tsx`, `IntroLoader.tsx`, `LenisProvider.tsx` and the 8 unused placeholder SVGs in `public/icons/`. **Kept, by your choice:** `_legacy-vite/`, the `cn` package, and caret version ranges.
+- **2026-11-18 — Act 1 decisions.**
+  - **StickyCategoryNav removed (you chose this).** The six menus live only in the header; the second bar that slid in after the category strip is deleted.
+  - **Header search field shows from 1400px, not the brief's 1280px.** Six menus + city + field + Login + CTA need about 1300px of row. From 1024 to 1399: city chip + search icon (the icon opens a field). From 1024 to 1279 the menu chevrons hide and menu text drops to 13px so the row fits; open state is still announced through `aria-expanded`.
+  - **Hero copy is now the brief's:** H1 "Sell your property in 24 hours." (Q11 default, with a dev-only Legal review tag), the brief's subhead, kicker "Your land holds your story." and the qualifier line under the card. Your previous headline and eyebrow are replaced.
+  - **Search card has three tabs** (Sell in 24 hrs · Buy · Invest). Commercial is a property type inside them; Rent is hidden. "Watch how it works" was removed (it had no video and is not in the brief).
+  - **Sell runs the real two-step lead flow** into `/api/lead` (city/type/size, then name/mobile/optional email + DPDP consent). Buy and Invest are plain GET forms that work before hydration.
+  - **Category strip:** the brief's eight tiles. "Home" is gone; **NRI desk** is new and borrows the house sticker with a globe badge until its own clay sticker exists. Your heading and intro stay (Q5 default). Overlap is now 48px.
+  - **Trust bar rebuilt (Q4 default)** with every value tagged Sample and nothing counting up.
+  - The reading-progress line is now a CSS scroll-driven animation (zero JS); browsers without `animation-timeline` simply don't show it.
 - **2026-11-18 — Footer wordmark** is now brass on espresso (was white at 10% — 1.36:1, failing). The brief specifies brass, so this was applied ahead of Act 5.
 
 ---
@@ -83,14 +110,14 @@ Performance did not move, as expected: Phase 2 adds foundations but does not yet
 | Q1 | Palette | Full repaint | ✅ answered |
 | Q2 | Fonts — Fontsource + fontaine? | **Keep next/font** (see Decisions) | proceeded on next/font — say if you want Fontsource anyway |
 | Q3 | Motion engine | Full migration | ✅ answered |
-| Q4 | Trust bar (§4) — rebuild it? You deleted it. | **Rebuild with "Sample" tags** | open — needed at Act 1 |
-| Q5 | Keep your category-strip heading? | **Keep it** | open — needed at Act 1 |
+| Q4 | Trust bar (§4) — rebuild it? You deleted it. | — | built on default: **rebuilt, all Sample** — say if you would rather it went |
+| Q5 | Keep your category-strip heading? | — | built on default: **kept** |
 | Q6 | Five section moves (order, calculators, guides+FAQ, stories, band colours) | **Do all five** | open — needed at Acts 3–5 |
 | Q7 | Hosting | **Vercel** | proceeded assuming a Next-served host |
 | Q8 | Higgsfield route + unlimited images? + credit budget | **CLI route**; need a number | open — **blocks Phase 3** |
 | Q9 | Lead storage + OTP service | Stub now, connect later | stub built; destination still open |
 | Q10 | git | Yes | ✅ done, `c11d499` |
-| Q11 | Hero headline (legal) | **Keep "Sell your property in 24 hours."** | open — needed at Act 1 |
+| Q11 | Hero headline (legal) | — | built on default: **"Sell your property in 24 hours."** + Legal review tag; final sign-off is still yours before launch |
 | Q12 | Real business data | "Sample" until confirmed | open |
 | Q13 | Cleanup | — | ✅ partly: shadcn → devDeps, unused files deleted. `_legacy-vite/`, `cn`, version pinning **kept** by your choice |
 | Q14 | Heading weight: bold vs brief's 500–600 | — | ✅ **keep bold** |
@@ -158,3 +185,24 @@ Performance did not move, as expected: Phase 2 adds foundations but does not yet
 - Section redesign, GSAP migration of sections, server-component conversion — Phase 4, act by act.
 - Fontsource/fontaine — see Decisions.
 - Firefox + WebKit — only Chromium is installed so far; the other two are installed for the Phase 5 three-browser pass.
+
+### Phase 4, Act 1 — sections 0–4 · 2026-11-18 · complete, committed
+**Built**
+- **Header** (`components/layout/Header.tsx`, `MegaMenu.tsx`, `data/nav.ts`): six menus per §7.1, with Services holding Home loans, Property check, Legal & registration and NRI desk. Mega-menus with link columns plus a featured card on a tint; soft fade + 12px rise. Disclosure pattern: left/right between menus, down into a menu, up/down inside, Esc closes and returns focus; click outside and focus-out also close. City select (native) + search (a real GET form to `/buy`). Transparent with a soft top shade over the hero, then 64px frosted glass on scroll; hides on scroll down, returns on scroll up. Below 1024px a native `<dialog>` full-screen menu (focus trap, Esc, inert page, scroll lock) with `<details>` disclosures that work before hydration. No framer-motion. An explicit icon map replaces lucide's full `icons` import.
+- **Hero** (`components/sections/Hero.tsx`) is now a **server component**: kicker, H1 with a CSS word-mask reveal under 800ms, subhead, qualifier on an espresso wash, and `<CinematicVideo />` + scrim + settle + desktop parallax ready for V1. Espresso + a low sunrise glow until the film exists.
+- **Search card** (`HeroSearchCard.tsx`): warm glass + liquid edge, three equal tabs with a CSS sliding indicator and the ARIA tabs pattern (roving tabindex, arrows, Home/End). Sell is the full two-step lead flow; size and "Get my offer" share a row so the button is above the fold at 360x640.
+- **Category strip** (`CategoryStrip.tsx`) is a **server component**: eight stickers on rotating peach/sage/butter tint cards, CSS marigold "24 hrs" badge, 6px lift on hover (fine pointers only), snap swipe row on mobile, 48px overlap.
+- **Trust bar** (`TrustBar.tsx`, `data/trust.ts`): **server component**, hairline grid, 1.5px line icons, Sample on every value.
+- `MotionProvider` gained `[data-parallax]` (desktop-only scrubbed depth). New CSS: `es-mega-in`, `es-mask`, `es-rise`, `es-lift`, `es-progress`, dialog entrance.
+- Legacy colour aliases: **none left** in any Act 1 file.
+
+**Verified**
+- 42/42 interaction checks (Playwright, production build): hover and keyboard mega-menus, focus return, aria-expanded, 64px glass on scroll, hide and return on scroll, header fits at 1024 / 1100 / 1279 / 1280 / 1399 / 1400 / 1920, search icon opens and focuses a field, mobile dialog opens / Esc closes / scroll lock released, **H1 + subhead + "Get my offer" above the fold at 360x640**, step-1 errors, step-2 focus, consent required, `/api/lead` thank-you with the stub note, tabs by keyboard, Buy is a GET form. No console errors.
+- Screenshot sheets at 7 widths: no overflow, no console errors. axe full page: 0 contrast violations.
+- tsc, ESLint and build clean. Secrets scan: 0. Production `npm audit`: 0.
+- Sheets: `artifacts/screenshots/act1-sheet-desktop-1440.png`, `act1-sheet-mobile-390.png`, `act1-top-1440.png`, `act1-top-390.png`, plus state shots in `artifacts/screenshots/act1/`.
+
+**Known, deferred**
+- Interim bands still from Phase 2: Check your value and Final CTA on leaf-deep; NRI and Conscious Commitment on espresso (four dark bands) until Acts 2–4.
+- `CustomCursor`, `FloatingActions` and `MobileStickyCTA` still use framer-motion. They are page chrome, not Act 1 sections; migrated in Phase 5 if not earlier.
+

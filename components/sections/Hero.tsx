@@ -1,135 +1,75 @@
-'use client'
-
-import { motion, useReducedMotion } from 'framer-motion'
-import { Play } from 'lucide-react'
-import {
-  Dialog,
-  DialogContent,
-  DialogTitle,
-  DialogTrigger,
-} from '@/components/ui/dialog'
 import HeroSearchCard from '@/components/sections/HeroSearchCard'
 import CinematicVideo from '@/components/media/CinematicVideo'
+import { LegalReviewTag } from '@/components/ui/SampleTag'
 import { hero } from '@/data/search'
 
-const EASE = [0.22, 1, 0.36, 1] as const
-
-/** §5.2 — cinematic black-video hero */
+/**
+ * Brief §7.2 — cinematic hero. A server component: the headline, subhead and
+ * kicker are in the HTML and animate with CSS only, so they paint before any
+ * JavaScript arrives. The only client islands are the search card and, once
+ * it exists, the background film.
+ */
 export default function Hero() {
-  const reduced = useReducedMotion()
-
-  const fadeUp = (delay: number) =>
-    reduced
-      ? { initial: { opacity: 0 }, animate: { opacity: 1 }, transition: { duration: 0.4, delay } }
-      : {
-          initial: { opacity: 0, y: 24 },
-          animate: { opacity: 1, y: 0 },
-          transition: { duration: 0.7, delay, ease: EASE },
-        }
+  const words = hero.headline.split(' ')
 
   return (
     <section
       id="hero"
-      className="relative isolate flex min-h-[max(100vh,680px)] items-center bg-espresso pb-44 md:pb-52"
+      aria-labelledby="hero-title"
+      className="relative isolate overflow-hidden bg-espresso pt-[92px] pb-24 md:pt-36 md:pb-32 lg:flex lg:min-h-[max(92vh,720px)] lg:items-center lg:pt-28"
     >
-      {/* Background film — brief §9.7. Until V1 exists the section shows its
-          espresso fallback rather than requesting a missing file. */}
+      {/* Atmosphere while the film is pending: a low sunrise glow over espresso */}
+      <div className="es-glow -z-20 opacity-[0.16]" aria-hidden="true" />
+
       {hero.media && (
-        <CinematicVideo
-          sources={hero.media}
-          isHero
-          className="-z-10"
-        />
-      )}
-      {/* Bottom gradient so the category strip reads well */}
-      <div
-        className="pointer-events-none absolute inset-x-0 bottom-0 -z-[5] h-[60%] bg-gradient-to-t from-espresso via-espresso/55 to-transparent"
-        aria-hidden="true"
-      />
-
-      <div className="mx-auto w-full max-w-[1240px] px-4 pt-32 md:px-8 md:pt-36">
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
-          {/* Left — copy */}
-          <div className="text-white">
-            <span
-              className="es-fade-up mb-6 inline-flex items-center rounded-full border border-white/30 bg-white/5 px-4 py-1.5 text-xs font-semibold tracking-wide backdrop-blur-sm md:text-sm"
-              style={{ animationDelay: '0.1s' }}
-            >
-              {hero.eyebrow}
-            </span>
-
-            {/* CSS-keyframe word reveal: paints and animates before hydration (LCP) */}
-            <h1 className="font-heading mb-6 text-[38px] leading-[1.12] font-bold md:text-[56px] lg:text-[68px] lg:leading-[1.08]">
-              <span className="sr-only">{hero.headline}</span>
-              <span aria-hidden="true">
-                {hero.headline.split(' ').map((word, i) => (
-                  <span key={i} className="inline-block align-bottom">
-                    <span
-                      className="es-hero-word inline-block"
-                      style={{ animationDelay: `${0.15 + i * 0.06}s` }}
-                    >
-                      {word}
-                    </span>
-                    {' '}
-                  </span>
-                ))}
-              </span>
-            </h1>
-
-            <p
-              className="es-fade-up mb-7 max-w-xl text-base leading-relaxed text-white/80 md:text-lg"
-              style={{ animationDelay: '0.9s' }}
-            >
-              {hero.sub}
-            </p>
-
-            {hero.howItWorksVideo && (
-            <motion.div {...fadeUp(1.3)}>
-              <Dialog>
-                <DialogTrigger
-                  render={
-                    <button
-                      type="button"
-                      className="group inline-flex items-center gap-2 text-sm font-semibold text-white/90 transition-colors hover:text-white"
-                    />
-                  }
-                >
-                  <span className="flex h-9 w-9 items-center justify-center rounded-full border border-white/40 transition-colors group-hover:border-white group-hover:bg-white/10">
-                    <Play className="ml-0.5 h-3.5 w-3.5 fill-current" aria-hidden="true" />
-                  </span>
-                  Watch how it works
-                </DialogTrigger>
-                <DialogContent className="max-w-3xl border-none bg-black p-0">
-                  <DialogTitle className="sr-only">How Earth Spaces works</DialogTitle>
-                  <video
-                    className="aspect-video w-full rounded-lg bg-black"
-                    src={hero.howItWorksVideo}
-                    controls
-                    autoPlay
-                    playsInline
-                  />
-                </DialogContent>
-              </Dialog>
-            </motion.div>
-            )}
-
-            <p
-              className="es-fade-up mt-8 max-w-lg text-xs leading-relaxed text-white/50"
-              style={{ animationDelay: '1.2s' }}
-            >
-              {hero.footnote}
-            </p>
+        <>
+          {/* Settles 1.08 → 1.0, then drifts slowly on desktop (data-parallax, GSAP) */}
+          <div className="absolute inset-0 -z-10" data-parallax="0.12">
+            <div className="es-settle absolute inset-0">
+              <CinematicVideo sources={hero.media} isHero />
+            </div>
           </div>
+          <div className="es-scrim -z-[5]" aria-hidden="true" />
+        </>
+      )}
 
-          {/* Right — search card */}
-          <motion.div
-            className="w-full lg:justify-self-end"
-            initial={reduced ? { opacity: 0 } : { opacity: 0, y: 36 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: reduced ? 0.2 : 0.9, ease: EASE }}
+      <div className="mx-auto grid w-full max-w-[1320px] grid-cols-1 items-center gap-6 px-4 md:gap-10 md:px-8 lg:grid-cols-[1.12fr_0.88fr] lg:gap-16">
+        <div className="text-white">
+          <p className="es-rise font-heading text-[17px] text-espresso-muted italic md:text-xl">{hero.kicker}</p>
+
+          {/* Word-by-word mask reveal, ≤800ms, CSS only */}
+          <h1
+            id="hero-title"
+            className="font-heading mt-2 text-[clamp(38px,10.5vw,44px)] leading-[1.04] font-bold tracking-[-0.02em] md:mt-4 md:text-[60px] lg:text-[clamp(64px,5.4vw,80px)] lg:leading-[1.02]"
           >
-            <HeroSearchCard />
-          </motion.div>
+            <span className="sr-only">{hero.headline}</span>
+            <span aria-hidden="true">
+              {words.map((word, i) => (
+                <span key={i}>
+                  {i > 0 && ' '}
+                  <span className="es-mask">
+                    <span style={{ animationDelay: `${0.05 + i * 0.05}s` }}>{word}</span>
+                  </span>
+                </span>
+              ))}
+            </span>
+          </h1>
+
+          <p
+            className="es-rise mt-3 max-w-xl text-[15px] leading-relaxed text-white/90 md:mt-6 md:text-lg"
+            style={{ animationDelay: '0.3s' }}
+          >
+            {hero.sub}
+          </p>
+          <LegalReviewTag className="mt-3" />
+        </div>
+
+        <div className="es-fade-up w-full lg:max-w-[460px] lg:justify-self-end" style={{ animationDelay: '0.25s' }}>
+          <HeroSearchCard />
+          {/* Sits on its own espresso wash so it stays ≥4.5:1 over any video frame */}
+          <p className="mt-3 rounded-2xl bg-espresso/60 px-4 py-3 text-[13px] leading-relaxed text-espresso-muted">
+            {hero.qualifier}
+          </p>
         </div>
       </div>
     </section>

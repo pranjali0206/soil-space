@@ -65,7 +65,20 @@ export default function MotionProvider() {
             }
           )
         )
-        return () => triggers.forEach((t) => t.scrollTrigger?.kill())
+        // Slow parallax depth layers (hero media): desktop only, scrubbed.
+        const layers = gsap.utils.toArray<HTMLElement>('[data-parallax]').map((el) =>
+          gsap.to(el, {
+            yPercent: Number(el.dataset.parallax ?? 0.1) * 100,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: el.closest('section') ?? el,
+              start: 'top top',
+              end: 'bottom top',
+              scrub: true,
+            },
+          })
+        )
+        return () => [...triggers, ...layers].forEach((t) => t.scrollTrigger?.kill())
       })
 
       // Mobile keeps the same reveal, shorter travel and no pinning anywhere.

@@ -1,171 +1,312 @@
 'use client'
 
-import { useState } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
-import { ChevronDown } from 'lucide-react'
+import { useId, useRef, useState } from 'react'
+import { ArrowLeft, Check } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import TextRollButton from '@/components/motion/TextRollButton'
-import { searchTabs, rentComingSoon, type SearchField, type SearchTab } from '@/data/search'
+import { TextField, SelectField, Honeypot } from '@/components/forms/FormParts'
+import ConsentBlock from '@/components/forms/ConsentBlock'
+import { validateLead, type FieldErrors } from '@/lib/lead'
+import { formMessages } from '@/data/legal'
+import { searchTabs, sellLeadStep, type SearchField, type SearchTab } from '@/data/search'
 
-const EASE = [0.22, 1, 0.36, 1] as const
+type Values = Record<string, string>
+const EMPTY: Values = { city: '', propertyType: '', size: '', name: '', mobile: '', email: '' }
 
-function Field({ field }: { field: SearchField }) {
-  const [focused, setFocused] = useState(false)
-  const [value, setValue] = useState('')
-  const active = focused || value.length > 0
-  const id = `hero-field-${field.name}`
+/** One field from data/search.ts, rendered with the shared form parts */
+function Field({
+  field,
+  value,
+  onChange,
+  error,
+}: {
+  field: SearchField
+  value?: string
+  onChange?: (v: string) => void
+  error?: string
+}) {
+  const controlled = onChange
+    ? {
+        value: value ?? '',
+        onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => onChange(e.target.value),
+      }
+    : { defaultValue: '' }
 
+  return field.type === 'select' ? (
+    <SelectField
+      label={field.label}
+      name={field.name}
+      options={field.options ?? []}
+      placeholder={field.placeholder}
+      error={error}
+      {...controlled}
+    />
+  ) : (
+    <TextField
+      label={field.label}
+      name={field.name}
+      inputMode={field.inputMode}
+      placeholder={field.placeholder}
+      autoComplete="off"
+      error={error}
+      {...controlled}
+    />
+  )
+}
+
+/** Buy and Invest: plain GET forms — they work before hydration and without JS */
+function SearchPanel({ tab }: { tab: SearchTab }) {
+  const [a, b, c] = tab.fields
   return (
-    <div className="relative">
-      <label
-        htmlFor={id}
-        className={cn(
-          'pointer-events-none absolute left-0 transition-all duration-200',
-          active
-            ? 'top-0 text-[11px] font-semibold text-green-700'
-            : 'top-[20px] text-[15px] text-muted'
-        )}
-      >
-        {field.label}
-      </label>
-
-      <div className="pt-4 pb-2">
-        {field.type === 'select' ? (
-          <div className="relative">
-            <select
-              id={id}
-              className="w-full cursor-pointer appearance-none bg-transparent pr-6 text-[15px] text-ink outline-none"
-              value={value}
-              onChange={(e) => setValue(e.target.value)}
-              onFocus={() => setFocused(true)}
-              onBlur={() => setFocused(false)}
-            >
-              <option value="" disabled hidden />
-              {field.options?.map((opt) => (
-                <option key={opt} value={opt}>
-                  {opt}
-                </option>
-              ))}
-            </select>
-            <ChevronDown
-              className="pointer-events-none absolute top-1/2 right-0 h-4 w-4 -translate-y-1/2 text-muted"
-              aria-hidden="true"
-            />
-          </div>
-        ) : (
-          <input
-            id={id}
-            type={field.type === 'tel' ? 'tel' : 'text'}
-            inputMode={field.inputMode ?? 'text'}
-            className="w-full bg-transparent text-[15px] text-ink outline-none"
-            value={value}
-            onChange={(e) => setValue(e.target.value)}
-            onFocus={() => setFocused(true)}
-            onBlur={() => setFocused(false)}
-            autoComplete={field.type === 'tel' ? 'tel' : 'off'}
-          />
-        )}
+    <form action={tab.action} method="get" className="grid grid-cols-2 gap-3">
+      <Field field={a} />
+      <Field field={b} />
+      <Field field={c} />
+      <div className="self-end">
+        <TextRollButton type="submit" className="min-h-11 w-full px-4">
+          {tab.button}
+        </TextRollButton>
       </div>
+    </form>
+  )
+}
 
-      {/* bottom border — green fills from centre on focus */}
-      <div className="relative h-[1.5px] w-full bg-soil-200">
-        <span
-          className={cn(
-            'absolute inset-0 origin-center bg-terracotta transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]',
-            focused ? 'scale-x-100' : 'scale-x-0'
-          )}
+/** Sell: city, type and size first; then name, mobile and consent (brief §10) */
+function SellPanel({ tab }: { tab: SearchTab }) {
+  const [step, setStep] = useState<1 | 2 | 'done'>(1)
+  const [v, setV] = useState<Values>(EMPTY)
+  const [consent, setConsent] = useState(false)
+  const [marketing, setMarketing] = useState(false)
+  const [company, setCompany] = useState('')
+  const [errors, setErrors] = useState<FieldErrors>({})
+  const [sending, setSending] = useState(false)
+  const [stub, setStub] = useState(false)
+  const [formError, setFormError] = useState('')
+  const stepTwoRef = useRef<HTMLHeadingElement>(null)
+
+  const set = (k: string) => (val: string) => setV((p) => ({ ...p, [k]: val }))
+  const [city, type, size] = tab.fields
+
+  const toStepTwo = (e: React.FormEvent) => {
+    e.preventDefault()
+    const errs: FieldErrors = {}
+    if (!v.city) errs.city = 'Please choose your city.'
+    if (!v.propertyType) errs.propertyType = 'Please choose a property type.'
+    if (!v.size.trim()) errs.size = 'Please tell us the size.'
+    setErrors(errs)
+    if (Object.keys(errs).length) return
+    setStep(2)
+    requestAnimationFrame(() => stepTwoRef.current?.focus())
+  }
+
+  const submit = async (e: React.FormEvent) => {
+    e.preventDefault()
+    setFormError('')
+    const payload = { ...v, intent: 'sell', consent, marketingConsent: marketing, company }
+    const local = validateLead(payload)
+    if (!local.ok) {
+      setErrors(local.errors)
+      return
+    }
+    setErrors({})
+    setSending(true)
+    try {
+      const res = await fetch('/api/lead', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      })
+      const data = (await res.json()) as { ok?: boolean; stub?: boolean; errors?: FieldErrors }
+      if (res.status === 429) setFormError(formMessages.rateLimited)
+      else if (!res.ok) {
+        if (data.errors) setErrors(data.errors)
+        else setFormError(formMessages.generic)
+      } else {
+        setStub(Boolean(data.stub))
+        setStep('done')
+      }
+    } catch {
+      setFormError(formMessages.generic)
+    } finally {
+      setSending(false)
+    }
+  }
+
+  if (step === 'done') {
+    return (
+      <div role="status" className="flex flex-col items-start gap-3 py-2">
+        <span className="flex h-11 w-11 items-center justify-center rounded-full bg-tint-sage">
+          <Check className="h-5 w-5 text-leaf-deep" aria-hidden="true" />
+        </span>
+        <p className="font-heading text-2xl font-bold text-soil">{sellLeadStep.doneTitle}</p>
+        <p className="text-sm text-ink">{sellLeadStep.done}</p>
+        {stub && <p className="text-xs text-ink-muted">{sellLeadStep.donePreview}</p>}
+        <TextRollButton
+          variant="link"
+          onClick={() => {
+            setStep(1)
+            setV(EMPTY)
+            setConsent(false)
+            setMarketing(false)
+          }}
+        >
+          {sellLeadStep.startOver}
+        </TextRollButton>
+      </div>
+    )
+  }
+
+  if (step === 2) {
+    return (
+      <form onSubmit={submit} noValidate className="relative flex flex-col gap-3">
+        <div>
+          <button
+            type="button"
+            onClick={() => setStep(1)}
+            className="-ml-1 inline-flex min-h-6 items-center gap-1 rounded-full px-1 text-[13px] font-semibold text-terracotta-text"
+          >
+            <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+            {sellLeadStep.back}
+          </button>
+          <h3 ref={stepTwoRef} tabIndex={-1} className="font-heading mt-1 text-xl font-bold text-soil outline-none">
+            {sellLeadStep.title}
+          </h3>
+          <p className="mt-1 text-[13px] leading-snug text-ink-muted">{sellLeadStep.sub}</p>
+        </div>
+        <TextField
+          label={sellLeadStep.name}
+          autoComplete="name"
+          value={v.name}
+          onChange={(e) => set('name')(e.target.value)}
+          error={errors.name}
         />
+        <div className="grid grid-cols-2 gap-3">
+          <TextField
+            label={sellLeadStep.mobile}
+            type="tel"
+            inputMode="tel"
+            autoComplete="tel"
+            value={v.mobile}
+            onChange={(e) => set('mobile')(e.target.value)}
+            error={errors.mobile}
+          />
+          <TextField
+            label={sellLeadStep.email}
+            type="email"
+            autoComplete="email"
+            value={v.email}
+            onChange={(e) => set('email')(e.target.value)}
+            error={errors.email}
+          />
+        </div>
+        <Honeypot value={company} onChange={setCompany} />
+        <ConsentBlock
+          consent={consent}
+          onConsentChange={setConsent}
+          marketing={marketing}
+          onMarketingChange={setMarketing}
+          error={errors.consent}
+        />
+        {(formError || errors.form) && (
+          <p role="alert" className="text-sm font-medium text-terracotta-text">
+            {formError || errors.form}
+          </p>
+        )}
+        <TextRollButton type="submit" arrow className="mt-1 min-h-11 w-full">
+          {sending ? sellLeadStep.sending : sellLeadStep.submit}
+        </TextRollButton>
+      </form>
+    )
+  }
+
+  return (
+    <form onSubmit={toStepTwo} noValidate action={tab.action} className="grid grid-cols-2 gap-3">
+      <Field field={city} value={v.city} onChange={set('city')} error={errors.city} />
+      <Field field={type} value={v.propertyType} onChange={set('propertyType')} error={errors.propertyType} />
+      <Field field={size} value={v.size} onChange={set('size')} error={errors.size} />
+      <div className={cn('self-end', errors.size && 'mb-[22px]')}>
+        <TextRollButton type="submit" arrow className="min-h-11 w-full px-4">
+          {tab.button}
+        </TextRollButton>
       </div>
-    </div>
+    </form>
   )
 }
 
-function RentPanel() {
-  return (
-    <div className="flex flex-col gap-5 py-2">
-      <p className="text-sm text-muted">{rentComingSoon.message}</p>
-      <Field field={{ name: 'notify-mobile', label: 'Mobile number', type: 'tel', inputMode: 'tel' }} />
-      <TextRollButton variant="outline-green" className="w-full">
-        Notify me
-      </TextRollButton>
-    </div>
-  )
-}
-
-/** §5.2 — hero search card with sliding pill tabs */
+/**
+ * Brief §7.2 — warm glass search card. Tabs: Sell in 24 hrs (default) · Buy ·
+ * Invest, with a sliding indicator. ARIA tabs pattern with roving tabindex and
+ * arrow keys. No framer-motion: the indicator is a CSS transform.
+ */
 export default function HeroSearchCard() {
-  const [activeId, setActiveId] = useState<SearchTab['id']>('sell')
-  const activeTab = searchTabs.find((t) => t.id === activeId)!
+  const [active, setActive] = useState(0)
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([])
+  const uid = useId()
+
+  const onKey = (e: React.KeyboardEvent, i: number) => {
+    const n = searchTabs.length
+    let to = -1
+    if (e.key === 'ArrowRight') to = (i + 1) % n
+    else if (e.key === 'ArrowLeft') to = (i - 1 + n) % n
+    else if (e.key === 'Home') to = 0
+    else if (e.key === 'End') to = n - 1
+    if (to < 0) return
+    e.preventDefault()
+    setActive(to)
+    tabRefs.current[to]?.focus()
+  }
 
   return (
-    <div className="w-full max-w-md rounded-3xl bg-white p-6 shadow-[0_12px_40px_rgba(0,0,0,0.25)] md:p-7 lg:ml-auto">
-      {/* Tabs */}
+    <div className="es-glass es-liquid-edge w-full rounded-[28px] p-4 text-ink sm:p-5 md:p-6">
       <div
         role="tablist"
         aria-label="What would you like to do?"
-        className="mb-6 flex items-center gap-1 overflow-x-auto rounded-full bg-mist p-1 [scrollbar-width:none]"
+        className="relative mb-4 grid grid-cols-3 rounded-full bg-bg-warm p-1"
       >
-        {searchTabs.map((tab) => {
-          const selected = tab.id === activeId
+        {/* Sliding indicator */}
+        <span
+          aria-hidden="true"
+          className="absolute inset-y-1 left-1 rounded-full bg-terracotta shadow-soft transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
+          style={{ width: 'calc((100% - 0.5rem) / 3)', transform: `translateX(${active * 100}%)` }}
+        />
+        {searchTabs.map((tab, i) => {
+          const selected = i === active
           return (
             <button
               key={tab.id}
+              ref={(el) => {
+                tabRefs.current[i] = el
+              }}
+              id={`${uid}-tab-${tab.id}`}
+              type="button"
               role="tab"
               aria-selected={selected}
-              onClick={() => setActiveId(tab.id)}
+              aria-controls={`${uid}-panel-${tab.id}`}
+              tabIndex={selected ? 0 : -1}
+              onClick={() => setActive(i)}
+              onKeyDown={(e) => onKey(e, i)}
               className={cn(
-                'relative shrink-0 rounded-full px-3.5 py-2 text-[13px] font-semibold whitespace-nowrap transition-colors duration-200',
-                selected
-                  ? 'text-white'
-                  : tab.comingSoon
-                    ? 'text-ink-muted'
-                    : 'text-muted hover:text-ink'
+                'relative z-10 min-h-10 rounded-full px-2 text-[13px] font-semibold whitespace-nowrap transition-colors duration-300',
+                selected ? 'text-white' : 'text-ink-muted hover:text-ink'
               )}
             >
-              {selected && (
-                <motion.span
-                  layoutId="hero-tab-pill"
-                  className="absolute inset-0 rounded-full bg-terracotta"
-                  transition={{ type: 'spring', stiffness: 400, damping: 32 }}
-                />
-              )}
-              <span className="relative z-10 inline-flex items-center gap-1.5">
-                {tab.label}
-                {tab.comingSoon && (
-                  <span className="rounded-full bg-marigold px-1.5 py-px text-[9px] font-bold text-soil-900 uppercase tracking-wide">
-                    soon
-                  </span>
-                )}
-              </span>
+              {tab.label}
             </button>
           )
         })}
       </div>
 
-      {/* Panel */}
-      <AnimatePresence mode="wait">
-        <motion.div
-          key={activeId}
+      {searchTabs.map((tab, i) => (
+        <div
+          key={tab.id}
+          id={`${uid}-panel-${tab.id}`}
           role="tabpanel"
-          initial={{ opacity: 0, y: 6 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -6 }}
-          transition={{ duration: 0.22, ease: EASE }}
+          aria-labelledby={`${uid}-tab-${tab.id}`}
+          hidden={i !== active}
         >
-          {activeTab.comingSoon ? (
-            <RentPanel />
-          ) : (
-            <div className="flex flex-col gap-5">
-              {activeTab.fields.map((field) => (
-                <Field key={`${activeId}-${field.name}`} field={field} />
-              ))}
-              <TextRollButton variant="solid" arrow className="mt-1 w-full">
-                {activeTab.button}
-              </TextRollButton>
-            </div>
-          )}
-        </motion.div>
-      </AnimatePresence>
+          {tab.id === 'sell' ? <SellPanel tab={tab} /> : <SearchPanel tab={tab} />}
+        </div>
+      ))}
     </div>
   )
 }

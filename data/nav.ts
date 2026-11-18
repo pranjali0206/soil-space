@@ -3,13 +3,20 @@ export interface NavLink {
   href: string
   /** lucide icon name rendered at small size in mega menus */
   icon?: string
+  /** one-line helper under the label */
+  hint?: string
 }
 
-export interface MegaMenuPromo {
+export interface MegaMenuFeature {
+  eyebrow: string
   title: string
   description: string
   cta: string
   href: string
+  /** which EARTH BRIGHT tint the featured card sits on */
+  tint: 'peach' | 'sage' | 'butter'
+  /** featured image — null until real photography exists (brief §9.5: no AI as real listings) */
+  image: string | null
 }
 
 export interface MegaMenuColumn {
@@ -17,46 +24,83 @@ export interface MegaMenuColumn {
   links: NavLink[]
 }
 
-export interface CategoryNavItem {
+export interface HeaderMenu {
+  id: string
   label: string
   href: string
-  /** items with columns open a mega menu */
-  columns?: MegaMenuColumn[]
-  promo?: MegaMenuPromo
+  columns: MegaMenuColumn[]
+  feature: MegaMenuFeature
 }
 
-export const utilityBar = {
-  defaultCity: 'Delhi NCR',
-  cities: [
-    'Delhi NCR',
-    'Mumbai',
-    'Pune',
-    'Bangalore',
-    'Hyderabad',
-    'Lucknow',
-    'Jaipur',
-  ],
-  expertLabel: 'Talk to an expert',
-  phone: '+91 XXXXX XXXXX', // SAMPLE — replace before launch
-}
-
+/** Brief §7.1 — header chrome */
 export const mainHeader = {
   brand: 'Earth Spaces',
-  searchPlaceholder: 'Search city, locality or project',
-  nriLink: { label: 'For NRIs', href: '/nri' },
+  homeLabel: 'Earth Spaces — home',
+  searchLabel: 'Search',
+  searchPlaceholder: 'Locality or project',
+  searchAction: '/buy',
+  cityLabel: 'City',
   login: { label: 'Login', href: '/contact' },
   primaryCta: { label: 'Sell in 24 hrs', href: '/sell', badge: '24' },
+  openMenu: 'Open menu',
+  closeMenu: 'Close menu',
+  menuTitle: 'Menu',
 }
 
-export const categoryNav: CategoryNavItem[] = [
-  { label: 'Home', href: '/' },
+// SAMPLE — replace before launch. TODO: REAL DATA — cities actually served.
+export const headerCities = [
+  'Delhi NCR',
+  'Mumbai',
+  'Pune',
+  'Bengaluru',
+  'Hyderabad',
+  'Lucknow',
+  'Jaipur',
+]
+
+/** Brief §7.1 — the six menus, in this order. Nowhere else repeats them. */
+export const headerMenus: HeaderMenu[] = [
   {
+    id: 'sell',
+    label: 'Sell in 24 hrs',
+    href: '/sell',
+    columns: [
+      {
+        heading: 'Sell',
+        links: [
+          { label: 'Sell my property', href: '/sell', icon: 'Clock', hint: 'Verified offer within 24 hours of inspection' },
+          { label: 'Check my value', href: '/sell#check-value', icon: 'Calculator', hint: 'A price range with the proof behind it' },
+          { label: 'Fix my papers', href: '/property-check#fix-papers', icon: 'FileCheck', hint: 'Get document-ready first' },
+          { label: 'Sell & upgrade', href: '/sell#upgrade', icon: 'ArrowUpRight' },
+        ],
+      },
+      {
+        heading: 'Good to know',
+        links: [
+          { label: 'How it works', href: '/sell#how-it-works', icon: 'ListChecks' },
+          { label: 'Fees', href: '/sell#fees', icon: 'Receipt' },
+          { label: 'Selling from abroad', href: '/nri', icon: 'Globe' },
+        ],
+      },
+    ],
+    feature: {
+      eyebrow: 'For document-ready properties',
+      title: 'A verified offer within 24 hours of inspection',
+      description: 'Token money the same day. Registration and full payout in 3–15 days.',
+      cta: 'Get my offer',
+      href: '/sell',
+      tint: 'peach',
+      image: null,
+    },
+  },
+  {
+    id: 'buy',
     label: 'Buy',
     href: '/buy',
     columns: [
       {
+        heading: 'Homes',
         links: [
-          { label: 'All verified homes', href: '/buy', icon: 'BadgeCheck' },
           { label: 'Homes under ₹1 Cr', href: '/buy#under-1cr', icon: 'Home' },
           { label: 'Premium homes', href: '/buy#premium', icon: 'Building2' },
           { label: 'Luxury & Platinum', href: '/platinum', icon: 'Gem' },
@@ -64,45 +108,23 @@ export const categoryNav: CategoryNavItem[] = [
         ],
       },
     ],
-    promo: {
-      title: 'Every listing verified',
-      description: 'Title checked, legal cleared — browse with confidence.',
+    feature: {
+      eyebrow: 'Every listing',
+      title: 'Title checked before it is listed',
+      description: 'Browse homes our legal team has already looked through.',
       cta: 'Explore homes',
       href: '/buy',
+      tint: 'sage',
+      image: null,
     },
   },
   {
-    label: 'Sell in 24 hrs',
-    href: '/sell',
-    columns: [
-      {
-        links: [
-          { label: 'Sell my property', href: '/sell', icon: 'Clock' },
-          { label: 'Check property value', href: '/sell#check-value', icon: 'Calculator' },
-          { label: 'Fix my papers', href: '/property-check#fix-papers', icon: 'FileCheck' },
-          { label: 'Sell & upgrade', href: '/sell#upgrade', icon: 'ArrowUpRight' },
-        ],
-      },
-      {
-        links: [
-          { label: 'NRI selling', href: '/nri', icon: 'Globe' },
-          { label: 'How it works', href: '/sell#how-it-works', icon: 'ListChecks' },
-          { label: 'Fees', href: '/sell#fees', icon: 'Receipt' },
-        ],
-      },
-    ],
-    promo: {
-      title: 'Offer in 24 hours',
-      description: 'Verified offer and token money within 24 hours of inspection.',
-      cta: 'Get my estimate',
-      href: '/sell',
-    },
-  },
-  {
+    id: 'invest',
     label: 'Invest',
     href: '/invest',
     columns: [
       {
+        heading: 'Opportunities',
         links: [
           { label: 'Plots & land', href: '/invest#plots', icon: 'LandPlot' },
           { label: 'Pre-leased commercial', href: '/invest#pre-leased', icon: 'Store' },
@@ -111,126 +133,106 @@ export const categoryNav: CategoryNavItem[] = [
         ],
       },
       {
+        heading: 'Tools',
         links: [
-          { label: 'Fractional (via partners)', href: '/invest#fractional', icon: 'PieChart' },
+          { label: 'Fractional, via SEBI-registered partners', href: '/invest#fractional', icon: 'PieChart' },
           { label: 'Platinum land banking', href: '/platinum', icon: 'Vault' },
-          { label: 'ROI calculator', href: '/invest#roi', icon: 'Calculator' },
+          { label: 'Returns calculator', href: '/invest#roi', icon: 'Calculator' },
         ],
       },
     ],
-    promo: {
+    feature: {
+      eyebrow: 'Exit desk',
       title: 'Invest with an exit plan',
-      description: 'Every investment can be sold back through our 24-hour process.',
-      cta: 'See investments',
+      description: 'Sell anything you bought through us with the same 24-hour process.',
+      cta: 'See how it works',
       href: '/invest',
+      tint: 'butter',
+      image: null,
     },
   },
   {
+    id: 'commercial',
     label: 'Commercial',
     href: '/commercial',
     columns: [
       {
+        heading: 'Spaces',
         links: [
           { label: 'Shops', href: '/commercial#shops', icon: 'Store' },
           { label: 'Offices', href: '/commercial#offices', icon: 'Briefcase' },
           { label: 'Warehouses', href: '/commercial#warehouses', icon: 'Warehouse' },
           { label: 'Showrooms', href: '/commercial#showrooms', icon: 'PanelsTopLeft' },
-          { label: 'Buildings', href: '/commercial#buildings', icon: 'Building' },
+          { label: 'Whole buildings', href: '/commercial#buildings', icon: 'Building' },
         ],
       },
     ],
-    promo: {
+    feature: {
+      eyebrow: 'Buy, sell or lease',
       title: 'Commercial spaces, verified',
-      description: 'Shops to full buildings — titles checked before listing.',
+      description: 'Shops to full buildings, with titles checked before listing.',
       cta: 'Explore commercial',
       href: '/commercial',
+      tint: 'peach',
+      image: null,
     },
   },
   {
-    label: 'Home Loans',
-    href: '/loans',
-    columns: [
-      {
-        links: [
-          { label: 'Home loan', href: '/loans', icon: 'Home' },
-          { label: 'Loan against property', href: '/loans#lap', icon: 'Landmark' },
-          { label: 'Balance transfer', href: '/loans#balance-transfer', icon: 'ArrowLeftRight' },
-        ],
-      },
-      {
-        links: [
-          { label: 'Eligibility', href: '/loans#eligibility', icon: 'UserCheck' },
-          { label: 'EMI calculator', href: '/loans#emi', icon: 'Calculator' },
-          { label: 'Credit score', href: '/loans#credit-score', icon: 'Gauge' },
-        ],
-      },
-    ],
-    promo: {
-      title: 'Loans through partner banks',
-      description: 'Instant eligibility check and help until disbursal.',
-      cta: 'Check eligibility',
-      href: '/loans',
-    },
-  },
-  {
-    label: 'Property Check',
-    href: '/property-check',
-    columns: [
-      {
-        links: [
-          { label: 'Title report', href: '/property-check#title', icon: 'FileSearch' },
-          { label: 'Encumbrance check', href: '/property-check#encumbrance', icon: 'ShieldCheck' },
-          { label: 'Land records / namantaran status', href: '/property-check#land-records', icon: 'ScrollText' },
-          { label: 'RERA project check', href: '/property-check#rera', icon: 'BadgeCheck' },
-          { label: 'Sample report', href: '/property-check#sample', icon: 'FileText' },
-        ],
-      },
-    ],
-    promo: {
-      title: 'Know before you sign',
-      description: 'Independent checks on any property, yours or one you want.',
-      cta: 'Order a check',
-      href: '/property-check',
-    },
-  },
-  {
-    label: 'Legal',
+    id: 'services',
+    label: 'Services',
     href: '/legal',
     columns: [
       {
+        heading: 'Money',
         links: [
-          { label: 'Registration & stamp duty', href: '/legal#registration', icon: 'Stamp' },
-          { label: 'Mutation (namantaran)', href: '/legal#mutation', icon: 'RefreshCw' },
-          { label: 'Sada chitthi regularisation', href: '/legal#regularisation', icon: 'FileCheck' },
-          { label: 'Agreements', href: '/legal#agreements', icon: 'FileSignature' },
+          { label: 'Home loans', href: '/loans', icon: 'Home', hint: 'Through partner banks' },
+          { label: 'Loan against property', href: '/loans#lap', icon: 'Landmark' },
         ],
       },
+      {
+        heading: 'Paperwork',
+        links: [
+          { label: 'Property check', href: '/property-check', icon: 'FileSearch', hint: 'Title, encumbrance, land records' },
+          { label: 'Legal & registration', href: '/legal', icon: 'Stamp', hint: 'Through to namantaran' },
+        ],
+      },
+      {
+        heading: 'From abroad',
+        links: [{ label: 'NRI desk', href: '/nri', icon: 'Globe', hint: 'Power of attorney, TDS, video inspection' }],
+      },
     ],
-    promo: {
-      title: 'One legal team, start to finish',
-      description: 'From title check to namantaran — handled for you.',
-      cta: 'Talk to legal',
-      href: '/legal',
+    feature: {
+      eyebrow: 'One team',
+      title: 'From title check to namantaran',
+      description: 'Documents, bank NOC, registration and mutation — handled by one team.',
+      cta: 'Talk to an expert',
+      href: '/contact',
+      tint: 'sage',
+      image: null,
     },
   },
   {
+    id: 'insights',
     label: 'Insights',
     href: '/insights',
     columns: [
       {
+        heading: 'Read',
         links: [
           { label: 'City price trends', href: '/insights#trends', icon: 'TrendingUp' },
-          { label: 'Market reports', href: '/insights#reports', icon: 'BarChart3' },
+          { label: 'Circle rate vs market rate', href: '/insights#circle-rates', icon: 'BarChart3' },
           { label: 'Guides', href: '/insights#guides', icon: 'BookOpen' },
-          { label: 'News', href: '/insights#news', icon: 'Newspaper' },
         ],
       },
     ],
-    promo: {
+    feature: {
+      eyebrow: 'Source and date on every chart',
       title: 'Decide with data',
-      description: 'Registered deals, circle rates and trends for your city.',
+      description: 'Registered deals, circle rates and growth drivers for your city.',
       cta: 'See insights',
       href: '/insights',
+      tint: 'butter',
+      image: null,
     },
   },
 ]

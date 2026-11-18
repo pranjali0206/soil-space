@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react'
 
 export interface ScrollState {
-  /** past ~80% of the viewport height (hero) */
+  /** scrolled at all — the header turns to frosted glass and shrinks (brief §7.1) */
   scrolled: boolean
   /** scrolling down and far enough from the top to hide chrome */
   hidden: boolean
@@ -12,8 +12,8 @@ export interface ScrollState {
 }
 
 /**
- * Single source of truth for header/category-nav coordination so both
- * fixed elements hide and reveal in sync.
+ * Scroll state for the header: shrink + glass once scrolled, hide while
+ * scrolling down, return on scroll up.
  */
 export function useScrollState(): ScrollState {
   const [state, setState] = useState<ScrollState>({
@@ -32,7 +32,7 @@ export function useScrollState(): ScrollState {
       const goingDown = y > lastY
       setState((prev) => {
         const next: ScrollState = {
-          scrolled: y > window.innerHeight * 0.8,
+          scrolled: y > 24,
           hidden: goingDown && y > 200,
           atTop: y < 40,
         }
@@ -63,4 +63,3 @@ export function useScrollState(): ScrollState {
   return state
 }
 
-export const EASE_REVEAL = [0.22, 1, 0.36, 1] as const
