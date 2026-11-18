@@ -13,8 +13,11 @@ export interface SellStep {
   description: string
 }
 
-/** §5.5 — "Sell your property the easy way" (Opendoor pattern) */
+/** Brief §7.5 — "Sell the easy way" */
+export const sellSectionEyebrow = 'How it works'
 export const sellSectionTitle = 'Sell your property the easy way'
+export const sellSectionIntro =
+  'Six steps and one team. Here is exactly what happens between your first call and the money in your account.'
 
 export const sellSteps: SellStep[] = [
   {
@@ -67,7 +70,5 @@ export const sellSteps: SellStep[] = [
   },
 ]
 
-export const sellStepsCta = { label: 'Get my price estimate', href: '/sell' }
-
-/** auto-advance interval per step, ms */
-export const stepAdvanceMs = 4500
+/** Secondary CTA — the page's primary decisions are hero, Check your value, Platinum and Final CTA (brief §6) */
+export const sellStepsCta = { label: 'See how pricing works', href: '/sell#how-it-works' }

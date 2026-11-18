@@ -1,12 +1,9 @@
-'use client'
-
-import { motion, useReducedMotion } from 'framer-motion'
+import { cn } from '@/lib/utils'
+import { LegalReviewTag } from '@/components/ui/SampleTag'
+import AssuredBadge from './AssuredBadge'
 import { whyColumns, whyStatement } from '@/data/trust'
-import WordReveal from '@/components/motion/WordReveal'
 
-const EASE = [0.22, 1, 0.36, 1] as const
-
-/* Original line-art icons, 72×72, soil strokes + one green accent each. */
+/* Original line-art icons, 72×72: soil strokes plus one leaf accent each. */
 interface IconPath {
   d: string
   accent?: boolean
@@ -62,94 +59,64 @@ const whyIconPaths: Record<string, IconPath[]> = {
   ],
 }
 
+/** Self-drawing (CSS, via data-draw + pathLength=1) once it scrolls into view */
 function DrawnIcon({ icon }: { icon: string }) {
-  const reduced = useReducedMotion()
   const paths = whyIconPaths[icon] ?? whyIconPaths.Clock
-
   return (
-    <svg
-      viewBox="0 0 72 72"
-      width={72}
-      height={72}
-      fill="none"
-      aria-hidden="true"
-      className="mx-auto"
-    >
-      {paths.map((p, i) => (
-        <motion.path
-          key={i}
-          d={p.d}
-          stroke={p.accent ? '#3E7B4F' : '#5B3A29'}
-          strokeWidth={1.5}
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          initial={reduced ? undefined : { pathLength: 0, opacity: 0 }}
-          whileInView={reduced ? undefined : { pathLength: 1, opacity: 1 }}
-          viewport={{ once: true, amount: 0.5 }}
-          transition={{
-            duration: 0.9,
-            delay: 0.15 + i * 0.08,
-            ease: EASE,
-          }}
-        />
-      ))}
-    </svg>
+    <span data-draw className="es-draw-unit block">
+      <svg viewBox="0 0 72 72" width={64} height={64} fill="none" aria-hidden="true">
+        {paths.map((p, i) => (
+          <path
+            key={i}
+            d={p.d}
+            pathLength={1}
+            stroke={p.accent ? '#266B44' : '#5B3A29'}
+            strokeWidth={1.5}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        ))}
+      </svg>
+    </span>
   )
 }
 
+/**
+ * Brief §7.7 — "Our promises". Your heading and intro, the six promises as
+ * cards (escrow on a sage card), staggered rise, and the Earth Spaces Assured
+ * badge. Server component; only the badge is a client island.
+ */
 export default function TrustWhy() {
   return (
-    <section className="bg-white py-16 md:py-28" aria-labelledby="why-title">
-      <div className="mx-auto max-w-[1240px] px-4 md:px-8">
-        {/* Intro — heading + small text */}
-        <div className="mx-auto mb-14 max-w-2xl text-center md:mb-20">
-          <motion.p
-            className="mb-5 text-[12px] font-bold tracking-[0.18em] text-green-700 uppercase"
-            initial={{ opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.6 }}
-            transition={{ duration: 0.6, ease: EASE }}
-          >
-            {whyStatement.eyebrow}
-          </motion.p>
-
-          <h2
-            id="why-title"
-            className="font-heading text-[30px] leading-[1.14] font-bold text-soil-900 md:text-[46px]"
-          >
-            <WordReveal as="span">{whyStatement.heading}</WordReveal>
+    <section className="bg-bg-warm py-[72px] md:py-32" aria-labelledby="why-title">
+      <div className="mx-auto max-w-[1320px] px-4 md:px-8">
+        <div className="relative z-20 mx-auto mb-10 max-w-2xl text-center md:mb-14" data-reveal>
+          <p className="text-[12px] font-semibold tracking-[0.14em] text-leaf-deep uppercase">{whyStatement.eyebrow}</p>
+          <h2 id="why-title" className="font-heading mt-4 text-[32px] leading-[1.1] font-bold text-soil md:text-[52px]">
+            {whyStatement.heading}
           </h2>
-
-          <motion.p
-            className="mx-auto mt-5 text-[16px] leading-relaxed text-muted md:mt-6 md:text-[17px]"
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.4 }}
-            transition={{ duration: 0.7, delay: 0.15, ease: EASE }}
-          >
-            {whyStatement.sub}
-          </motion.p>
+          <p className="mx-auto mt-5 text-base leading-relaxed text-ink-muted md:text-lg">{whyStatement.sub}</p>
+          <div className="mt-7">
+            <AssuredBadge />
+          </div>
         </div>
 
-        {/* 6 columns — swipe on mobile, grid from md */}
-        <ul className="flex snap-x snap-mandatory gap-6 overflow-x-auto pb-2 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:grid md:grid-cols-3 md:gap-x-6 md:gap-y-12 md:overflow-visible md:pb-0 lg:grid-cols-6">
+        <ul className="grid gap-3 sm:grid-cols-2 md:gap-4 lg:grid-cols-3">
           {whyColumns.map((col, i) => (
-            <motion.li
+            <li
               key={col.title}
-              className="w-[220px] shrink-0 snap-center text-center md:w-auto"
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 0.7, delay: i * 0.08, ease: EASE }}
+              data-reveal
+              data-reveal-delay={String((i % 3) * 0.08)}
+              className={cn(
+                'flex flex-col rounded-[28px] border p-6 md:p-8',
+                col.sage ? 'border-transparent bg-tint-sage' : 'border-hairline bg-white shadow-card'
+              )}
             >
               <DrawnIcon icon={col.icon} />
-              <h3 className="mb-1.5 mt-4 text-[16px] font-bold text-ink">
-                {col.title}
-              </h3>
-              <p className="text-sm leading-relaxed text-muted">
-                {col.description}
-              </p>
-            </motion.li>
+              <h3 className="font-heading mt-5 text-[22px] leading-snug font-bold text-soil">{col.title}</h3>
+              <p className="mt-2 text-[15px] leading-relaxed text-ink-muted">{col.description}</p>
+              {col.legalReview && <LegalReviewTag className="mt-4 self-start" />}
+            </li>
           ))}
         </ul>
       </div>

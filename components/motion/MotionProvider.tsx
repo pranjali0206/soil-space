@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect } from 'react'
+import { loadGsap } from '@/lib/gsap'
 
 /**
  * Brief §5 — Lenis + GSAP ScrollTrigger, loaded *after* the hero has appeared.
@@ -22,15 +23,11 @@ export default function MotionProvider() {
     let cancelled = false
 
     const boot = async () => {
-      const [{ gsap }, { ScrollTrigger }, lenisModule] = await Promise.all([
-        import('gsap'),
-        import('gsap/ScrollTrigger'),
-        import('lenis'),
-      ])
+      // Same GSAP instances the section scenes use (lib/gsap.ts)
+      const [{ gsap, ScrollTrigger }, lenisModule] = await Promise.all([loadGsap(), import('lenis')])
       if (cancelled) return
 
       const Lenis = lenisModule.default
-      gsap.registerPlugin(ScrollTrigger)
 
       const lenis = new Lenis({ lerp: 0.1 })
 
@@ -45,6 +42,16 @@ export default function MotionProvider() {
       // Generic opt-in reveal: any element with data-reveal rises once.
       // The class gate means elements only go transparent after GSAP is here.
       document.documentElement.classList.add('es-reveal-ready')
+
+      // Self-drawing line icons: [data-draw] gets .es-drawn once in view (CSS draws the strokes)
+      const drawn = gsap.utils.toArray<HTMLElement>('[data-draw]').map((el) =>
+        ScrollTrigger.create({
+          trigger: el,
+          start: 'top 88%',
+          once: true,
+          onEnter: () => el.classList.add('es-drawn'),
+        })
+      )
 
       const mm = gsap.matchMedia()
 
@@ -102,6 +109,7 @@ export default function MotionProvider() {
 
       cleanup = () => {
         mm.revert()
+        drawn.forEach((t) => t.kill())
         gsap.ticker.remove(raf)
         lenis.off('scroll', onScroll)
         lenis.destroy()

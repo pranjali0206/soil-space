@@ -542,6 +542,81 @@ dialog.es-sheet[open] {
   animation: es-topline 0.9s var(--ease-earth) forwards;
 }
 
+/* ---------------------------------------------------------------------------
+   Self-drawing line icons ([data-draw] → .es-drawn, set by MotionProvider).
+   Gated on .es-reveal-ready so icons are fully drawn without JS or with
+   reduced motion. Lucide strokes are short in a 24-unit box, so a 120-unit
+   dash covers them; custom icons use pathLength="1" with .es-draw-unit.
+   --------------------------------------------------------------------------- */
+.es-reveal-ready [data-draw] svg :is(path, circle, rect, line, polyline, ellipse) {
+  stroke-dasharray: 120;
+  stroke-dashoffset: 120;
+  transition: stroke-dashoffset 1.3s var(--ease-earth);
+}
+.es-reveal-ready [data-draw].es-drawn svg :is(path, circle, rect, line, polyline, ellipse) {
+  stroke-dashoffset: 0;
+}
+.es-reveal-ready [data-draw].es-draw-unit svg :is(path, circle, rect, line, polyline, ellipse) {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.es-reveal-ready [data-draw].es-draw-unit.es-drawn svg :is(path, circle, rect, line, polyline, ellipse) {
+  stroke-dashoffset: 0;
+}
+[data-draw] svg :is(path, circle, rect, line, polyline, ellipse):nth-child(2) { transition-delay: 0.08s; }
+[data-draw] svg :is(path, circle, rect, line, polyline, ellipse):nth-child(3) { transition-delay: 0.16s; }
+[data-draw] svg :is(path, circle, rect, line, polyline, ellipse):nth-child(4) { transition-delay: 0.24s; }
+[data-draw] svg :is(path, circle, rect, line, polyline, ellipse):nth-child(5) { transition-delay: 0.32s; }
+[data-draw] svg :is(path, circle, rect, line, polyline, ellipse):nth-child(6) { transition-delay: 0.4s; }
+
+/* Phone screens in "Sell the easy way" — cross-fade on [data-on] */
+.es-screen {
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 0.45s var(--ease-earth),
+    transform 0.45s var(--ease-earth);
+}
+.es-screen[data-on] {
+  opacity: 1;
+  transform: none;
+}
+/* Children of a live screen arrive one by one */
+.es-screen[data-on] .es-stagger > * {
+  animation: es-fade-up 0.45s var(--ease-earth) both;
+}
+.es-screen[data-on] .es-stagger > *:nth-child(2) { animation-delay: 0.12s; }
+.es-screen[data-on] .es-stagger > *:nth-child(3) { animation-delay: 0.24s; }
+.es-screen[data-on] .es-stagger > *:nth-child(4) { animation-delay: 0.36s; }
+.es-screen[data-on] .es-stagger > *:nth-child(5) { animation-delay: 0.48s; }
+
+/* Height unfold without measuring: grid rows 0fr → 1fr */
+.es-unfold {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.6s var(--ease-earth);
+}
+.es-unfold[data-open] {
+  grid-template-rows: 1fr;
+}
+.es-unfold > * {
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Seedling loader inside a button */
+@keyframes es-grow-loop {
+  0% { stroke-dashoffset: 1; }
+  60%, 100% { stroke-dashoffset: 0; }
+}
+.es-seedling-loader :is(path) {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: es-grow-loop 1.1s var(--ease-earth) infinite;
+}
+.es-seedling-loader path:nth-child(2) { animation-delay: 0.15s; }
+.es-seedling-loader path:nth-child(3) { animation-delay: 0.3s; }
+
 /* GSAP reveal targets start hidden only once GSAP has claimed them, so the
    page is readable if JS never arrives. */
 .es-reveal-ready [data-reveal] {
@@ -579,6 +654,16 @@ dialog.es-sheet[open] {
 
   .es-progress {
     display: none;
+  }
+
+  .es-screen,
+  .es-unfold {
+    transition: none;
+  }
+  .es-screen[data-on] .es-stagger > *,
+  .es-seedling-loader path {
+    animation: none;
+    stroke-dashoffset: 0;
   }
 }
 

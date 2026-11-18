@@ -10,10 +10,10 @@ import { faqs } from '@/data/faqs'
 import Hero from '@/components/sections/Hero'
 import CategoryStrip from '@/components/sections/CategoryStrip'
 import TrustBar from '@/components/sections/TrustBar'
-import TrustWhy from '@/components/sections/TrustWhy'
 
 // Below-the-fold sections ship as separate chunks (SSR kept) to spread hydration work
 const SellEasyWay = dynamic(() => import('@/components/sections/SellEasyWay'))
+const TrustWhy = dynamic(() => import('@/components/sections/TrustWhy'))
 const Comparison = dynamic(() => import('@/components/sections/Comparison'))
 const CheckValueBand = dynamic(() => import('@/components/sections/CheckValueBand'))
 const CardRows = dynamic(() => import('@/components/sections/CardRows'))
@@ -51,9 +51,9 @@ export default function Home() {
           <Hero />
           <CategoryStrip />
           <TrustBar />
-          <TrustWhy />
           <SellEasyWay />
           <Comparison />
+          <TrustWhy />
           <CheckValueBand />
           <CardRows />
           <ServiceIconRow />

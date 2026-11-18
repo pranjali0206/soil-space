@@ -1,208 +1,218 @@
 'use client'
 
-import { useState } from 'react'
-import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
-import { Loader2 } from 'lucide-react'
-import { checkValueBand } from '@/data/site'
+import { useRef, useState } from 'react'
+import { ArrowRight } from 'lucide-react'
+import { cn } from '@/lib/utils'
+import { prefersReducedMotion } from '@/lib/gsap'
+import { SelectField, TextField } from '@/components/forms/FormParts'
+import TextRollButton from '@/components/motion/TextRollButton'
+import SampleTag from '@/components/ui/SampleTag'
+import { checkValueBand as copy } from '@/data/site'
 import { searchCities, propertyTypes } from '@/data/search'
-import CountUp from '@/components/motion/CountUp'
-
-const EASE = [0.22, 1, 0.36, 1] as const
 
 type Phase = 'idle' | 'loading' | 'result'
 
-// SAMPLE — replace before launch: illustrative estimate maths only
-const SAMPLE_RATE_PER_SQFT = 7450
+/** ₹ in lakh / crore, the way Indian buyers read prices */
+function inr(n: number) {
+  if (n >= 1_00_00_000) return `₹${(n / 1_00_00_000).toFixed(2).replace(/\.?0+$/, '')} Cr`
+  return `₹${Math.round(n / 1_00_000)} L`
+}
 
-/** Breakdown rows positioned on a shared price axis. SAMPLE positions. */
-const breakdownBars = [
-  { left: 8, width: 22 }, // circle rate
-  { left: 30, width: 34 }, // recent registered deals nearby
-  { left: 48, width: 40 }, // current asking prices
-  { left: 58, width: 0, marker: true }, // your estimate
-]
+function SeedlingLoader() {
+  return (
+    <svg viewBox="0 0 24 24" className="es-seedling-loader h-6 w-6" fill="none" aria-hidden="true">
+      <path d="M12 21 V11" pathLength={1} stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+      <path
+        d="M12 14 C9 14 6 12 5.5 8 C9 8 12 10 12 14Z"
+        pathLength={1}
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M12 11 C15 11 18 9 18.5 5 C15 5 12 7 12 11Z"
+        pathLength={1}
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinejoin="round"
+      />
+    </svg>
+  )
+}
 
+/**
+ * Brief §7.8 — a wide sunset band (ink text only), grain and sunrise glow.
+ * City, type and size, then the button morphs into a seedling loader, then a
+ * result card unfolds: price range, tier, and "Why this price?" with a source
+ * and date on every row and a marker for where the estimate sits. All Sample.
+ * No framer-motion: the morph and the unfold are CSS transitions.
+ */
 export default function CheckValueBand() {
-  const reduced = useReducedMotion()
-  const [city, setCity] = useState(searchCities[0])
-  const [type, setType] = useState(propertyTypes[0])
+  const [city, setCity] = useState('')
+  const [type, setType] = useState('')
   const [size, setSize] = useState('')
+  const [errors, setErrors] = useState<Partial<Record<'city' | 'type' | 'size', string>>>({})
   const [phase, setPhase] = useState<Phase>('idle')
+  const resultRef = useRef<HTMLDivElement>(null)
 
-  const sqft = Math.max(Number.parseInt(size, 10) || 1200, 100)
-  // SAMPLE — replace before launch
-  const low = Math.round((sqft * SAMPLE_RATE_PER_SQFT * 0.92) / 10000) * 10000
-  const high = Math.round((sqft * SAMPLE_RATE_PER_SQFT * 1.08) / 10000) * 10000
-  const tier = high >= 10000000 ? 'Gold' : 'Silver'
+  const sqft = Math.max(Number.parseInt(size.replace(/[^\d]/g, ''), 10) || 0, 100)
+  // SAMPLE — illustrative maths only
+  const low = Math.round((sqft * copy.sampleRatePerSqft * 0.92) / 1_00_000) * 1_00_000
+  const high = Math.round((sqft * copy.sampleRatePerSqft * 1.08) / 1_00_000) * 1_00_000
+  const tier = high >= 25_00_00_000 ? 'Platinum' : high >= 1_00_00_000 ? 'Gold' : 'Silver'
 
-  function handleSubmit(e: React.FormEvent) {
+  const submit = (e: React.FormEvent) => {
     e.preventDefault()
     if (phase === 'loading') return
+    const errs: typeof errors = {}
+    if (!city) errs.city = copy.errors.city
+    if (!type) errs.type = copy.errors.type
+    if (!size.replace(/[^\d]/g, '')) errs.size = copy.errors.size
+    setErrors(errs)
+    if (Object.keys(errs).length) return
     setPhase('loading')
-    window.setTimeout(() => setPhase('result'), reduced ? 200 : 1200)
+    window.setTimeout(
+      () => {
+        setPhase('result')
+        requestAnimationFrame(() => resultRef.current?.focus())
+      },
+      prefersReducedMotion() ? 150 : 1300
+    )
   }
 
+  const loading = phase === 'loading'
+
   return (
-    <section className="py-16 md:py-28" aria-labelledby="check-value-title">
-      <div className="mx-auto max-w-[1240px] px-4 md:px-8">
-        <div className="rounded-[32px] bg-leaf-deep px-6 py-12 text-white md:px-14 md:py-16">
+    <section
+      aria-labelledby="check-value-title"
+      className="es-grain es-grain-strong relative isolate overflow-hidden bg-sunset"
+    >
+      <div className="es-glow" aria-hidden="true" />
+      <div className="relative mx-auto grid max-w-[1320px] items-center gap-10 px-4 py-[72px] md:px-8 md:py-32 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+        <div data-reveal>
+          <p className="text-[12px] font-semibold tracking-[0.14em] text-ink uppercase">{copy.eyebrow}</p>
           <h2
             id="check-value-title"
-            className="font-heading mx-auto mb-8 max-w-2xl text-center text-[28px] font-bold leading-tight md:mb-10 md:text-[42px]"
+            className="font-heading mt-4 text-[34px] leading-[1.06] font-bold text-ink md:text-[56px]"
           >
-            {checkValueBand.heading}
+            {copy.heading}
           </h2>
+          <p className="mt-4 max-w-md text-base leading-relaxed text-ink md:text-lg">{copy.sub}</p>
+        </div>
 
-          <form
-            onSubmit={handleSubmit}
-            className="mx-auto flex max-w-3xl flex-col gap-3 rounded-3xl bg-white/10 p-3 backdrop-blur-sm md:flex-row md:items-center md:rounded-full"
-          >
-            <label className="sr-only" htmlFor="cv-city">
-              City
-            </label>
-            <select
-              id="cv-city"
+        <div className="rounded-[28px] bg-white p-5 shadow-lifted md:p-8">
+          <form onSubmit={submit} noValidate className="grid gap-3 sm:grid-cols-3">
+            <SelectField
+              label="City"
               value={city}
               onChange={(e) => setCity(e.target.value)}
-              className="h-12 flex-1 rounded-full border border-white/25 bg-transparent px-5 text-[15px] text-white outline-none [&>option]:text-ink"
-            >
-              {searchCities.map((c) => (
-                <option key={c}>{c}</option>
-              ))}
-            </select>
-
-            <label className="sr-only" htmlFor="cv-type">
-              Property type
-            </label>
-            <select
-              id="cv-type"
+              options={searchCities}
+              placeholder="Select"
+              error={errors.city}
+            />
+            <SelectField
+              label="Property type"
               value={type}
               onChange={(e) => setType(e.target.value)}
-              className="h-12 flex-1 rounded-full border border-white/25 bg-transparent px-5 text-[15px] text-white outline-none [&>option]:text-ink"
-            >
-              {propertyTypes.map((t) => (
-                <option key={t}>{t}</option>
-              ))}
-            </select>
-
-            <label className="sr-only" htmlFor="cv-size">
-              Approximate size in square feet
-            </label>
-            <input
-              id="cv-size"
-              type="text"
+              options={propertyTypes}
+              placeholder="Select"
+              error={errors.type}
+            />
+            <TextField
+              label="Size (sq ft)"
               inputMode="numeric"
-              placeholder="Size (sq ft)"
+              placeholder="e.g. 1,200"
               value={size}
               onChange={(e) => setSize(e.target.value)}
-              className="h-12 flex-1 rounded-full border border-white/25 bg-transparent px-5 text-[15px] text-white placeholder:text-white/60 outline-none"
+              error={errors.size}
             />
-
-            <motion.button
-              type="submit"
-              layout
-              whileTap={{ scale: 0.97 }}
-              className="flex h-12 items-center justify-center rounded-full bg-white px-7 text-[15px] font-semibold text-green-700 transition-colors hover:bg-green-50"
-              aria-live="polite"
-            >
-              {phase === 'loading' ? (
-                <Loader2 className="h-5 w-5 animate-spin" aria-label="Checking value" />
-              ) : (
-                checkValueBand.button
-              )}
-            </motion.button>
+            <div className="flex justify-center sm:col-span-3">
+              {/* Primary CTA — one of the page's four decision points (brief §6) */}
+              <button
+                type="submit"
+                aria-busy={loading}
+                className={cn(
+                  'es-liquid-edge relative inline-flex h-12 items-center justify-center gap-2 overflow-hidden rounded-full bg-terracotta font-semibold text-white shadow-soft transition-[width,background-color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-terracotta-hover motion-reduce:transition-none',
+                  loading ? 'w-12' : 'w-full'
+                )}
+              >
+                {loading ? (
+                  <>
+                    <SeedlingLoader />
+                    <span className="sr-only">{copy.checking}</span>
+                  </>
+                ) : (
+                  <>
+                    {copy.button}
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </>
+                )}
+              </button>
+            </div>
           </form>
 
-          <AnimatePresence>
-            {phase === 'result' && (
-              <motion.div
-                key="result"
-                initial={reduced ? { opacity: 0 } : { opacity: 0, height: 0 }}
-                animate={reduced ? { opacity: 1 } : { opacity: 1, height: 'auto' }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.6, ease: EASE }}
-                className="overflow-hidden"
-              >
-                <div className="mx-auto mt-8 max-w-3xl rounded-3xl bg-white p-6 text-ink shadow-[0_12px_32px_rgba(59,38,24,0.1)] md:p-8">
-                  <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-center">
+          {/* Result — unfolds without measuring (grid rows 0fr → 1fr) */}
+          <div className="es-unfold" data-open={phase === 'result' ? '' : undefined} aria-live="polite">
+            <div>
+              {phase === 'result' && (
+                <div ref={resultRef} tabIndex={-1} className="mt-6 border-t border-hairline pt-6 outline-none">
+                  <div className="flex flex-wrap items-start justify-between gap-3">
                     <div>
-                      <p className="mb-1 text-sm text-muted">
-                        Estimated range for a {type.toLowerCase()} in {city}
+                      <p className="text-sm text-ink-muted">
+                        {copy.resultFor.replace('{type}', type.toLowerCase()).replace('{city}', city)}
                       </p>
-                      <p className="font-heading text-[26px] font-bold text-soil-900 md:text-[32px]">
-                        <CountUp value={low} prefix="₹" duration={1200} /> –{' '}
-                        <CountUp value={high} prefix="₹" duration={1400} />
+                      <p className="font-heading mt-1 text-[30px] leading-tight font-bold text-soil tabular-nums md:text-[36px]">
+                        {inr(low)} – {inr(high)}
                       </p>
                     </div>
-                    <motion.span
-                      initial={reduced ? { opacity: 0 } : { scale: 0.4, opacity: 0 }}
-                      animate={reduced ? { opacity: 1 } : { scale: 1, opacity: 1 }}
-                      transition={
-                        reduced
-                          ? { duration: 0.3 }
-                          : { type: 'spring', stiffness: 120, damping: 20, delay: 0.5 }
-                      }
-                      className="rounded-full bg-green-100 px-4 py-1.5 text-sm font-bold text-green-900"
-                    >
-                      {tier} tier
-                    </motion.span>
+                    <div className="flex items-center gap-2">
+                      <span className="rounded-full bg-tint-sage px-3 py-1 text-sm font-bold text-leaf-deep">
+                        {tier} {copy.tierSuffix}
+                      </span>
+                      <SampleTag />
+                    </div>
                   </div>
 
-                  <div className="mt-6 border-t border-soil-200 pt-5">
-                    <p className="mb-4 text-sm font-semibold text-ink">
-                      {checkValueBand.breakdownTitle}
-                    </p>
-                    <ul className="space-y-3">
-                      {checkValueBand.breakdownItems.map((label, i) => {
-                        const bar = breakdownBars[i] ?? breakdownBars[0]
-                        return (
-                          <li
-                            key={label}
-                            className="flex flex-col gap-1.5 md:flex-row md:items-center md:gap-4"
-                          >
-                            <span className="w-56 shrink-0 text-[13px] text-muted">
-                              {label}
-                            </span>
-                            <div className="relative h-1.5 flex-1 rounded-full bg-soil-200">
-                              {bar.marker ? (
-                                <motion.span
-                                  initial={reduced ? undefined : { scale: 0 }}
-                                  animate={reduced ? undefined : { scale: 1 }}
-                                  transition={{
-                                    type: 'spring',
-                                    stiffness: 120,
-                                    damping: 20,
-                                    delay: 0.8,
-                                  }}
-                                  className="absolute top-1/2 h-3.5 w-3.5 -translate-y-1/2 rounded-full border-2 border-white bg-marigold shadow"
-                                  style={{ left: `${bar.left}%` }}
-                                />
-                              ) : (
-                                <motion.span
-                                  initial={reduced ? undefined : { scaleX: 0 }}
-                                  animate={reduced ? undefined : { scaleX: 1 }}
-                                  transition={{
-                                    duration: 0.7,
-                                    delay: 0.4 + i * 0.12,
-                                    ease: EASE,
-                                  }}
-                                  className="absolute top-0 h-full origin-left rounded-full bg-green-500"
-                                  style={{ left: `${bar.left}%`, width: `${bar.width}%` }}
-                                />
-                              )}
-                            </div>
-                          </li>
-                        )
-                      })}
-                    </ul>
-                    <p className="mt-4 text-xs text-muted">
-                      {checkValueBand.sampleLabel}
-                    </p>
+                  <p className="mt-6 text-sm font-semibold text-ink">{copy.breakdownTitle}</p>
+                  <ul className="mt-3 space-y-4">
+                    {copy.rows.map((row) => (
+                      <li key={row.id}>
+                        <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5">
+                          <span className="text-[13px] font-semibold text-ink">{row.label}</span>
+                          <span className="text-[13px] text-ink tabular-nums">{row.value}</span>
+                        </div>
+                        <div className="relative mt-2 h-1.5 rounded-full bg-hairline">
+                          <span
+                            className="es-fade-up absolute top-0 h-full rounded-full bg-leaf"
+                            style={{ left: `${row.bar.left}%`, width: `${row.bar.width}%` }}
+                          />
+                          <span
+                            aria-hidden="true"
+                            className="absolute top-1/2 h-4 w-0.5 -translate-y-1/2 rounded-full bg-terracotta"
+                            style={{ left: `${copy.marker.left}%` }}
+                          />
+                        </div>
+                        <p className="mt-1 text-[12px] text-ink-muted">
+                          Source: {row.source} · {row.date}
+                        </p>
+                      </li>
+                    ))}
+                  </ul>
+                  <p className="mt-3 flex items-center gap-2 text-[12px] text-ink-muted">
+                    <span aria-hidden="true" className="inline-block h-3 w-0.5 rounded-full bg-terracotta" />
+                    {copy.marker.label}
+                  </p>
+                  <p className="mt-4 text-xs text-ink-muted">{copy.sampleNote}</p>
+
+                  <div className="mt-6">
+                    <TextRollButton href={copy.secondaryCta.href} variant="outline-soil" arrow>
+                      {copy.secondaryCta.label}
+                    </TextRollButton>
                   </div>
                 </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
+              )}
+            </div>
+          </div>
         </div>
       </div>
     </section>

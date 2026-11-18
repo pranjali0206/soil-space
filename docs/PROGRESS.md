@@ -5,12 +5,16 @@
 
 ## Current phase
 
-**Phase 4 — Act 1 (sections 0–4) — complete and committed.** Phase 3 (Higgsfield) is still deferred until Q8 is answered.
+**Phase 4 — Act 2 (sections 5–8) — complete and committed.** Phase 3 (Higgsfield) is still deferred until Q8 is answered.
 
-**Exact next step:** on "continue", start **Phase 4 — Act 2** (sections 5–8: Sell the easy way · Earth Spaces vs traditional + We handle the hard parts · Our promises · Check your value). Migrate those sections off framer-motion to GSAP/CSS and server components; retire the legacy colour aliases they use. Act 2 open points, built on these defaults unless you answer first:
-- **Our promises (§7)** is your current "A promise this big deserves an explanation" section (TrustWhy). It sits right after the trust bar today; the brief places it after the comparison. Default: **move it to the §7 position**, keep your heading and intro, with the brief's six promise cards and the Earth Spaces Assured badge beneath.
-- **Fee-waiver promise** ("Offer within 24 hours of inspection, or the service fee is waived") ships with a dev-only **Legal review** tag until you sign it off.
-- **Check your value** becomes the brief's sunset band (ink text) with grain and glow; the "Why this price?" rows show **Sample** source and date until real data exists.
+**Exact next step:** on "continue", start **Phase 4 — Act 3** (sections 9–13: Explore cards · Earth Invest · Choose your space · Calculator suite · NRI desk). This is where Q6's section moves land, built on these defaults unless you answer first:
+- **Swap the order** so Earth Invest (§10) comes before Choose your space (§11).
+- **Lift the calculators out of the Explore cards** into their own §12 section, with one rates config file carrying a source and date (Sample).
+- **NRI desk turns from espresso to a sage band**, with the IST and local-time clock the brief asks for.
+- Earth Invest and Earth Score, fractional ownership and the Exit desk wording ship with dev-only **Legal review** tags.
+- Migrate all five off framer-motion (CalculatorsCard, EarthInvest and TierCards still use it) and retire their legacy colour aliases.
+
+Low-memory note: if a build dies with "memory allocation failed", the machine is out of commit memory (see the Act 2 log). `NEXT_BUILD_CPUS=2 npm run build` helps only when RAM, not commit, is short.
 
 ---
 
@@ -205,4 +209,29 @@ Performance did not move, as expected: Phase 2 adds foundations but does not yet
 **Known, deferred**
 - Interim bands still from Phase 2: Check your value and Final CTA on leaf-deep; NRI and Conscious Commitment on espresso (four dark bands) until Acts 2–4.
 - `CustomCursor`, `FloatingActions` and `MobileStickyCTA` still use framer-motion. They are page chrome, not Act 1 sections; migrated in Phase 5 if not earlier.
+
+### Phase 4, Act 2 — sections 5–8 · 2026-11-18 → 19 · complete, committed
+**Built**
+- `lib/gsap.ts`: one shared GSAP + ScrollTrigger loader (same instances MotionProvider uses, so Lenis sync covers every scene) and a `useScrollScene` hook. **Pattern for every later act:** the section is a server component rendered in its *finished* state, which is also what no-JS and reduced-motion visitors get; a tiny client enhancer rewinds and replays it. MotionProvider gained `[data-draw]` self-drawing icons (CSS dash animation, gated on `.es-reveal-ready`).
+- **§5 Sell the easy way** (`SellEasyWay.tsx` server + `StepSync.tsx`): rebuilt to the brief. Desktop: six steps scroll past a sticky phone that cross-fades between six real React screens; leaf progress line fills per step. Mobile: swipe snap stepper with dots, nothing pinned. StepSync only flips `data-on` attributes — no re-renders. The auto-advance timer is gone. CTA demoted to secondary ("See how pricing works").
+- **§6 Comparison** (`Comparison.tsx` server + `RaceClock.tsx`): **your copy unchanged.** The race clock is now a ScrollTrigger writing day, status line, `data-on` and the free-time fill straight to the DOM. "We handle the hard parts" is a bento (two wide cards + four) with short descriptions and self-drawing icons. Fee card split into Fixed vs Variable, Sample. CTA demoted to secondary; Magnetic removed (primary-only).
+- **§7 Our promises** (`TrustWhy.tsx` server + `AssuredBadge.tsx`): **moved after the comparison**. Your heading and intro kept; six cards in the brief's order (first card now carries the fee-waiver promise; escrow on sage; both with dev-only Legal review tags); self-drawing custom line icons; Earth Spaces Assured badge whose checklist opens on hover, tap or focus, closes on Esc or outside click.
+- **§8 Check your value** (`CheckValueBand.tsx`): full-width sunset band, grain + glow, ink text; white card with the primary CTA; button morphs into a seedling loader; result unfolds (CSS grid-rows) with range in lakh/crore, tier, Sample tag, and three "Why this price?" rows each with a source + date placeholder and the estimate marker; secondary "Book a free inspection". No count-up (the brief allows it on real numbers only).
+- Legacy colour aliases: none left in Act 2 files. framer-motion: none left in Act 2 files.
+
+**Verified (production build)**
+- **26/26 Act 2 interaction checks**: section order; steps 1/3/6 each live with their screen and the progress fill at 1/6, 1/2, 1; phone sticky mid-scroll; race rewinds to day 0 above the section, shows an intermediate day mid-scroll (day 81, status names the traditional step), completes at day 125 with all 12 timed elements on; bento icons draw; Assured hover-open / hover-out / click-pin / Esc / keyboard focus; six cards, escrow on sage; Check value errors → loader morph (48px, seedling) → result with range, 3 sourced rows, Sample, focus moved to the result; mobile phone not pinned and swiping to step 4 syncs screen + dot; reduced motion shows the finished race and never hides anything. No console errors.
+- **Act 1 regression: 42/42.**
+- No horizontal overflow at 7 widths; axe full page 0 contrast violations at 360 / 390 / 768 / 1024 / 1440.
+- tsc, ESLint, build clean.
+- Lighthouse (median of 6): **performance 66.5** (range 64–70), a11y / BP / SEO **100 / 100 / 100**, **LCP 1.38 s** (stable), CLS 0, TBT 5.1 s (range 2.1–7.3 — noisy machine). Initial JS **407 KB** (Act 1: 415).
+- Why the score didn't move: the ~2.3 s main-thread chunk is **React DOM itself** (72 KB gz); that time is the hydration of every client component on the page. 14 framer-motion users remain (Acts 3–5 sections plus chrome: Footer, FloatingActions, MobileStickyCTA, CustomCursor, Magnetic, Reveal, WordReveal, CountUp). The score should climb as those convert.
+- Screens: `artifacts/screenshots/act2/` (easy-step3, race-mid, promises-assured, check-value-result, easy-mobile).
+
+**Fixed during verification**
+- Assured checklist opened *under* the promise cards (the reveal transform made the intro its own stacking context) → intro raised to `z-20`.
+- Mobile phone panel too tall to sit beside the step cards → 370px panel, 176px phone.
+
+**Environment incident (2026-11-18)**
+- The first Act 2 build died with "memory allocation failed": the machine had 30.4 of 30.4 GB committed (ArmouryCrate.Service held 6.6 GB). After it was freed (12.4 GB headroom) the build passed unchanged. `next.config.ts` gained an opt-in `NEXT_BUILD_CPUS` to cap build workers.
 

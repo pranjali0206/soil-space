@@ -135,17 +135,53 @@ export const finalCta = {
 }
 
 /** §5.7 — check your value band */
+/** Brief §7.8 — Check your value (sunset band) */
+// SAMPLE — replace before launch. TODO: REAL DATA: rates, sources and dates.
 export const checkValueBand = {
+  eyebrow: 'Check your value',
   heading: 'Ready to sell? See what your property is worth.',
+  sub: 'Three details. A price range, and the proof behind it.',
   button: 'Check value',
-  sampleLabel: 'Sample estimate',
+  checking: 'Checking your value',
+  resultFor: 'Estimated range for a {type} in {city}',
+  tierSuffix: 'tier',
   breakdownTitle: 'Why this price?',
-  breakdownItems: [
-    'Circle rate',
-    'Recent registered deals nearby',
-    'Current asking prices',
-    'Your estimate',
+  rows: [
+    {
+      id: 'circle',
+      label: 'Circle rate',
+      value: '₹X,XXX / sq ft',
+      source: '[State stamp & registration dept.]',
+      date: '[Month YYYY]',
+      bar: { left: 8, width: 22 },
+    },
+    {
+      id: 'deals',
+      label: 'Recent registered deals nearby',
+      value: '₹X,XXX – ₹X,XXX / sq ft',
+      source: '[Registered sale deeds, sub-registrar office]',
+      date: '[Month YYYY]',
+      bar: { left: 30, width: 34 },
+    },
+    {
+      id: 'asking',
+      label: 'Current asking prices',
+      value: '₹X,XXX – ₹X,XXX / sq ft',
+      source: '[Listings snapshot]',
+      date: '[Month YYYY]',
+      bar: { left: 48, width: 40 },
+    },
   ],
+  marker: { label: 'Your estimate', left: 58 },
+  /** illustrative maths only, never shown as a real valuation */
+  sampleRatePerSqft: 7450,
+  sampleNote: 'Sample estimate. The live version uses current circle rates and registered deals, with every source and date shown.',
+  secondaryCta: { label: 'Book a free inspection', href: '/sell#inspection' },
+  errors: {
+    city: 'Please choose your city.',
+    type: 'Please choose a property type.',
+    size: 'Please enter the size in sq ft.',
+  },
 }
 
 /** §5.8 — "Everything in one place" card rows */

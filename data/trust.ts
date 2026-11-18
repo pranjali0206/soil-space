@@ -17,6 +17,10 @@ export interface WhyColumn {
   icon: string
   title: string
   description: string
+  /** sage "trust mode" card (brief §3) */
+  sage?: boolean
+  /** shows a dev-only Legal review tag until signed off (brief §10) */
+  legalReview?: boolean
 }
 
 /** Brief §7.4 — thin trust bar. No fake counts. */
@@ -31,12 +35,20 @@ export const trustBarItems: TrustBarItem[] = [
   { id: 'cities', icon: 'MapPin', label: 'Cities covered', value: '[XX] cities', confirmed: false },
 ]
 
-/** §5.4 — "Why Earth Spaces", 6 columns */
+/** Brief §7.7 — "Our promises", six cards in the brief's order. Titles and lines are yours, reworded only where the brief sets the promise. */
 export const whyColumns: WhyColumn[] = [
   {
     icon: 'Clock',
-    title: 'Offer in 24 hours',
-    description: 'For document-ready properties, after inspection.',
+    title: 'Offer within 24 hours of inspection',
+    description: 'Or the service fee is waived. For document-ready properties.',
+    legalReview: true,
+  },
+  {
+    icon: 'Lock',
+    title: 'Token protected in escrow',
+    description: 'Held safely until the agreement is signed.',
+    sage: true,
+    legalReview: true,
   },
   {
     icon: 'ShieldCheck',
@@ -45,19 +57,13 @@ export const whyColumns: WhyColumn[] = [
   },
   {
     icon: 'LineChart',
-    title: 'Price with proof',
-    description:
-      'See circle rate, nearby deals and market prices behind every offer.',
+    title: 'Transparent price with proof',
+    description: 'See circle rate, nearby deals and market prices behind every offer.',
   },
   {
     icon: 'Users',
-    title: 'One team, start to finish',
-    description: 'From offer to registration and namantaran.',
-  },
-  {
-    icon: 'Lock',
-    title: 'Token protected in escrow',
-    description: 'Held safely until the agreement is signed.',
+    title: 'One team, offer to namantaran',
+    description: 'The same people from your first call to the updated land record.',
   },
   {
     icon: 'Gem',
@@ -66,8 +72,21 @@ export const whyColumns: WhyColumn[] = [
   },
 ]
 
+/** Brief §7.7 — the Earth Spaces Assured badge and what it stands for */
+export const assured = {
+  label: 'Earth Spaces Assured',
+  toggle: 'What does this mean?',
+  intro: 'Every property we put an offer on has passed all of these:',
+  checks: [
+    'Title and ownership chain verified by our legal team',
+    'Encumbrance, tax and society dues checked',
+    'Price backed by circle rate, registered deals and asking prices',
+    'Token held in escrow until the agreement is signed',
+    'Fees shown upfront, with no hidden charges',
+  ],
+}
 
-/** §5.4 — heading + small text introducing the six columns */
+/** Your heading + intro for the promises (moved to brief §7.7's position) */
 export const whyStatement = {
   eyebrow: 'Why Earth Spaces',
   heading: 'A promise this big deserves an explanation.',

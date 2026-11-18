@@ -45,8 +45,13 @@ const securityHeaders = [
   { key: 'X-Frame-Options', value: 'DENY' }, // legacy twin of frame-ancestors
 ]
 
+// Opt-in: cap build workers on low-memory machines (e.g. NEXT_BUILD_CPUS=2).
+// Unset → Next's default (one worker per core).
+const buildCpus = Number(process.env.NEXT_BUILD_CPUS) || undefined
+
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  ...(buildCpus ? { experimental: { cpus: buildCpus } } : {}),
   async headers() {
     return [{ source: '/:path*', headers: securityHeaders }]
   },

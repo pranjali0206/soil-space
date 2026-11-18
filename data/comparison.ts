@@ -37,6 +37,9 @@ export interface Milestone {
 export interface HandledCard {
   icon: string
   title: string
+  description: string
+  /** bento: the first two cards are wide */
+  wide?: boolean
 }
 
 export interface FeeLine {
@@ -218,23 +221,48 @@ export const comparisonClosingLine =
 /* ---------------- "We handle the hard parts" ---------------- */
 
 export const handledTitle = 'We handle the hard parts'
+export const handledSub =
+  'Everything between "yes" and the money in your account is our job, not yours.'
 
 export const handledCards: HandledCard[] = [
-  { icon: 'UserSearch', title: 'Buyer search' },
-  { icon: 'ShieldCheck', title: 'Title check' },
-  { icon: 'Files', title: 'Documents' },
-  { icon: 'Landmark', title: 'Bank NOC & loan closure' },
-  { icon: 'Stamp', title: 'Registration' },
-  { icon: 'RefreshCw', title: 'Namantaran' },
+  {
+    icon: 'UserSearch',
+    title: 'Buyer search',
+    description: 'Your property goes to our verified buyer and investor network, not a public listing.',
+    wide: true,
+  },
+  {
+    icon: 'ShieldCheck',
+    title: 'Title check',
+    description: 'Our legal team traces the full chain of ownership before any offer is final.',
+    wide: true,
+  },
+  { icon: 'Files', title: 'Documents', description: 'Missing papers found, fixed and filed.' },
+  { icon: 'Landmark', title: 'Bank NOC & loan closure', description: 'We close the old loan and collect the NOC.' },
+  { icon: 'Stamp', title: 'Registration', description: 'Slot booked; we sit with you at the sub-registrar.' },
+  { icon: 'RefreshCw', title: 'Namantaran', description: 'Mutation in the land records, seen through.' },
 ]
 
+/** Brief §7.6 — an open fee card: fixed fees vs variable costs. */
+// SAMPLE — replace before launch. TODO: REAL DATA for every value.
 export const feesCard = {
   title: 'Our fees, upfront',
-  // SAMPLE — replace before launch
-  lines: [
-    { label: 'Service fee', value: 'X% of sale value' },
-    { label: 'Legal & title check', value: 'Fixed ₹X,XXX' },
-    { label: 'Registration support', value: 'Included' },
-    { label: 'Hidden charges', value: 'None' },
-  ] satisfies FeeLine[],
+  sub: 'What you pay us, and what goes to the government. Nothing else.',
+  groups: [
+    {
+      heading: 'Fixed',
+      lines: [
+        { label: 'Legal & title check', value: '₹X,XXX' },
+        { label: 'Registration support', value: 'Included' },
+      ],
+    },
+    {
+      heading: 'Variable',
+      lines: [
+        { label: 'Service fee', value: 'X% of sale value' },
+        { label: 'Stamp duty & registration', value: 'State rate, paid to government' },
+      ],
+    },
+  ] satisfies { heading: string; lines: FeeLine[] }[],
+  footnote: 'Hidden charges: none.',
 }

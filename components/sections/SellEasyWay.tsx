@@ -1,145 +1,99 @@
-'use client'
-
-import { useEffect, useRef, useState } from 'react'
-import {
-  motion,
-  AnimatePresence,
-  useMotionValue,
-  useReducedMotion,
-} from 'framer-motion'
-import {
-  Calculator,
-  Camera,
-  ShieldCheck,
-  FileText,
-  Wallet,
-  Stamp,
-  Check,
-  Lock,
-  type LucideIcon,
-} from 'lucide-react'
+import { Calculator, Camera, Check, FileText, Lock, ShieldCheck, Stamp, Wallet, type LucideIcon } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import TextRollButton from '@/components/motion/TextRollButton'
+import StepSync from './StepSync'
 import {
   sellSteps,
+  sellSectionEyebrow,
   sellSectionTitle,
+  sellSectionIntro,
   sellStepsCta,
-  stepAdvanceMs,
   type SellStep,
 } from '@/data/steps'
 
-const stepIcons: Record<string, LucideIcon> = {
-  Calculator,
-  Camera,
-  ShieldCheck,
-  FileText,
-  Wallet,
-  Stamp,
-}
+const stepIcons: Record<string, LucideIcon> = { Calculator, Camera, ShieldCheck, FileText, Wallet, Stamp }
+const ROOT_ID = 'sell-easy'
 
-const EASE = [0.22, 1, 0.36, 1] as const
-
-/* ---------- phone screens ---------- */
+/* ---------- phone screens: real React UI, not images (brief §7.5) ---------- */
 
 function ScreenEstimate() {
   return (
-    <div className="flex h-full flex-col gap-3 p-4">
-      <div className="h-2 w-16 rounded-full bg-soil-200" />
-      <div className="rounded-2xl bg-green-50 p-4">
-        <p className="text-[10px] font-semibold uppercase tracking-wide text-muted">
-          Your estimate
-        </p>
-        <p className="mt-1 text-lg font-bold tabular-nums text-green-900">
-          ₹XX L – ₹XX L
-        </p>
-        <span className="mt-2 inline-block rounded-full bg-green-700 px-2.5 py-0.5 text-[10px] font-semibold text-white">
+    <div className="es-stagger flex h-full flex-col gap-3 p-4">
+      <div className="h-2 w-16 rounded-full bg-hairline" />
+      <div className="rounded-2xl bg-tint-sage p-4">
+        <p className="text-[10px] font-semibold tracking-wide text-ink-muted uppercase">Your estimate</p>
+        <p className="mt-1 text-lg font-bold text-soil tabular-nums">₹XX L – ₹XX L</p>
+        <span className="mt-2 inline-block rounded-full bg-leaf px-2.5 py-0.5 text-[10px] font-semibold text-white">
           Silver tier
         </span>
       </div>
-      <div className="h-2 w-24 rounded-full bg-soil-200/70" />
-      <div className="h-2 w-20 rounded-full bg-soil-200/50" />
+      <div className="h-2 w-24 rounded-full bg-hairline" />
+      <div className="h-2 w-20 rounded-full bg-hairline" />
     </div>
   )
 }
 
 function ScreenPhotoTour() {
+  const corners = [
+    'top-0 left-0 border-t-2 border-l-2',
+    'top-0 right-0 border-t-2 border-r-2',
+    'bottom-0 left-0 border-b-2 border-l-2',
+    'bottom-0 right-0 border-b-2 border-r-2',
+  ]
   return (
-    <div className="relative flex h-full flex-col justify-between bg-green-900 p-4">
+    <div className="relative flex h-full flex-col justify-between bg-espresso p-4">
       <div className="relative mx-auto mt-2 h-[55%] w-[88%]">
-        {(['top-0 left-0 border-t-2 border-l-2', 'top-0 right-0 border-t-2 border-r-2', 'bottom-0 left-0 border-b-2 border-l-2', 'bottom-0 right-0 border-b-2 border-r-2'] as const).map(
-          (pos) => (
-            <span
-              key={pos}
-              className={cn('absolute h-5 w-5 rounded-sm border-white/90', pos)}
-            />
-          )
-        )}
+        {corners.map((pos) => (
+          <span key={pos} className={cn('absolute h-5 w-5 rounded-sm border-white/90', pos)} />
+        ))}
       </div>
       <div className="flex flex-col items-center gap-2 pb-1">
-        <p className="text-[10px] font-medium text-white/80">Living room · 2/8</p>
+        <p className="text-[10px] font-medium text-espresso-muted">Living room · 2/8</p>
         <span className="h-9 w-9 rounded-full border-2 border-white/80 bg-white/20" />
       </div>
     </div>
   )
 }
 
-function ScreenChecklist({ animate }: { animate: boolean }) {
+function ScreenChecklist() {
   const rows = ['Sale deed', 'Tax receipts', 'Encumbrance', 'ID proof']
   return (
     <div className="flex h-full flex-col gap-2.5 p-4">
-      <p className="text-[10px] font-semibold uppercase tracking-wide text-muted">
-        Legal check
-      </p>
-      {rows.map((label, i) => (
-        <motion.div
-          key={label}
-          className="flex items-center gap-2 rounded-xl bg-mist px-3 py-2"
-          initial={animate ? { opacity: 0, x: -8 } : false}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ delay: 0.15 + i * 0.18, duration: 0.35, ease: EASE }}
-        >
-          <motion.span
-            className="flex h-4 w-4 items-center justify-center rounded-full bg-green-500 text-white"
-            initial={animate ? { scale: 0 } : false}
-            animate={{ scale: 1 }}
-            transition={{ delay: 0.3 + i * 0.18, type: 'spring', stiffness: 300, damping: 18 }}
-          >
-            <Check className="h-2.5 w-2.5" strokeWidth={3} />
-          </motion.span>
-          <span className="text-[11px] font-medium text-ink">{label}</span>
-        </motion.div>
-      ))}
+      <p className="text-[10px] font-semibold tracking-wide text-ink-muted uppercase">Legal check</p>
+      <div className="es-stagger flex flex-col gap-2.5">
+        {rows.map((label) => (
+          <div key={label} className="flex items-center gap-2 rounded-xl bg-bg-warm px-3 py-2">
+            <span className="flex h-4 w-4 items-center justify-center rounded-full bg-leaf text-white">
+              <Check className="h-2.5 w-2.5" strokeWidth={3} aria-hidden="true" />
+            </span>
+            <span className="text-[11px] font-medium text-ink">{label}</span>
+          </div>
+        ))}
+      </div>
     </div>
   )
 }
 
 function ScreenOffer() {
   return (
-    <div className="flex h-full flex-col items-center justify-center gap-3 p-4 text-center">
-      <p className="text-[10px] font-semibold uppercase tracking-wide text-muted">
-        Final offer
-      </p>
-      <p className="text-2xl font-bold tabular-nums text-green-900">₹XX,XX,XXX</p>
-      <span className="inline-flex items-center gap-1 rounded-full bg-green-100 px-3 py-1 text-[10px] font-semibold text-green-900">
-        <Lock className="h-3 w-3" /> Price locked
+    <div className="es-stagger flex h-full flex-col items-center justify-center gap-3 p-4 text-center">
+      <p className="text-[10px] font-semibold tracking-wide text-ink-muted uppercase">Final offer</p>
+      <p className="text-2xl font-bold text-soil tabular-nums">₹XX,XX,XXX</p>
+      <span className="inline-flex items-center gap-1 rounded-full bg-tint-sage px-3 py-1 text-[10px] font-semibold text-leaf-deep">
+        <Lock className="h-3 w-3" aria-hidden="true" /> Price locked
       </span>
     </div>
   )
 }
 
-function ScreenToken({ animate }: { animate: boolean }) {
+function ScreenToken() {
   return (
-    <div className="flex h-full flex-col items-center justify-center gap-3 p-4 text-center">
-      <motion.span
-        className="flex h-12 w-12 items-center justify-center rounded-full bg-green-700 text-white"
-        initial={animate ? { scale: 0 } : false}
-        animate={{ scale: 1 }}
-        transition={{ type: 'spring', stiffness: 260, damping: 16, delay: 0.1 }}
-      >
-        <Check className="h-6 w-6" strokeWidth={3} />
-      </motion.span>
-      <p className="text-sm font-bold text-green-900">Token received</p>
-      <p className="text-xs font-semibold tabular-nums text-muted">₹X,XX,XXX in escrow</p>
+    <div className="es-stagger flex h-full flex-col items-center justify-center gap-3 p-4 text-center">
+      <span className="flex h-12 w-12 items-center justify-center rounded-full bg-leaf text-white">
+        <Check className="h-6 w-6" strokeWidth={3} aria-hidden="true" />
+      </span>
+      <p className="text-sm font-bold text-soil">Token received</p>
+      <p className="text-xs font-semibold text-ink-muted tabular-nums">₹X,XX,XXX in escrow</p>
     </div>
   )
 }
@@ -148,27 +102,17 @@ function ScreenTimeline() {
   const stops = ['Agreement', 'Registration day', 'Full payout']
   return (
     <div className="flex h-full flex-col justify-center gap-4 p-5">
-      <p className="text-[10px] font-semibold uppercase tracking-wide text-muted">
-        What happens next
-      </p>
-      <div className="relative flex flex-col gap-5 pl-1">
-        <span className="absolute top-1.5 bottom-1.5 left-[7px] w-0.5 bg-soil-200" />
+      <p className="text-[10px] font-semibold tracking-wide text-ink-muted uppercase">What happens next</p>
+      <div className="es-stagger relative flex flex-col gap-5 pl-1">
         {stops.map((label, i) => (
           <div key={label} className="relative flex items-center gap-3">
             <span
               className={cn(
                 'relative z-10 h-3.5 w-3.5 rounded-full border-2',
-                i === 1
-                  ? 'border-green-700 bg-green-700'
-                  : 'border-soil-200 bg-white'
+                i === 1 ? 'border-leaf bg-leaf' : 'border-hairline bg-white'
               )}
             />
-            <span
-              className={cn(
-                'text-[11px]',
-                i === 1 ? 'font-bold text-green-900' : 'font-medium text-muted'
-              )}
-            >
+            <span className={cn('text-[11px]', i === 1 ? 'font-bold text-soil' : 'font-medium text-ink-muted')}>
               {label}
             </span>
           </div>
@@ -178,236 +122,152 @@ function ScreenTimeline() {
   )
 }
 
-function PhoneScreen({ screen, animate }: { screen: SellStep['screen']; animate: boolean }) {
-  switch (screen) {
-    case 'estimate':
-      return <ScreenEstimate />
-    case 'photo-tour':
-      return <ScreenPhotoTour />
-    case 'legal-checklist':
-      return <ScreenChecklist animate={animate} />
-    case 'offer':
-      return <ScreenOffer />
-    case 'token-success':
-      return <ScreenToken animate={animate} />
-    case 'registration-timeline':
-      return <ScreenTimeline />
-  }
+const SCREENS: Record<SellStep['screen'], () => React.ReactElement> = {
+  estimate: ScreenEstimate,
+  'photo-tour': ScreenPhotoTour,
+  'legal-checklist': ScreenChecklist,
+  offer: ScreenOffer,
+  'token-success': ScreenToken,
+  'registration-timeline': ScreenTimeline,
 }
 
-/* ---------- calendar overlay (step 6) ---------- */
-
-function CalendarCard() {
-  return (
-    <motion.div
-      className="absolute bottom-6 left-4 w-36 rounded-2xl bg-white p-3 shadow-[0_12px_32px_rgba(59,38,24,0.14)] md:bottom-10 md:left-8"
-      style={{ rotate: -5 }}
-      initial={{ opacity: 0, y: 16 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: 10 }}
-      transition={{ duration: 0.45, ease: EASE }}
-      aria-hidden="true"
-    >
-      <div className="mb-2 grid grid-cols-7 gap-1">
-        {Array.from({ length: 21 }, (_, i) => (
-          <span
-            key={i}
-            className={cn(
-              'h-2.5 w-2.5 rounded-[3px]',
-              i === 16 ? 'bg-green-700' : 'bg-soil-200/70'
-            )}
-          />
-        ))}
-      </div>
-      <p className="font-heading text-sm italic text-soil-700">Registration day</p>
-    </motion.div>
-  )
-}
-
-/* ---------- section ---------- */
-
+/**
+ * Brief §7.5 — "Sell the easy way". Server component.
+ * Desktop: six steps scroll on the left past a sticky phone on the right whose
+ * screen cross-fades to match; a leaf progress line fills as you go.
+ * Mobile: a swipeable snap stepper, nothing pinned.
+ */
 export default function SellEasyWay() {
-  const reduced = useReducedMotion()
-  const [active, setActive] = useState(0)
-  const progress = useMotionValue(0)
-  const elapsedRef = useRef(0)
-  const hoverRef = useRef(false)
-  const hiddenRef = useRef(false)
-  const [, forceAnim] = useState(0)
-
-  // reset progress whenever the active step changes
-  useEffect(() => {
-    elapsedRef.current = 0
-    progress.set(0)
-  }, [active, progress])
-
-  // pause while the tab is hidden, resume when it returns
-  useEffect(() => {
-    const onVis = () => {
-      hiddenRef.current = document.hidden
-    }
-    document.addEventListener('visibilitychange', onVis)
-    return () => document.removeEventListener('visibilitychange', onVis)
-  }, [])
-
-  // single rAF state machine
-  useEffect(() => {
-    if (reduced) return
-    let raf: number
-    let last = performance.now()
-    const tick = (now: number) => {
-      const dt = now - last
-      last = now
-      if (!hoverRef.current && !hiddenRef.current && !document.hidden) {
-        elapsedRef.current += dt
-        const p = Math.min(elapsedRef.current / stepAdvanceMs, 1)
-        progress.set(p)
-        if (p >= 1) {
-          elapsedRef.current = 0
-          setActive((a) => (a + 1) % sellSteps.length)
-        }
-      }
-      raf = requestAnimationFrame(tick)
-    }
-    raf = requestAnimationFrame(tick)
-    return () => cancelAnimationFrame(raf)
-  }, [reduced, progress])
-
-  const jumpTo = (i: number) => {
-    setActive(i)
-    elapsedRef.current = 0
-    progress.set(0)
-    forceAnim((n) => n + 1)
-  }
-
-  const activeStep = sellSteps[active]
+  const last = sellSteps.length - 1
 
   return (
-    <section className="bg-mist py-16 md:py-28" id="sell-easy">
-      <div className="mx-auto grid max-w-[1240px] items-center gap-12 px-4 md:grid-cols-2 md:gap-16 md:px-8">
-        {/* LEFT — image card with phone mockup */}
-        <div className="relative mx-auto aspect-[640/720] w-full max-w-[560px] overflow-hidden rounded-[32px]">
-          {/* placeholder photo */}
-          <div className="absolute inset-0 bg-linen">
-            <div className="absolute inset-0 bg-[linear-gradient(160deg,#FAF7F3_0%,#F1E9DD_40%,#E8DCCF_100%)]" />
-            <div className="absolute bottom-0 left-0 right-0 h-1/3 bg-[linear-gradient(180deg,transparent,rgba(138,90,60,0.12))]" />
-            <p className="absolute left-4 top-4 rounded-full bg-white/70 px-3 py-1 text-[11px] text-muted">
-              Image: warm home / land — see public/images/README.md
-            </p>
-          </div>
-
-          {/* phone mockup */}
-          <div
-            className="absolute right-[8%] top-1/2 w-[230px] -translate-y-1/2 rotate-[-4deg] md:w-[260px]"
-            aria-hidden="true"
+    <section id={ROOT_ID} aria-labelledby={`${ROOT_ID}-title`} className="bg-bg-warm py-[72px] md:py-32">
+      <div className="mx-auto max-w-[1320px] px-4 md:px-8">
+        <div className="max-w-2xl" data-reveal>
+          <p className="text-[12px] font-semibold tracking-[0.14em] text-leaf-deep uppercase">{sellSectionEyebrow}</p>
+          <h2
+            id={`${ROOT_ID}-title`}
+            className="font-heading mt-4 text-[34px] leading-[1.06] font-bold text-soil md:text-[56px]"
           >
-            <div className="rounded-[36px] bg-soil-900 p-2.5 shadow-[0_24px_60px_rgba(59,38,24,0.28)]">
-              <div className="relative aspect-[9/18] overflow-hidden rounded-[28px] bg-white">
-                {/* notch */}
-                <span className="absolute left-1/2 top-2 z-10 h-4 w-20 -translate-x-1/2 rounded-full bg-soil-900" />
-                <div className="h-full pt-7">
-                  <AnimatePresence mode="wait">
-                    <motion.div
-                      key={activeStep.screen}
-                      className="h-full"
-                      initial={{ opacity: 0, y: 10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -8 }}
-                      transition={{ duration: 0.35, ease: EASE }}
-                    >
-                      <PhoneScreen screen={activeStep.screen} animate={!reduced} />
-                    </motion.div>
-                  </AnimatePresence>
+            {sellSectionTitle}
+          </h2>
+          <p className="mt-4 text-base leading-relaxed text-ink-muted md:text-lg">{sellSectionIntro}</p>
+        </div>
+
+        <div className="mt-10 md:mt-6 md:grid md:grid-cols-[minmax(0,1fr)_minmax(0,480px)] md:gap-16">
+          {/* Phone — first on mobile, sticky on the right from 768px */}
+          <div className="md:order-2">
+            <div className="md:sticky md:top-[max(96px,calc(50vh-300px))]">
+              <div className="relative isolate mx-auto flex h-[370px] items-center justify-center overflow-hidden rounded-[32px] bg-tint-peach md:h-[600px]">
+                <div className="es-glow opacity-80" aria-hidden="true" />
+                <div className="relative w-[176px] rotate-[-3deg] md:w-[260px]" aria-hidden="true">
+                  <div className="rounded-[36px] bg-espresso p-2.5 shadow-lifted">
+                    <div className="relative aspect-[9/18.5] overflow-hidden rounded-[28px] bg-white">
+                      <span className="absolute top-2 left-1/2 z-10 h-4 w-20 -translate-x-1/2 rounded-full bg-espresso" />
+                      <div className="absolute inset-0 pt-7">
+                        {sellSteps.map((step, i) => {
+                          const Screen = SCREENS[step.screen]
+                          return (
+                            <div
+                              key={step.id}
+                              data-screen={i}
+                              data-on={i === 0 ? '' : undefined}
+                              className="es-screen absolute inset-0"
+                            >
+                              <Screen />
+                            </div>
+                          )
+                        })}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Registration-day calendar, with the last step only */}
+                <div
+                  data-screen={last}
+                  aria-hidden="true"
+                  className="es-screen absolute bottom-6 left-5 w-36 -rotate-6 rounded-2xl bg-white p-3 shadow-lifted md:bottom-10 md:left-8"
+                >
+                  <div className="mb-2 grid grid-cols-7 gap-1">
+                    {Array.from({ length: 21 }, (_, i) => (
+                      <span key={i} className={cn('h-2.5 w-2.5 rounded-[3px]', i === 16 ? 'bg-leaf' : 'bg-hairline')} />
+                    ))}
+                  </div>
+                  <p className="font-heading text-sm text-soil italic">Registration day</p>
                 </div>
               </div>
             </div>
           </div>
 
-          <AnimatePresence>
-            {activeStep.screen === 'registration-timeline' && <CalendarCard />}
-          </AnimatePresence>
-        </div>
+          {/* Steps */}
+          <div className="relative mt-6 md:order-1 md:mt-0">
+            {/* Leaf progress line — desktop */}
+            <div aria-hidden="true" className="absolute top-[25vh] bottom-[25vh] left-[23px] hidden w-0.5 bg-hairline md:block">
+              <span
+                data-progress-fill
+                className="block h-full w-full origin-top bg-leaf transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
+                style={{ transform: `scaleY(${1 / sellSteps.length})` }}
+              />
+            </div>
 
-        {/* RIGHT — heading + steps */}
-        <div>
-          <h2 className="font-heading text-4xl font-bold leading-[1.08] text-soil-900 md:text-[56px]">
-            {sellSectionTitle}
-          </h2>
-
-          <ol
-            className="mt-10"
-            onMouseEnter={() => (hoverRef.current = true)}
-            onMouseLeave={() => (hoverRef.current = false)}
-          >
-            {sellSteps.map((step, i) => {
-              const Icon = stepIcons[step.icon] ?? Calculator
-              const isActive = i === active
-              return (
-                <li
-                  key={step.id}
-                  aria-current={isActive ? 'step' : undefined}
-                  className="relative border-t border-soil-200 first:border-t-0"
-                >
-                  <button
-                    type="button"
-                    onClick={() => jumpTo(i)}
-                    aria-expanded={isActive}
-                    className="flex w-full items-center gap-4 py-4 text-left md:py-5"
+            <ol
+              data-step-scroller
+              className="-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 [scrollbar-width:none] md:mx-0 md:block md:overflow-visible md:px-0 md:pb-0 [&::-webkit-scrollbar]:hidden"
+            >
+              {sellSteps.map((step, i) => {
+                const Icon = stepIcons[step.icon] ?? Calculator
+                return (
+                  <li
+                    key={step.id}
+                    data-step={i}
+                    data-on={i === 0 ? '' : undefined}
+                    aria-current={i === 0 ? 'step' : undefined}
+                    className="group w-[84%] shrink-0 snap-center md:flex md:min-h-[50vh] md:w-auto md:items-center"
                   >
-                    <span
-                      className={cn(
-                        'flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-colors duration-300',
-                        isActive ? 'bg-green-100 text-green-700' : 'bg-white text-soil-700'
-                      )}
-                    >
-                      <Icon className="h-5 w-5" aria-hidden="true" />
-                    </span>
-                    <span
-                      className={cn(
-                        'text-lg font-semibold transition-colors duration-300 md:text-2xl',
-                        isActive ? 'text-ink' : 'text-muted'
-                      )}
-                    >
-                      {step.title}
-                    </span>
-                  </button>
-
-                  <AnimatePresence initial={false}>
-                    {isActive && (
-                      <motion.div
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: 'auto', opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.4, ease: EASE }}
-                        className="overflow-hidden"
-                      >
-                        <p className="max-w-md pb-5 pl-14 text-[15px] leading-relaxed text-muted">
+                    <div className="flex h-full gap-4 rounded-[24px] border border-hairline bg-white p-5 md:border-0 md:bg-transparent md:p-0">
+                      <span className="relative z-10 flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-hairline bg-white text-ink-muted transition-colors duration-500 group-data-[on]:border-transparent group-data-[on]:bg-tint-sage group-data-[on]:text-leaf-deep">
+                        <Icon className="h-5 w-5" strokeWidth={1.5} aria-hidden="true" />
+                      </span>
+                      <div className="min-w-0">
+                        <p className="text-[12px] font-semibold tracking-[0.14em] text-ink-muted uppercase tabular-nums">
+                          Step {String(i + 1).padStart(2, '0')}
+                        </p>
+                        <h3 className="font-heading mt-1 text-[22px] leading-snug font-bold text-ink-muted transition-colors duration-500 group-data-[on]:text-soil md:text-[32px]">
+                          {step.title}
+                        </h3>
+                        <p className="mt-2 max-w-md text-[15px] leading-relaxed text-ink-muted md:text-base">
                           {step.description}
                         </p>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
+                      </div>
+                    </div>
+                  </li>
+                )
+              })}
+            </ol>
 
-                  {/* progress line under active row */}
-                  {isActive && !reduced && (
-                    <motion.span
-                      className="absolute bottom-0 left-0 z-10 block h-0.5 w-full origin-left bg-green-700"
-                      style={{ scaleX: progress }}
-                      aria-hidden="true"
-                    />
-                  )}
-                </li>
-              )
-            })}
-          </ol>
-
-          <div className="mt-8">
-            <TextRollButton href={sellStepsCta.href} variant="solid" size="lg" arrow>
-              {sellStepsCta.label}
-            </TextRollButton>
+            {/* Mobile position dots */}
+            <div className="mt-4 flex justify-center gap-1.5 md:hidden" aria-hidden="true">
+              {sellSteps.map((step, i) => (
+                <span
+                  key={step.id}
+                  data-dot={i}
+                  data-on={i === 0 ? '' : undefined}
+                  className="h-1.5 w-1.5 rounded-full bg-hairline transition-all duration-300 data-[on]:w-5 data-[on]:bg-leaf"
+                />
+              ))}
+            </div>
           </div>
         </div>
+
+        <div className="mt-10 md:mt-4">
+          <TextRollButton href={sellStepsCta.href} variant="outline-soil" arrow>
+            {sellStepsCta.label}
+          </TextRollButton>
+        </div>
       </div>
+
+      <StepSync rootId={ROOT_ID} />
     </section>
   )
 }
