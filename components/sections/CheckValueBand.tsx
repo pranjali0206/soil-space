@@ -45,7 +45,7 @@ export default function CheckValueBand() {
   return (
     <section className="py-16 md:py-28" aria-labelledby="check-value-title">
       <div className="mx-auto max-w-[1240px] px-4 md:px-8">
-        <div className="rounded-[32px] bg-green-700 px-6 py-12 text-white md:px-14 md:py-16">
+        <div className="rounded-[32px] bg-leaf-deep px-6 py-12 text-white md:px-14 md:py-16">
           <h2
             id="check-value-title"
             className="font-heading mx-auto mb-8 max-w-2xl text-center text-[28px] font-bold leading-tight md:mb-10 md:text-[42px]"

@@ -1,4 +1,5 @@
-import { showStories, stories, storiesSectionTitle } from '@/data/stories'
+import { stories, storiesSectionTitle } from '@/data/stories'
+import { SHOW_REVIEWS } from '@/lib/flags'
 import Reveal from '@/components/motion/Reveal'
 import WordReveal from '@/components/motion/WordReveal'
 
@@ -9,11 +10,11 @@ const tierStyles: Record<string, string> = {
 }
 
 /**
- * §5.15 — customer stories. Hidden until real, consented stories exist:
- * flip `showStories` in data/stories.ts after replacing the SAMPLE entries.
+ * Customer stories. Hidden behind SHOW_REVIEWS (lib/flags.ts) until real,
+ * consented stories replace the SAMPLE entries in data/stories.ts.
  */
 export default function Stories() {
-  if (!showStories) return null
+  if (!SHOW_REVIEWS) return null
 
   return (
     <section className="bg-white py-16 md:py-28" aria-labelledby="stories-heading">

@@ -130,7 +130,22 @@ export const hero = {
   headline: 'Your land holds your story. We help you pass it on — in 24 hours.',
   sub: 'Verified offer and token money within 24 hours. Transparent price, legal checks done for you, zero running around.',
   watchLink: '▶ Watch how it works',
-  videoSrc: '/videos/hero.mp4',
+  /**
+   * Background film (brief §9, video V1). Null until the Higgsfield phase
+   * delivers it — the hero renders its espresso fallback instead of requesting
+   * a file that does not exist (that request was the site's only console 404).
+   * Shape: CinematicVideoSources from components/media/CinematicVideo.
+   */
+  media: null as null | {
+    desktopWebm: string
+    desktopMp4: string
+    mobileWebm: string
+    mobileMp4: string
+    posterAvif: string
+    posterWebp: string
+  },
+  /** "Watch how it works" explainer. The link hides until this exists. */
+  howItWorksVideo: null as string | null,
   footnote:
     '*For document-ready properties: verified offer and token within 24 hours of inspection. Registration as per government process. Papers not ready? We fix them first.',
 }

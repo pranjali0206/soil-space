@@ -6,6 +6,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { MessageCircle, Phone, Sparkles, X, Send } from 'lucide-react'
 import { site } from '@/data/site'
 import { faqs } from '@/data/faqs'
+import { SHOW_AI_ASSISTANT } from '@/lib/flags'
 
 const EASE = [0.22, 1, 0.36, 1] as const
 
@@ -98,14 +99,14 @@ export default function FloatingActions() {
         <a
           href={site.whatsapp}
           aria-label="Chat on WhatsApp"
-          className="flex h-12 w-12 items-center justify-center rounded-full bg-green-500 text-white shadow-[0_4px_20px_rgba(59,38,24,0.15)] transition-transform hover:scale-105 active:scale-[0.97] motion-reduce:transition-none"
+          className="flex h-12 w-12 items-center justify-center rounded-full bg-leaf text-white shadow-lifted transition-transform hover:scale-105 active:scale-[0.97] motion-reduce:transition-none"
         >
           <MessageCircle className="h-5 w-5" aria-hidden="true" />
         </a>
 
         <Link
           href="/contact"
-          className="group flex h-12 items-center overflow-hidden rounded-full bg-green-700 text-white shadow-[0_4px_20px_rgba(59,38,24,0.15)] transition-all hover:bg-green-900 active:scale-[0.97] motion-reduce:transition-none"
+          className="group flex h-12 items-center overflow-hidden rounded-full bg-terracotta text-white shadow-lifted transition-all hover:bg-terracotta-hover active:scale-[0.97] motion-reduce:transition-none"
           aria-label="Talk to an expert"
         >
           <span className="flex h-12 w-12 shrink-0 items-center justify-center">
@@ -116,6 +117,7 @@ export default function FloatingActions() {
           </span>
         </Link>
 
+        {SHOW_AI_ASSISTANT && (
         <button
           type="button"
           onClick={() => setDrawerOpen(true)}
@@ -125,11 +127,12 @@ export default function FloatingActions() {
         >
           <Sparkles className="h-5 w-5" aria-hidden="true" />
         </button>
+        )}
       </motion.div>
 
-      {/* AI drawer */}
+      {/* AI drawer — hidden until it runs behind a rate-limited server proxy (brief §10) */}
       <AnimatePresence>
-        {drawerOpen && (
+        {SHOW_AI_ASSISTANT && drawerOpen && (
           <>
             <motion.button
               type="button"

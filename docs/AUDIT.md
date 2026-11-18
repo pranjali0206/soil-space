@@ -51,7 +51,11 @@ Production build (`next build`) + `next start` on :3100, Lighthouse 13.6.0, mobi
 
 ### npm audit
 
-**20 vulnerabilities (18 high, 2 moderate).** Every one of them is inside `eslint-config-next`'s transitive dev tree — `minimatch` globparts DoS, `tinyglobby`, and the `@typescript-eslint/*` packages that depend on them. **Nothing is in the runtime bundle**, so there is no exposure to site visitors; the risk is limited to running lint on hostile input. `npm audit fix --force` would pull a breaking `eslint-config-next`. Recommendation: leave it, re-check each phase, and take the fix when `eslint-config-next` ships one.
+**20 vulnerabilities (18 high, 2 moderate).** *(Corrected in Phase 2 — the first version of this paragraph said all 20 were dev-only, which was wrong.)*
+
+- **10 come through `shadcn`**, which is listed under runtime `dependencies`: `fast-glob`, `picomatch`, `micromatch`, `minimatch`, `ts-morph`, `@dotenvx/dotenvx` — glob-matching ReDoS / DoS issues inside the shadcn **CLI**. The app only uses one CSS file from that package at build time; nothing imports the CLI at request time and none of it reaches the browser. But because it is a runtime dependency, a production `npm install --omit=dev` would still install it on the server. Moving `shadcn` to `devDependencies` (Q13) removes all ten from production.
+- **10 sit inside `eslint-config-next`'s dev tree** (`minimatch`, `tinyglobby`, `@typescript-eslint/*`). Dev-only.
+- `npm audit fix --force` would pull breaking majors in both trees. Recommendation: move `shadcn` to devDependencies now (Q13), take the ESLint fix when `eslint-config-next` ships one.
 
 ### Dependency notes
 

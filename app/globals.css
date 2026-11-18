@@ -2,37 +2,139 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
-@theme {
-  /* §2.1 — white page, green + soil. No other hues. */
-  --color-white: #FFFFFF;
-  --color-mist: #F6F8F5;
-  --color-linen: #FAF7F3;
-  --color-green-900: #1E3D2B;
-  --color-green-700: #2F6B45;
-  --color-green-500: #3E7B4F;
-  --color-green-100: #E3EFE6;
-  --color-green-50: #F1F7F2;
-  --color-soil-900: #3B2618;
-  --color-soil-700: #5B3A29;
-  --color-soil-500: #8A5A3C;
-  --color-soil-200: #E8DCCF;
-  --color-soil-50: #FBF7F2;
-  --color-marigold: #E8A33D;
-  --color-ink: #1F1A17;
-  --color-muted: #6B635C;
+/* ===========================================================================
+   EARTH BRIGHT — design tokens (brief §4)
+   Every token is a CSS variable here, then connected to Tailwind in @theme.
+   All contrast ratios noted in the brief were calculated and pass WCAG 2.2 AA.
+   =========================================================================== */
 
-  --font-heading: var(--font-fraunces), serif;
-  --font-sans: var(--font-manrope), sans-serif;
-  --font-body: var(--font-manrope), sans-serif;
+:root {
+  /* --- Backgrounds and surfaces (~60%) --- */
+  --bg: #ffffff;
+  --bg-warm: #fff8f1;
+  --hairline: #efe7dd; /* decorative borders only — never a control's only edge */
+  --input-border: #93847a; /* 3.4:1 — inputs, selects, checkboxes, sliders */
+  --tint-peach: #fdebdd;
+  --tint-sage: #e6f2ea;
+  --tint-butter: #fff4dc;
 
-  --ease-reveal: cubic-bezier(0.22, 1, 0.36, 1);
+  /* --- Text (~30%) --- */
+  --ink: #1f1a17; /* 17.2:1 */
+  --ink-muted: #6b5e55; /* 6.3:1 on white, 5.9:1 on warm white */
+  --soil: #5b3a29; /* 10.1:1 — headings, line icons, outline buttons */
 
-  --shadow-soft: 0 4px 20px rgba(59, 38, 24, 0.06);
-  --shadow-lifted: 0 12px 32px rgba(59, 38, 24, 0.1);
+  /* --- Accents (~8%) --- */
+  --terracotta: #c2552a; /* THE action colour. White text 4.54:1 */
+  --terracotta-hover: #a8461f; /* white text 5.9:1 — only ever darker on hover */
+  --terracotta-text: #b24a22; /* 5.4:1 — small terracotta text and links */
+  --sunset: #e2733a; /* ink text only, 5.5:1 */
+
+  /* --- Signals (~2%) --- */
+  --leaf: #2f7d4f; /* verified, success, focus rings. White text 5.0:1 */
+  --leaf-deep: #266b44; /* 6.4:1 white, 5.6:1 sage */
+  --marigold: #f2a93b; /* "24 hrs" badge + tiny highlights. Ink text 8.6:1 */
+
+  /* --- The two dark moments --- */
+  --espresso: #3a2618; /* Platinum card, reveal footer, video scrim */
+  --brass: #c9a46a; /* 6.1:1 on espresso */
+  --espresso-muted: #d8cabb; /* 8.9:1 on espresso */
+
+  /* --- Gradients, glow, scrims, glass --- */
+  --page-gradient: linear-gradient(180deg, #ffffff 0%, #ffffff 35%, #fff8f1 100%);
+  --glow:
+    radial-gradient(40% 50% at 15% 20%, rgba(253, 235, 221, 0.7), transparent 70%),
+    radial-gradient(35% 45% at 85% 30%, rgba(230, 242, 234, 0.6), transparent 70%),
+    radial-gradient(30% 40% at 50% 90%, rgba(255, 244, 220, 0.6), transparent 70%);
+  /* Text over video — these pass on the brightest frame */
+  --scrim-desktop: linear-gradient(
+    90deg,
+    rgba(58, 38, 24, 0.72) 0%,
+    rgba(58, 38, 24, 0.72) 40%,
+    rgba(58, 38, 24, 0) 75%
+  ); /* 5.9:1 */
+  --scrim-mobile: linear-gradient(
+    0deg,
+    rgba(58, 38, 24, 0.75) 0%,
+    rgba(58, 38, 24, 0.72) 45%,
+    rgba(58, 38, 24, 0) 80%
+  ); /* 6.5:1 */
+  --glass: rgba(255, 255, 255, 0.9);
+  --glass-blur: blur(24px) saturate(160%);
+
+  /* --- shadcn semantic tokens, mapped onto EARTH BRIGHT (light only) --- */
+  --background: var(--bg);
+  --foreground: var(--ink);
+  --card: var(--bg);
+  --card-foreground: var(--ink);
+  --popover: var(--bg);
+  --popover-foreground: var(--ink);
+  --primary: var(--terracotta);
+  --primary-foreground: #ffffff;
+  --secondary: var(--tint-sage);
+  --secondary-foreground: var(--soil);
+  --muted-foreground: var(--ink-muted);
+  --accent: var(--tint-peach);
+  --accent-foreground: var(--soil);
+  --destructive: #b3493a;
+  --border: var(--hairline);
+  --input: var(--input-border);
+  --ring: var(--leaf);
+  --radius: 1rem;
 }
 
-/* shadcn semantic tokens mapped to the brand palette (light only) */
+/* ===========================================================================
+   Tailwind connection
+   =========================================================================== */
+
 @theme inline {
+  /* --- EARTH BRIGHT, canonical names --- */
+  --color-bg: var(--bg);
+  --color-bg-warm: var(--bg-warm);
+  --color-hairline: var(--hairline);
+  --color-input-border: var(--input-border);
+  --color-tint-peach: var(--tint-peach);
+  --color-tint-sage: var(--tint-sage);
+  --color-tint-butter: var(--tint-butter);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-soil: var(--soil);
+  --color-terracotta: var(--terracotta);
+  --color-terracotta-hover: var(--terracotta-hover);
+  --color-terracotta-text: var(--terracotta-text);
+  --color-sunset: var(--sunset);
+  --color-leaf: var(--leaf);
+  --color-leaf-deep: var(--leaf-deep);
+  --color-marigold: var(--marigold);
+  --color-espresso: var(--espresso);
+  --color-brass: var(--brass);
+  --color-espresso-muted: var(--espresso-muted);
+
+  /* --- Legacy aliases ---------------------------------------------------
+     The v1 palette (the green, soil, mist and linen scales) is used across
+     ~38 files.
+     Rather than rewrite every section before its act, each old name now
+     resolves to its nearest EARTH BRIGHT value, so the whole page moves to
+     the new theme in one step. These aliases are retired section by section
+     during Phase 4 and this block goes away at the end of it.
+     --------------------------------------------------------------------- */
+  --color-white: #ffffff;
+  --color-mist: var(--bg-warm);
+  --color-linen: var(--bg-warm);
+  --color-green-900: var(--espresso);
+  /* green-700 is mostly small text and icons in v1 code, so it maps to the
+     brief's small-green-text token (5.6:1 on sage), not to --leaf (4.4:1). */
+  --color-green-700: var(--leaf-deep);
+  --color-green-500: var(--leaf);
+  --color-green-100: var(--tint-sage);
+  --color-green-50: var(--tint-sage);
+  --color-soil-900: var(--espresso);
+  --color-soil-700: var(--soil);
+  --color-soil-500: var(--ink-muted);
+  --color-soil-200: var(--hairline);
+  --color-soil-50: var(--bg-warm);
+  --color-muted: var(--ink-muted);
+
+  /* --- shadcn semantic passthrough --- */
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
@@ -59,26 +161,28 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-:root {
-  --background: #FFFFFF;
-  --foreground: #1F1A17;
-  --card: #FFFFFF;
-  --card-foreground: #1F1A17;
-  --popover: #FFFFFF;
-  --popover-foreground: #1F1A17;
-  --primary: #2F6B45;
-  --primary-foreground: #FFFFFF;
-  --secondary: #F1F7F2;
-  --secondary-foreground: #1E3D2B;
-  --muted-foreground: #6B635C;
-  --accent: #E3EFE6;
-  --accent-foreground: #1E3D2B;
-  --destructive: #b3493a;
-  --border: #E8DCCF;
-  --input: #E8DCCF;
-  --ring: #2F6B45;
-  --radius: 1rem;
+@theme {
+  --font-heading: var(--font-fraunces), ui-serif, Georgia, serif;
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+
+  /* Motion tokens — brief §4 */
+  --ease-earth: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-reveal: cubic-bezier(0.22, 1, 0.36, 1); /* legacy alias */
+
+  /* Warm, soil-tinted shadows only. No grey or black. */
+  --shadow-soft: 0 1px 2px rgba(91, 58, 41, 0.05);
+  --shadow-lifted: 0 1px 2px rgba(91, 58, 41, 0.05), 0 16px 48px -16px rgba(91, 58, 41, 0.14);
+  --shadow-card: 0 1px 2px rgba(91, 58, 41, 0.05), 0 8px 24px -12px rgba(91, 58, 41, 0.12);
+  --shadow-glass: 0 1px 0 rgba(255, 255, 255, 0.6) inset, 0 16px 48px -16px rgba(91, 58, 41, 0.18);
+
+  /* Card radii — brief §3 asks for 24–32px */
+  --radius-card: 1.75rem;
 }
+
+/* ===========================================================================
+   Base
+   =========================================================================== */
 
 * {
   box-sizing: border-box;
@@ -91,16 +195,17 @@ html {
 
 body {
   font-family: var(--font-body);
-  color: var(--color-ink);
-  background-color: var(--color-white);
+  color: var(--ink);
+  background: var(--page-gradient);
+  background-attachment: fixed;
   line-height: 1.6;
   margin: 0;
   overflow-x: hidden;
 }
 
 ::selection {
-  background-color: var(--color-green-100);
-  color: var(--color-green-900);
+  background-color: var(--tint-sage);
+  color: var(--soil);
 }
 
 .font-heading {
@@ -112,12 +217,121 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
+/* Focus ring — 2px leaf, 3px offset (brief §4) */
 :focus-visible {
-  outline: 2px solid var(--color-green-700);
-  outline-offset: 2px;
+  outline: 2px solid var(--leaf);
+  outline-offset: 3px;
 }
 
-/* Hero headline reveal runs in pure CSS so the LCP element paints before hydration */
+/* ===========================================================================
+   Surface primitives
+   =========================================================================== */
+
+/* Warm glassmorphism — hero search card, frosted header, floating help menu only */
+.es-glass {
+  background: var(--glass);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  box-shadow: var(--shadow-glass);
+}
+
+/* Mobile: solid, no blur, for speed (brief §4) */
+@media (max-width: 767px) {
+  .es-glass {
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+/* Liquid-glass refractive edge — hero card and primary pill outer edge.
+   Sits on the edge only, never behind text. */
+.es-liquid-edge {
+  position: relative;
+}
+.es-liquid-edge::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.9) 0%,
+    rgba(255, 255, 255, 0.1) 40%,
+    rgba(255, 255, 255, 0) 60%,
+    rgba(255, 255, 255, 0.55) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Soft film grain — 1.5–3%, lighter on white. CSS only, never baked into video. */
+.es-grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.02;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+}
+.es-grain-strong::before {
+  opacity: 0.03;
+}
+
+/* Sunrise glow — peach, sage and butter blobs. Drifts on desktop only. */
+.es-glow {
+  position: absolute;
+  inset: -20%;
+  pointer-events: none;
+  z-index: 0;
+  background: var(--glow);
+  filter: blur(8px);
+}
+
+@media (min-width: 1024px) {
+  .es-glow {
+    animation: es-glow-drift 26s var(--ease-earth) infinite alternate;
+  }
+}
+
+@keyframes es-glow-drift {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(2%, -1.5%, 0) scale(1.06);
+  }
+}
+
+/* Scrims for text over video */
+.es-scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--scrim-mobile);
+}
+
+@media (min-width: 768px) {
+  .es-scrim {
+    background: var(--scrim-desktop);
+  }
+}
+
+/* ===========================================================================
+   Entrance animations that must paint before hydration (LCP)
+   =========================================================================== */
+
 @keyframes es-word-up {
   from {
     opacity: 0;
@@ -130,7 +344,7 @@ body {
 }
 
 .es-hero-word {
-  animation: es-word-up 0.5s var(--ease-reveal) both;
+  animation: es-word-up 0.5s var(--ease-earth) both;
 }
 
 @keyframes es-fade-up {
@@ -145,7 +359,98 @@ body {
 }
 
 .es-fade-up {
-  animation: es-fade-up 0.7s var(--ease-reveal) both;
+  animation: es-fade-up 0.7s var(--ease-earth) both;
+}
+
+/* Image settle — 1.08 → 1.0 over 1.4s (brief §4) */
+@keyframes es-settle {
+  from {
+    transform: scale(1.08);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+.es-settle {
+  animation: es-settle 1.4s var(--ease-earth) both;
+}
+
+/* Brass light sweep — Platinum card only */
+@keyframes es-brass-sweep {
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+.es-brass-sweep {
+  animation: es-brass-sweep 7s var(--ease-earth) infinite;
+}
+
+/* ---------------------------------------------------------------------------
+   §7.0 Intro moment — non-blocking. html[data-intro="1"] is set by an inline
+   script in <head> on the first visit per session (never under reduced motion).
+   The seedling draws inside the header logo and a thin terracotta line runs
+   along the top. Total ≤ 900ms. Nothing covers the hero.
+   --------------------------------------------------------------------------- */
+@keyframes es-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes es-fill-in {
+  to {
+    fill-opacity: 0.9;
+  }
+}
+@keyframes es-topline {
+  0% {
+    transform: scaleX(0);
+    opacity: 1;
+  }
+  75% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 0;
+  }
+}
+
+[data-intro="1"] .es-logo-stem {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: es-draw 0.3s var(--ease-earth) forwards;
+}
+[data-intro="1"] .es-logo-leaf {
+  stroke-width: 1.2;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  fill-opacity: 0;
+  animation:
+    es-draw 0.5s var(--ease-earth) 0.2s forwards,
+    es-fill-in 0.2s ease-out 0.7s forwards;
+}
+[data-intro="1"] body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 2px;
+  z-index: 100;
+  background: var(--terracotta);
+  transform-origin: left center;
+  pointer-events: none;
+  animation: es-topline 0.9s var(--ease-earth) forwards;
+}
+
+/* GSAP reveal targets start hidden only once GSAP has claimed them, so the
+   page is readable if JS never arrives. */
+.es-reveal-ready [data-reveal] {
+  opacity: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -159,15 +464,22 @@ body {
   }
 
   .es-hero-word,
-  .es-fade-up {
+  .es-fade-up,
+  .es-settle,
+  .es-brass-sweep,
+  .es-glow {
     animation: none;
     opacity: 1;
     transform: none;
+  }
+
+  .es-reveal-ready [data-reveal] {
+    opacity: 1;
   }
 }
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    @apply border-border;
   }
 }

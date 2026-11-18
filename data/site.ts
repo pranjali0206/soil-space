@@ -22,6 +22,11 @@ export interface CardRow {
 export const site = {
   brand: 'Earth Spaces',
   tagline: 'Rooted in trust.',
+  /** Public origin, used for canonical URLs, sitemap and Open Graph. Not a secret. */
+  // TODO: REAL DATA — set NEXT_PUBLIC_SITE_URL to the production domain at deploy
+  url: (process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000').replace(/\/$/, ''),
+  description:
+    'A verified offer and token money within 24 hours of inspection, for document-ready properties. Registration and full payout in 3–15 days. One team handles the title check, documents, registration and namantaran.',
   // SAMPLE — replace before launch
   phone: '+91 XXXXX XXXXX',
   email: 'hello@earthspaces.example',

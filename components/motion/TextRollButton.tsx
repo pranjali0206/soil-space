@@ -5,16 +5,44 @@ import { ArrowRight } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import type { ReactNode, ComponentPropsWithoutRef } from 'react'
 
-type Variant = 'solid' | 'white' | 'outline-white' | 'outline-green'
+/**
+ * Brief §6 — four CTA levels, and only four.
+ *
+ *   solid         Primary.   Filled terracotta pill. Header, hero, Check your
+ *                            value, Final CTA, mobile sticky bar.
+ *   brass         Premium.   Brass outline on espresso. Platinum only.
+ *   outline-soil  Secondary. Soil outline pill, at most one per section.
+ *   link          Tertiary.  Terracotta text link with an arrow.
+ *
+ * `white` and `outline-white` are the over-video forms of primary and
+ * secondary, for the hero and any espresso surface.
+ *
+ * Primary buttons only ever get *darker* on hover, never lighter.
+ */
+type Variant =
+  | 'solid'
+  | 'brass'
+  | 'outline-soil'
+  | 'link'
+  | 'white'
+  | 'outline-white'
+  /** @deprecated use 'outline-soil' — kept so v1 call sites keep compiling */
+  | 'outline-green'
 
 const variantClasses: Record<Variant, string> = {
   solid:
-    'bg-green-700 text-white hover:bg-green-900 shadow-[0_4px_20px_rgba(59,38,24,0.06)]',
-  white: 'bg-white text-green-900 hover:bg-mist',
+    'es-liquid-edge bg-terracotta text-white hover:bg-terracotta-hover shadow-soft',
+  brass:
+    'border-2 border-brass bg-transparent text-brass hover:bg-brass/10',
+  'outline-soil':
+    'border-2 border-soil bg-transparent text-soil hover:bg-tint-peach',
+  link:
+    'bg-transparent px-0 py-0 text-terracotta-text underline-offset-4 hover:underline',
+  white: 'bg-white text-soil hover:bg-bg-warm',
   'outline-white':
-    'border-2 border-white/80 text-white hover:bg-white/10 bg-transparent',
+    'border-2 border-white/80 bg-transparent text-white hover:bg-white/10',
   'outline-green':
-    'border-2 border-green-700 text-green-700 hover:bg-green-50 bg-transparent',
+    'border-2 border-soil bg-transparent text-soil hover:bg-tint-peach',
 }
 
 interface TextRollButtonProps {
@@ -38,11 +66,17 @@ export default function TextRollButton({
   type = 'button',
   size = 'md',
 }: TextRollButtonProps) {
+  const isLink = variant === 'link'
   const classes = cn(
-    'group relative inline-flex items-center justify-center gap-2 rounded-full font-semibold',
-    'transition-colors duration-200 active:scale-[0.97] select-none',
+    'group relative inline-flex items-center justify-center gap-2 font-semibold',
+    'transition-colors duration-200 select-none',
     'motion-reduce:transition-none',
-    size === 'lg' ? 'px-8 py-4 text-base' : 'px-6 py-3 text-sm',
+    isLink
+      ? 'text-sm'
+      : cn(
+          'rounded-full active:scale-[0.97]',
+          size === 'lg' ? 'px-8 py-4 text-base' : 'px-6 py-3 text-sm'
+        ),
     variantClasses[variant],
     className
   )

@@ -1,4 +1,3 @@
-import IntroLoader from '@/components/sections/IntroLoader'
 import ScrollProgress from '@/components/layout/ScrollProgress'
 import Header from '@/components/layout/Header'
 import StickyCategoryNav from '@/components/layout/StickyCategoryNav'
@@ -7,6 +6,8 @@ import FloatingActions from '@/components/layout/FloatingActions'
 import MobileStickyCTA from '@/components/layout/MobileStickyCTA'
 import CustomCursor from '@/components/motion/CustomCursor'
 import dynamic from 'next/dynamic'
+import JsonLd from '@/components/seo/JsonLd'
+import { faqs } from '@/data/faqs'
 import Hero from '@/components/sections/Hero'
 import CategoryStrip from '@/components/sections/CategoryStrip'
 import TrustWhy from '@/components/sections/TrustWhy'
@@ -28,10 +29,21 @@ const FAQ = dynamic(() => import('@/components/sections/FAQ'))
 const Stories = dynamic(() => import('@/components/sections/Stories'))
 const FinalCTA = dynamic(() => import('@/components/sections/FinalCTA'))
 
+/** FAQPage structured data, from the same static data the accordion renders. */
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.question,
+    acceptedAnswer: { '@type': 'Answer', text: f.answer },
+  })),
+}
+
 export default function Home() {
   return (
     <>
-      <IntroLoader />
+      <JsonLd data={faqJsonLd} />
       <ScrollProgress />
       <Header />
       <StickyCategoryNav />

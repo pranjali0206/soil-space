@@ -9,7 +9,7 @@ export default function FinalCTA() {
   return (
     <section aria-labelledby="final-cta-heading" className="bg-white py-16 md:py-28">
       <div className="mx-auto max-w-[1240px] px-4 md:px-8">
-        <div className="rounded-[32px] bg-green-700 px-6 py-16 text-center md:px-16 md:py-24">
+        <div className="rounded-[32px] bg-leaf-deep px-6 py-16 text-center md:px-16 md:py-24">
           <WordReveal
             as="h2"
             id="final-cta-heading"

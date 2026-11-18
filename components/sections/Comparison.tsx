@@ -215,12 +215,17 @@ function RaceCardView({ card, revealed, variant, flexible }: RaceCardViewProps) 
           ? { minHeight: Math.max(MIN_TRAD_PX, (card.endDay - card.startDay) * PX_PER_DAY) }
           : undefined
       }
-      animate={{ opacity: show ? 1 : 0.5 }}
-      transition={{ duration: reduced ? 0 : 0.5, ease: EASE }}
+      // Inactive cards used to fade to opacity 0.5, which pulled their titles and
+      // pills under 4.5:1. Text now stays at full contrast; the inactive state is
+      // carried by the surface instead (white + hairline ring → tinted when live).
       className={cn(
-        'relative flex flex-col overflow-visible rounded-2xl p-4',
+        'relative flex flex-col overflow-visible rounded-2xl p-4 transition-colors duration-500 motion-reduce:transition-none',
         flexible && 'flex-1',
-        isTrad ? 'bg-soil-50' : 'bg-green-100'
+        show
+          ? isTrad
+            ? 'bg-soil-50'
+            : 'bg-green-100'
+          : 'bg-white ring-1 ring-inset ring-hairline'
       )}
     >
       {card.hatched && (
@@ -477,9 +482,9 @@ function ComparisonRace() {
 
 export default function Comparison() {
   return (
-    <section className="bg-white py-16 md:py-28" aria-labelledby="comparison-heading">
+    <section className="overflow-x-clip bg-white py-16 md:py-28" aria-labelledby="comparison-heading">
       <div className="mx-auto max-w-[1240px] px-4 md:px-8">
-        <div className="grid items-start gap-14 lg:grid-cols-2 lg:gap-20">
+        <div className="grid grid-cols-1 items-start gap-14 lg:grid-cols-2 lg:gap-20">
           {/* LEFT — pitch */}
           <div>
             <Reveal>

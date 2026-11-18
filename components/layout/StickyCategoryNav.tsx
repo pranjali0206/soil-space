@@ -145,7 +145,7 @@ export default function StickyCategoryNav() {
                         {isHighlit && (
                           <motion.span
                             layoutId="catnav-underline"
-                            className="absolute left-2 right-2 bottom-0 h-[3px] rounded-full bg-green-700"
+                            className="absolute left-2 right-2 bottom-0 h-[3px] rounded-full bg-terracotta"
                             transition={{ duration: reduced ? 0 : 0.3, ease: EASE_REVEAL }}
                           />
                         )}
@@ -167,7 +167,7 @@ export default function StickyCategoryNav() {
                         {isHighlit && (
                           <motion.span
                             layoutId="catnav-underline"
-                            className="absolute left-2 right-2 bottom-0 h-[3px] rounded-full bg-green-700"
+                            className="absolute left-2 right-2 bottom-0 h-[3px] rounded-full bg-terracotta"
                             transition={{ duration: reduced ? 0 : 0.3, ease: EASE_REVEAL }}
                           />
                         )}

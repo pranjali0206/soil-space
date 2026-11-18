@@ -103,7 +103,7 @@ const Footer = forwardRef<HTMLElement, FooterProps>(function Footer(
         <div className="mt-6 border-t border-white/10" />
 
         {/* Huge tagline */}
-        <p className="font-heading mt-8 select-none whitespace-nowrap text-center text-[clamp(40px,11.5vw,148px)] font-bold leading-none text-white/10">
+        <p className="font-heading mt-8 select-none whitespace-nowrap text-center text-[clamp(40px,11.5vw,148px)] font-bold leading-none text-brass">
           <span className="sr-only">{site.tagline}</span>
           {reduced ? (
             <span aria-hidden="true">{site.tagline}</span>
@@ -128,7 +128,7 @@ const Footer = forwardRef<HTMLElement, FooterProps>(function Footer(
           )}
         </p>
 
-        <p className="pb-6 pt-4 text-center text-xs text-soil-200/50">
+        <p className="pb-6 pt-4 text-center text-xs text-espresso-muted">
           © {new Date().getFullYear()} {site.brand}. All rights reserved.
         </p>
       </div>

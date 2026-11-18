@@ -22,12 +22,23 @@ function LeafMark({ className }: { className?: string }) {
       aria-hidden
       fill="none"
     >
+      {/* Brief §7.0 — on the first visit per session the seedling draws itself
+          here (stem, then leaf outline, then fill; ≤900ms). Pure CSS keyed off
+          html[data-intro], set by an inline script before first paint, so the
+          hero is never covered and nothing waits on hydration. */}
       <path
+        className="es-logo-leaf"
+        pathLength={1}
         d="M14 25C14 25 5 18.5 5 11.5C5 6.5 9 3 14 3C14 3 12 8.5 14 14C16 8.5 14 3 14 3C19 3 23 6.5 23 11.5C23 18.5 14 25 14 25Z"
         fill="currentColor"
-        opacity="0.9"
+        fillOpacity="0.9"
+        stroke="currentColor"
+        strokeWidth="0"
+        strokeLinejoin="round"
       />
       <path
+        className="es-logo-stem"
+        pathLength={1}
         d="M14 25V14"
         stroke="currentColor"
         strokeWidth="1.4"
@@ -139,7 +150,7 @@ export default function Header({ variant = 'transparent' }: HeaderProps) {
               </Link>
               <Link
                 href={mainHeader.primaryCta.href}
-                className="relative inline-flex items-center rounded-full bg-green-700 text-white text-sm font-semibold px-5 py-2.5 hover:bg-green-900 active:scale-[0.97] transition-[background-color,transform] duration-200"
+                className="relative inline-flex items-center rounded-full bg-terracotta text-white text-sm font-semibold px-5 py-2.5 hover:bg-terracotta-hover active:scale-[0.97] transition-[background-color,transform] duration-200"
               >
                 {mainHeader.primaryCta.label}
                 <span className="absolute -top-1.5 -right-1 rounded-full bg-marigold text-soil-900 text-[10px] font-bold leading-none px-1.5 py-[3px] shadow-sm">
@@ -240,7 +251,7 @@ export default function Header({ variant = 'transparent' }: HeaderProps) {
                 <Link
                   href={mainHeader.primaryCta.href}
                   onClick={() => setMenuOpen(false)}
-                  className="relative inline-flex items-center justify-center rounded-full bg-green-700 text-white font-semibold px-6 py-3.5 active:scale-[0.97] transition-transform"
+                  className="relative inline-flex items-center justify-center rounded-full bg-terracotta text-white font-semibold px-6 py-3.5 active:scale-[0.97] transition-transform"
                 >
                   {mainHeader.primaryCta.label}
                 </Link>

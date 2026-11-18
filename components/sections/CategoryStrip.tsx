@@ -120,7 +120,7 @@ export default function CategoryStrip() {
                     {isActive && (
                       <motion.span
                         layoutId="category-underline"
-                        className="absolute inset-x-0 bottom-0 h-[3px] rounded-full bg-green-700"
+                        className="absolute inset-x-0 bottom-0 h-[3px] rounded-full bg-terracotta"
                       />
                     )}
                   </span>

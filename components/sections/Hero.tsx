@@ -1,6 +1,5 @@
 'use client'
 
-import { useState } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 import { Play } from 'lucide-react'
 import {
@@ -10,6 +9,7 @@ import {
   DialogTrigger,
 } from '@/components/ui/dialog'
 import HeroSearchCard from '@/components/sections/HeroSearchCard'
+import CinematicVideo from '@/components/media/CinematicVideo'
 import { hero } from '@/data/search'
 
 const EASE = [0.22, 1, 0.36, 1] as const
@@ -17,7 +17,6 @@ const EASE = [0.22, 1, 0.36, 1] as const
 /** §5.2 — cinematic black-video hero */
 export default function Hero() {
   const reduced = useReducedMotion()
-  const [videoReady, setVideoReady] = useState(false)
 
   const fadeUp = (delay: number) =>
     reduced
@@ -31,29 +30,25 @@ export default function Hero() {
   return (
     <section
       id="hero"
-      className="relative isolate flex min-h-[max(100vh,680px)] items-center bg-black pb-44 md:pb-52"
+      className="relative isolate flex min-h-[max(100vh,680px)] items-center bg-espresso pb-44 md:pb-52"
     >
-      {/* Background video — stays pure black until /videos/hero.mp4 exists */}
-      <video
-        className="absolute inset-0 -z-10 h-full w-full object-cover transition-opacity duration-1000"
-        style={{ opacity: videoReady ? 1 : 0 }}
-        src={hero.videoSrc}
-        autoPlay
-        muted
-        loop
-        playsInline
-        onCanPlay={() => setVideoReady(true)}
-        aria-hidden="true"
-        tabIndex={-1}
-      />
+      {/* Background film — brief §9.7. Until V1 exists the section shows its
+          espresso fallback rather than requesting a missing file. */}
+      {hero.media && (
+        <CinematicVideo
+          sources={hero.media}
+          isHero
+          className="-z-10"
+        />
+      )}
       {/* Bottom gradient so the category strip reads well */}
       <div
-        className="pointer-events-none absolute inset-x-0 bottom-0 -z-[5] h-[60%] bg-gradient-to-t from-black via-black/55 to-transparent"
+        className="pointer-events-none absolute inset-x-0 bottom-0 -z-[5] h-[60%] bg-gradient-to-t from-espresso via-espresso/55 to-transparent"
         aria-hidden="true"
       />
 
       <div className="mx-auto w-full max-w-[1240px] px-4 pt-32 md:px-8 md:pt-36">
-        <div className="grid items-center gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
           {/* Left — copy */}
           <div className="text-white">
             <span
@@ -88,6 +83,7 @@ export default function Hero() {
               {hero.sub}
             </p>
 
+            {hero.howItWorksVideo && (
             <motion.div {...fadeUp(1.3)}>
               <Dialog>
                 <DialogTrigger
@@ -107,7 +103,7 @@ export default function Hero() {
                   <DialogTitle className="sr-only">How Earth Spaces works</DialogTitle>
                   <video
                     className="aspect-video w-full rounded-lg bg-black"
-                    src={hero.videoSrc}
+                    src={hero.howItWorksVideo}
                     controls
                     autoPlay
                     playsInline
@@ -115,6 +111,7 @@ export default function Hero() {
                 </DialogContent>
               </Dialog>
             </motion.div>
+            )}
 
             <p
               className="es-fade-up mt-8 max-w-lg text-xs leading-relaxed text-white/50"

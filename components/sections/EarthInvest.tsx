@@ -256,7 +256,7 @@ function RoiCalculator() {
             onClick={() => setScenario(s.id)}
             className={cn(
               'flex-1 rounded-full py-1 text-xs font-semibold transition-colors',
-              scenario === s.id ? 'bg-green-700 text-white' : 'text-muted hover:text-ink'
+              scenario === s.id ? 'bg-terracotta text-white' : 'text-muted hover:text-ink'
             )}
           >
             {s.label}

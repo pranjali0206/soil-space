@@ -7,11 +7,10 @@ export interface Story {
 }
 
 /**
- * §5.15 — customer stories stay hidden until real stories exist.
- * Flip to true only after replacing the SAMPLE entries below with real,
- * consented customer stories.
+ * Customer stories stay hidden until real stories exist. The switch is
+ * SHOW_REVIEWS in lib/flags.ts — flip it only after replacing the SAMPLE
+ * entries below with real, consented customer stories.
  */
-export const showStories = false
 
 export const storiesSectionTitle = 'Families who moved forward with us'
 

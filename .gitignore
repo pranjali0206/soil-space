@@ -7,3 +7,12 @@ dist/
 .DS_Store
 next-env.d.ts
 *.tsbuildinfo
+!.env.example
+
+# Brief §9.6 — raw generations never enter git
+media/raw/
+
+# Playwright + screenshot output
+test-results/
+playwright-report/
+artifacts/

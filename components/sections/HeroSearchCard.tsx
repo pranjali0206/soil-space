@@ -71,7 +71,7 @@ function Field({ field }: { field: SearchField }) {
       <div className="relative h-[1.5px] w-full bg-soil-200">
         <span
           className={cn(
-            'absolute inset-0 origin-center bg-green-700 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]',
+            'absolute inset-0 origin-center bg-terracotta transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]',
             focused ? 'scale-x-100' : 'scale-x-0'
           )}
         />
@@ -118,14 +118,14 @@ export default function HeroSearchCard() {
                 selected
                   ? 'text-white'
                   : tab.comingSoon
-                    ? 'text-muted/60'
+                    ? 'text-ink-muted'
                     : 'text-muted hover:text-ink'
               )}
             >
               {selected && (
                 <motion.span
                   layoutId="hero-tab-pill"
-                  className="absolute inset-0 rounded-full bg-green-700"
+                  className="absolute inset-0 rounded-full bg-terracotta"
                   transition={{ type: 'spring', stiffness: 400, damping: 32 }}
                 />
               )}

@@ -35,7 +35,7 @@ export default function StubPage({ title, description, children }: StubPageProps
               <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
                 <Link
                   href="/contact"
-                  className="inline-flex items-center rounded-full bg-green-700 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-green-900"
+                  className="inline-flex items-center rounded-full bg-terracotta px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-terracotta-hover"
                 >
                   Talk to an expert
                 </Link>

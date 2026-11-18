@@ -105,7 +105,7 @@ export default function CustomCursor() {
       {/* dot */}
       <motion.div
         aria-hidden="true"
-        className="pointer-events-none fixed left-0 top-0 z-[90] h-2 w-2 rounded-full bg-green-700"
+        className="pointer-events-none fixed left-0 top-0 z-[90] h-2 w-2 rounded-full bg-soil"
         style={{ x, y, translateX: '-50%', translateY: '-50%' }}
         animate={{ opacity: visible ? (zoomed ? 0 : 1) : 0 }}
         transition={{ duration: 0.15 }}
