@@ -5,14 +5,15 @@
 
 ## Current phase
 
-**Phase 4 — Act 2 (sections 5–8) — complete and committed.** Phase 3 (Higgsfield) is still deferred until Q8 is answered.
+**Phase 4 — Act 3 (sections 9–13) — complete and committed.** Phase 3 (Higgsfield) is still deferred until Q8 is answered.
 
-**Exact next step:** on "continue", start **Phase 4 — Act 3** (sections 9–13: Explore cards · Earth Invest · Choose your space · Calculator suite · NRI desk). This is where Q6's section moves land, built on these defaults unless you answer first:
-- **Swap the order** so Earth Invest (§10) comes before Choose your space (§11).
-- **Lift the calculators out of the Explore cards** into their own §12 section, with one rates config file carrying a source and date (Sample).
-- **NRI desk turns from espresso to a sage band**, with the IST and local-time clock the brief asks for.
-- Earth Invest and Earth Score, fractional ownership and the Exit desk wording ship with dev-only **Legal review** tags.
-- Migrate all five off framer-motion (CalculatorsCard, EarthInvest and TierCards still use it) and retire their legacy colour aliases.
+**Exact next step:** on "continue", start **Phase 4 — Act 4** (sections 14–16: Meet our experts · Earth Insights · Conscious Commitment, plus the hidden customer stories). Defaults unless you answer first:
+- **Conscious Commitment turns from espresso to the butter band** (V3 video slot ready). After that the page has exactly the brief's two dark moments: Platinum and the footer.
+- **Tree-per-deal, Green Property badge and soil/water claims** ship with dev-only **Legal review** tags (the brief says they need proof).
+- **Experts** keep monogram placeholders marked Sample, and gain the RERA agent ID field. No AI or stock faces.
+- **Insights charts move to the validated chart pair** (leaf `#2F7D4F` + sunset `#E2733A`, direct labels, 2px gaps), with a source and date on every card.
+- **Customer stories** stay hidden behind `SHOW_REVIEWS` and move into Act 4's position (Q6).
+- Migrate all three off framer-motion and retire their legacy colour aliases.
 
 Low-memory note: if a build dies with "memory allocation failed", the machine is out of commit memory (see the Act 2 log). `NEXT_BUILD_CPUS=2 npm run build` helps only when RAM, not commit, is short.
 
@@ -35,7 +36,7 @@ Low-memory note: if a build dies with "memory allocation failed", the machine is
 - **SEO:** `app/robots.ts`, `app/sitemap.ts`, `components/seo/JsonLd.tsx` (escapes `<`). RealEstateAgent JSON-LD in the layout (real fields only), FAQPage JSON-LD on the home page. Origin from `NEXT_PUBLIC_SITE_URL` (not a secret).
 - **Security headers:** `next.config.ts` — CSP, HSTS, nosniff, Referrer-Policy, Permissions-Policy, frame-ancestors 'none' + X-Frame-Options, `poweredByHeader: false`. CSP needs `'unsafe-inline'` for scripts (Next's own bootstrap + the intro script).
 - **Fonts:** kept on `next/font/google` — see Decisions.
-- **Chart rule (validated, keep it):** green `#2F6B45`-family + marigold with **mandatory direct value labels**. Green vs soil-brown **fails** CVD (protan ΔE 1.6).
+- **Chart rule (re-validated 2026-11-19 against EARTH BRIGHT with the dataviz validator):** single series = leaf `#2F7D4F`. Two series = **leaf `#2F7D4F` + sunset `#E2733A`**: all checks pass, CVD ΔE 6.8 (floor band), so **direct value labels and 2px surface gaps are mandatory**. Rejected: leaf + soil-brown (brown reads grey), leaf + marigold (marigold out of the lightness band, 1.95:1), leaf + terracotta (CVD ΔE 5.3).
 - **Tooling:** `npm run shots` (Playwright: 7 widths, scroll-through, overflow + console-error checks; `--viewport-only`, `--pages=`, `--engines=`). In Git Bash prefix with `MSYS_NO_PATHCONV=1` when passing `--pages=/…`. Output: `artifacts/screenshots/` (gitignored). `/__styleguide` (folder `app/%5F%5Fstyleguide`) is dev-only and 404s in production.
 - **Commands:** dev `npm run dev` (:3000). Production check: `npm run build && node node_modules/next/dist/bin/next start -p 3100` — start it with `node` directly, not `npx`: stopping an `npx` wrapper leaves the node child holding the port.
 - **Lighthouse JSON** must be written to the scratchpad, not `/tmp` — Git Bash's `/tmp` is not the path Node resolves.
@@ -234,4 +235,28 @@ Performance did not move, as expected: Phase 2 adds foundations but does not yet
 
 **Environment incident (2026-11-18)**
 - The first Act 2 build died with "memory allocation failed": the machine had 30.4 of 30.4 GB committed (ArmouryCrate.Service held 6.6 GB). After it was freed (12.4 GB headroom) the build passed unchanged. `next.config.ts` gained an opt-in `NEXT_BUILD_CPUS` to cap build workers.
+
+### Phase 4, Act 3 — sections 9–13 · 2026-11-19 · complete, committed
+**Your decision this act:** the six-icon service row is removed; its three items found nowhere else (Property tax & dues, Home insurance, Bank auction properties) became Explore cards.
+
+**Built**
+- **§9 Explore** (`CardRows.tsx` server + `ScrollRow.tsx` + `TiltCards.tsx`): one card style on rotating tints; rows per the brief (Buy / Sell / Loans / Property check) plus the folded items. "Sell in 24 hrs" and "Commercial spaces" left the rows (they're top-level products, so they'd repeat the header). 3D tilt ≤6° with a moving specular highlight (fine pointers, no reduced motion), image zoom, "View" cursor, swipe rows with arrows and the "Drag" cursor. Clay renders slot in via `image`; until then a drawn line icon.
+- **§10 Earth Invest** (`EarthInvest.tsx` server + `RoiTeaser.tsx`): exit-desk line per the brief; bento of the brief's six (growth corridors, pre-leased, bank auctions, pre-launch, fractional via SEBI-registered SM REIT partners, Platinum land banking & JD), each with one Sample listing, Earth Score ring and — for growth — a self-drawing sparkline with "Past growth does not guarantee future returns." Earth Score explainer with four growing bars and "How we score"; returns teaser with low/mid/high; portfolio preview kept; V2 strip slot. Legal review tags on the section, Earth Score and fractional. **Dropped:** the goal-tab carousels (2–4 sample cards per goal) — each goal is now one bento tile.
+- **§11 Choose your space** (`TierCards.tsx` server + `TierStack.tsx`): CSS-sticky stacked cards; Silver/Gold white with hairlines; Platinum espresso + brass, slow brass sweep, "Private · Invite-only · Under NDA", brass premium CTA. A GSAP scene eases earlier cards back a few percent on desktop (scale only, no dimming). Ranges tagged Sample.
+- **§12 Calculator suite** (new `CalculatorSuite.tsx`, new `data/rates.ts`; `CalculatorsCard.tsx` deleted): its own section now. Four ARIA tabs, every slider paired with an exact-value input, rAF number tweens, EMI donut on the validated pair with 2px gaps and direct values, "Rates used" with source + date on each tab, the CA/lawyer disclaimer on every result, partner-bank marquee of Sample placeholders.
+- **§13 NRI desk** (`NRIBand.tsx` server + `NriClock.tsx`): **sage band**; IST beside the visitor's local time (`useSyncExternalStore`, no hydration mismatch); secondary CTA.
+- Page order now: Explore → Earth Invest → Choose your space → Calculators → NRI desk.
+
+**A real bug found and fixed (affects every act)**
+- One-shot reveals and icon draws used ScrollTrigger, which measures positions once. The page keeps changing height after boot, so a stale trigger could leave a block **hidden for good**. They now run off IntersectionObserver (always correct); blocks already on screen at boot are never hidden; icons inside horizontal rows draw as a row. Scroll-scrubbed scenes (race clock, tier stack, parallax) re-measure whenever the page height changes and after fonts load.
+- New check: jump straight to each of the 76 reveal/draw blocks in random order (as an anchor link or the End key would) — **76/76 show at 1440 and at 390**.
+
+**Verified (production build)**
+- **Act 3: 21/21**, **Act 2: 26/26**, **Act 1: 42/42** interaction checks. No console errors.
+- No horizontal overflow at 7 widths; axe full page 0 contrast violations at 360 / 768 / 1024 / 1440.
+- tsc, ESLint, build clean. Secrets 0. Production `npm audit` 0.
+- Lighthouse (median of 6): **performance 70** (range 67–81 — first run above 80), a11y / BP / SEO **100 / 100 / 100**, **LCP 1.37 s**, CLS 0, **TBT 2.0 s** (Act 2: 5.1 s). React DOM's hydration chunk fell from ~2.3 s to ~1.4 s. Initial JS **393 KB** (Act 2: 407).
+- Sheets: `artifacts/screenshots/act3-sheet-desktop-1440.png`, `act3-sheet-mobile-360.png`; states in `artifacts/screenshots/act3/`.
+
+**Dark bands now:** Platinum card, Conscious Commitment (until Act 4), footer.
 

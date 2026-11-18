@@ -1,109 +1,51 @@
-'use client'
-
-import { useEffect, useState } from 'react'
-import { FileSignature, Video, Percent, Clock, type LucideIcon } from 'lucide-react'
-import Reveal from '@/components/motion/Reveal'
-import WordReveal from '@/components/motion/WordReveal'
+import { Clock, FileSignature, Percent, Video, type LucideIcon } from 'lucide-react'
 import TextRollButton from '@/components/motion/TextRollButton'
+import NriClock from './NriClock'
 import { nriDesk } from '@/data/site'
 
-const iconMap: Record<string, LucideIcon> = {
-  FileSignature,
-  Video,
-  Percent,
-  Clock,
-}
+const iconMap: Record<string, LucideIcon> = { FileSignature, Video, Percent, Clock }
 
-function WorldClocks() {
-  const [now, setNow] = useState<Date | null>(null)
-
-  useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- hydration gate: clocks render stable placeholders on the server and switch to real local times only after mount
-    setNow(new Date())
-    const id = setInterval(() => setNow(new Date()), 60_000)
-    return () => clearInterval(id)
-  }, [])
-
-  if (!now) {
-    // Avoid hydration mismatch — render stable placeholders until mounted
-    return (
-      <div className="flex flex-wrap justify-center gap-x-8 gap-y-3" aria-hidden="true">
-        {nriDesk.clocks.map((c) => (
-          <span key={c.label} className="text-sm text-white/50 tabular-nums">
-            {c.label} --:--
-          </span>
-        ))}
-      </div>
-    )
-  }
-
-  return (
-    <div
-      className="flex flex-wrap justify-center gap-x-8 gap-y-3"
-      aria-label="Current time at our desks"
-    >
-      {nriDesk.clocks.map((clock) => {
-        const time = new Intl.DateTimeFormat('en-GB', {
-          hour: '2-digit',
-          minute: '2-digit',
-          hour12: false,
-          timeZone: clock.timeZone,
-        }).format(now)
-        return (
-          <span
-            key={clock.label}
-            className="inline-flex items-center gap-2 text-sm text-white/70 tabular-nums"
-          >
-            <span
-              aria-hidden="true"
-              className="h-1.5 w-1.5 rounded-full bg-marigold animate-pulse [animation-duration:2s] motion-reduce:animate-none"
-            />
-            <span className="font-semibold text-white/90">{clock.label}</span> {time}
-          </span>
-        )
-      })}
-    </div>
-  )
-}
-
+/**
+ * Brief §7.13 — NRI desk as a sage band (one of the three tinted bands; never
+ * next to another tinted band). IST shown beside the visitor's local time.
+ * Server component; the clock is the only client island.
+ */
 export default function NRIBand() {
   return (
-    <section className="bg-green-900 py-16 md:py-28" aria-labelledby="nri-title">
-      <div className="mx-auto max-w-[1240px] px-4 md:px-8 text-center">
-        <WordReveal
-          as="h2"
-          id="nri-title"
-          className="font-heading mx-auto mb-12 max-w-3xl text-[28px] font-bold leading-tight text-white md:mb-16 md:text-[44px]"
-        >
-          {nriDesk.heading}
-        </WordReveal>
+    <section aria-labelledby="nri-title" className="bg-tint-sage py-[72px] md:py-32">
+      <div className="mx-auto grid max-w-[1320px] gap-10 px-4 md:px-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-16">
+        <div data-reveal>
+          <p className="text-[12px] font-semibold tracking-[0.14em] text-leaf-deep uppercase">{nriDesk.eyebrow}</p>
+          <h2 id="nri-title" className="font-heading mt-4 text-[32px] leading-[1.08] font-bold text-soil md:text-[52px]">
+            {nriDesk.heading}
+          </h2>
+          <p className="mt-4 max-w-lg text-base text-ink md:text-lg">{nriDesk.sub}</p>
 
-        <div className="mb-12 grid grid-cols-2 gap-6 md:mb-14 lg:grid-cols-4 lg:gap-8">
-          {nriDesk.items.map((item, i) => {
-            const Icon = iconMap[item.icon] ?? Clock
-            return (
-              <Reveal key={item.label} delay={i * 0.08}>
-                <div className="flex flex-col items-center gap-4">
-                  <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white/10">
-                    <Icon className="h-6 w-6 text-marigold" aria-hidden="true" />
+          <ul className="mt-8 grid grid-cols-2 gap-3">
+            {nriDesk.items.map((item) => {
+              const Icon = iconMap[item.icon] ?? Clock
+              return (
+                <li key={item.label} className="flex items-center gap-3 rounded-2xl bg-white/70 p-4">
+                  <span data-draw className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white">
+                    <Icon className="h-5 w-5 text-leaf-deep" strokeWidth={1.5} aria-hidden="true" />
                   </span>
-                  <p className="max-w-[180px] text-sm font-medium leading-snug text-white/85 md:text-base">
-                    {item.label}
-                  </p>
-                </div>
-              </Reveal>
-            )
-          })}
-        </div>
+                  <span className="text-[15px] leading-snug font-semibold text-ink">{item.label}</span>
+                </li>
+              )
+            })}
+          </ul>
 
-        <Reveal delay={0.2}>
-          <div className="mb-10 flex justify-center">
-            <TextRollButton variant="white" href={nriDesk.cta.href} arrow size="lg">
+          <div className="mt-8">
+            {/* Secondary CTA (brief §6) */}
+            <TextRollButton variant="outline-soil" href={nriDesk.cta.href} arrow>
               {nriDesk.cta.label}
             </TextRollButton>
           </div>
-          <WorldClocks />
-        </Reveal>
+        </div>
+
+        <div data-reveal data-reveal-delay="0.1">
+          <NriClock />
+        </div>
       </div>
     </section>
   )

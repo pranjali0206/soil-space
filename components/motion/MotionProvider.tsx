@@ -43,73 +43,106 @@ export default function MotionProvider() {
       // The class gate means elements only go transparent after GSAP is here.
       document.documentElement.classList.add('es-reveal-ready')
 
-      // Self-drawing line icons: [data-draw] gets .es-drawn once in view (CSS draws the strokes)
-      const drawn = gsap.utils.toArray<HTMLElement>('[data-draw]').map((el) =>
-        ScrollTrigger.create({
-          trigger: el,
-          start: 'top 88%',
-          once: true,
-          onEnter: () => el.classList.add('es-drawn'),
-        })
+      /*
+       * One-shot reveals and icon draws run off IntersectionObserver, not
+       * ScrollTrigger. ScrollTrigger measures positions once; on this page the
+       * height keeps changing after boot (fonts, hydration, unfolding cards),
+       * and a stale trigger would leave a hidden element hidden for good. IO
+       * always knows where the element really is.
+       */
+      const desktop = window.matchMedia('(min-width: 768px)').matches
+      const tweens: gsap.core.Tween[] = []
+
+      const reveals = gsap.utils.toArray<HTMLElement>('[data-reveal]')
+      // Elements already on screen when we boot stay as they are — no flash.
+      const onScreen = (el: HTMLElement) => el.getBoundingClientRect().top < window.innerHeight
+      const pending = reveals.filter((el) => !onScreen(el))
+      gsap.set(pending, { opacity: 0, y: (_: number, el: HTMLElement) => (desktop ? Number(el.dataset.revealY ?? 28) : 14) })
+      reveals.filter(onScreen).forEach((el) => el.setAttribute('data-revealed', ''))
+
+      const revealIO = new IntersectionObserver(
+        (entries) => {
+          for (const e of entries) {
+            if (!e.isIntersecting) continue
+            const el = e.target as HTMLElement
+            revealIO.unobserve(el)
+            el.setAttribute('data-revealed', '')
+            tweens.push(
+              gsap.to(el, {
+                opacity: 1,
+                y: 0,
+                duration: desktop ? 0.8 : 0.6,
+                ease: 'power3.out',
+                delay: desktop ? Number(el.dataset.revealDelay ?? 0) : 0,
+                clearProps: 'transform',
+              })
+            )
+          }
+        },
+        { rootMargin: '0px 0px -12% 0px' }
       )
+      pending.forEach((el) => revealIO.observe(el))
+
+      // Self-drawing line icons and growing bars: [data-draw] gets .es-drawn once in view
+      const drawIO = new IntersectionObserver(
+        (entries) => {
+          for (const e of entries) {
+            if (!e.isIntersecting) continue
+            e.target.classList.add('es-drawn')
+            drawIO.unobserve(e.target)
+          }
+        },
+        { rootMargin: '0px 0px -10% 0px' }
+      )
+      // Icons inside a horizontal scroller are clipped sideways, so they may never
+      // intersect on their own; the row ([data-draw-group]) draws them together.
+      const groupIO = new IntersectionObserver(
+        (entries) => {
+          for (const e of entries) {
+            if (!e.isIntersecting) continue
+            e.target.querySelectorAll('[data-draw]').forEach((d) => d.classList.add('es-drawn'))
+            groupIO.unobserve(e.target)
+          }
+        },
+        { rootMargin: '0px 0px -10% 0px' }
+      )
+      document.querySelectorAll('[data-draw-group]').forEach((g) => groupIO.observe(g))
+      document.querySelectorAll('[data-draw]').forEach((el) => {
+        if (!el.closest('[data-draw-group]')) drawIO.observe(el)
+      })
 
       const mm = gsap.matchMedia()
-
-      // Heavy choreography is desktop-only, per gsap.matchMedia() in the brief.
+      // Slow parallax depth layers (hero media): desktop only, scrubbed.
       mm.add('(min-width: 768px) and (prefers-reduced-motion: no-preference)', () => {
-        const reveals = gsap.utils.toArray<HTMLElement>('[data-reveal]')
-        const triggers = reveals.map((el) =>
-          gsap.fromTo(
-            el,
-            { opacity: 0, y: Number(el.dataset.revealY ?? 28) },
-            {
-              opacity: 1,
-              y: 0,
-              duration: 0.8,
-              ease: 'power3.out',
-              delay: Number(el.dataset.revealDelay ?? 0),
-              scrollTrigger: { trigger: el, start: 'top 85%', once: true },
-            }
-          )
-        )
-        // Slow parallax depth layers (hero media): desktop only, scrubbed.
         const layers = gsap.utils.toArray<HTMLElement>('[data-parallax]').map((el) =>
           gsap.to(el, {
             yPercent: Number(el.dataset.parallax ?? 0.1) * 100,
             ease: 'none',
-            scrollTrigger: {
-              trigger: el.closest('section') ?? el,
-              start: 'top top',
-              end: 'bottom top',
-              scrub: true,
-            },
+            scrollTrigger: { trigger: el.closest('section') ?? el, start: 'top top', end: 'bottom top', scrub: true },
           })
         )
-        return () => [...triggers, ...layers].forEach((t) => t.scrollTrigger?.kill())
+        return () => layers.forEach((t) => t.scrollTrigger?.kill())
       })
 
-      // Mobile keeps the same reveal, shorter travel and no pinning anywhere.
-      mm.add('(max-width: 767px) and (prefers-reduced-motion: no-preference)', () => {
-        const reveals = gsap.utils.toArray<HTMLElement>('[data-reveal]')
-        const triggers = reveals.map((el) =>
-          gsap.fromTo(
-            el,
-            { opacity: 0, y: 14 },
-            {
-              opacity: 1,
-              y: 0,
-              duration: 0.6,
-              ease: 'power3.out',
-              scrollTrigger: { trigger: el, start: 'top 90%', once: true },
-            }
-          )
-        )
-        return () => triggers.forEach((t) => t.scrollTrigger?.kill())
-      })
+      // Scroll-scrubbed scenes (race clock, tier stack, parallax) stay accurate
+      // when the page height changes after boot.
+      let refreshTimer = 0
+      const scheduleRefresh = () => {
+        window.clearTimeout(refreshTimer)
+        refreshTimer = window.setTimeout(() => ScrollTrigger.refresh(), 200)
+      }
+      const heightRO = new ResizeObserver(scheduleRefresh)
+      heightRO.observe(document.body)
+      void document.fonts?.ready.then(scheduleRefresh)
 
       cleanup = () => {
         mm.revert()
-        drawn.forEach((t) => t.kill())
+        revealIO.disconnect()
+        drawIO.disconnect()
+        groupIO.disconnect()
+        heightRO.disconnect()
+        window.clearTimeout(refreshTimer)
+        tweens.forEach((t) => t.kill())
         gsap.ticker.remove(raf)
         lenis.off('scroll', onScroll)
         lenis.destroy()

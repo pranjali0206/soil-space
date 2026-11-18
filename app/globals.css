@@ -617,11 +617,58 @@ dialog.es-sheet[open] {
 .es-seedling-loader path:nth-child(2) { animation-delay: 0.15s; }
 .es-seedling-loader path:nth-child(3) { animation-delay: 0.3s; }
 
-/* GSAP reveal targets start hidden only once GSAP has claimed them, so the
-   page is readable if JS never arrives. */
-.es-reveal-ready [data-reveal] {
-  opacity: 0;
+/* 3D tilt cards (TiltCards sets the variables; fine pointers only) */
+[data-tilt] {
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition:
+    transform 0.35s var(--ease-earth),
+    box-shadow 0.35s var(--ease-earth);
 }
+[data-tilt] .es-specular {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.55), transparent 62%);
+  opacity: 0;
+  transition: opacity 0.35s var(--ease-earth);
+}
+@media (hover: hover) and (pointer: fine) {
+  [data-tilt]:hover .es-specular {
+    opacity: 1;
+  }
+}
+
+/* Bars that grow once in view (inside a [data-draw] block) */
+.es-bar {
+  transform-origin: left center;
+  transition: transform 1s var(--ease-earth);
+}
+.es-reveal-ready [data-draw] .es-bar {
+  transform: scaleX(0);
+}
+.es-reveal-ready [data-draw].es-drawn .es-bar {
+  transform: scaleX(1);
+}
+
+/* Brief §7.12 — partner-bank marquee */
+@keyframes es-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.es-marquee {
+  animation: es-marquee 38s linear infinite;
+}
+@media (hover: hover) {
+  .es-marquee:hover {
+    animation-play-state: paused;
+  }
+}
+
+/* [data-reveal] targets are hidden inline by MotionProvider (gsap.set) only
+   if they are below the fold when it boots, so the page is fully readable if
+   JS never arrives, and nothing already on screen ever flashes. */
 
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -648,17 +695,18 @@ dialog.es-sheet[open] {
     transform: none;
   }
 
-  .es-reveal-ready [data-reveal] {
-    opacity: 1;
-  }
-
   .es-progress {
     display: none;
   }
 
   .es-screen,
-  .es-unfold {
+  .es-unfold,
+  [data-tilt] {
     transition: none;
+    transform: none;
+  }
+  .es-marquee {
+    animation: none;
   }
   .es-screen[data-on] .es-stagger > *,
   .es-seedling-loader path {

@@ -17,9 +17,9 @@ const TrustWhy = dynamic(() => import('@/components/sections/TrustWhy'))
 const Comparison = dynamic(() => import('@/components/sections/Comparison'))
 const CheckValueBand = dynamic(() => import('@/components/sections/CheckValueBand'))
 const CardRows = dynamic(() => import('@/components/sections/CardRows'))
-const ServiceIconRow = dynamic(() => import('@/components/sections/ServiceIconRow'))
 const TierCards = dynamic(() => import('@/components/sections/TierCards'))
 const EarthInvest = dynamic(() => import('@/components/sections/EarthInvest'))
+const CalculatorSuite = dynamic(() => import('@/components/sections/CalculatorSuite'))
 const NRIBand = dynamic(() => import('@/components/sections/NRIBand'))
 const Experts = dynamic(() => import('@/components/sections/Experts'))
 const Insights = dynamic(() => import('@/components/sections/Insights'))
@@ -56,9 +56,9 @@ export default function Home() {
           <TrustWhy />
           <CheckValueBand />
           <CardRows />
-          <ServiceIconRow />
-          <TierCards />
           <EarthInvest />
+          <TierCards />
+          <CalculatorSuite />
           <NRIBand />
           <Experts />
           <Insights />

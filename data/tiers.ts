@@ -7,9 +7,15 @@ export interface Tier {
   types: string
   service: string
   cta?: { label: string; href: string }
+  /** Platinum only — brief §7.11 */
+  privacyLine?: string
 }
 
-export const tiersSectionTitle = 'Every property has its place'
+export const tiersSection = {
+  eyebrow: 'Choose your space',
+  heading: 'Every property has its place',
+  sub: 'Three tiers, one standard of care. The tier sets who looks after you, not how carefully.',
+}
 
 // SAMPLE — ranges are placeholders, replace before launch
 export const tiers: Tier[] = [
@@ -37,5 +43,6 @@ export const tiers: Tier[] = [
     types: 'Large land parcels, agricultural land, buildings',
     service: 'Private deal team, NDA, invite-only',
     cta: { label: 'Request private access', href: '/platinum' },
+    privacyLine: 'Private · Invite-only · Under NDA',
   },
 ]

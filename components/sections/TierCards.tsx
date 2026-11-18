@@ -1,175 +1,101 @@
-'use client'
-
-import { useRef } from 'react'
-import {
-  motion,
-  useScroll,
-  useTransform,
-  useReducedMotion,
-  type MotionValue,
-} from 'framer-motion'
-import { Home, TrendingUp, Gem } from 'lucide-react'
+import { Gem, Home, TrendingUp } from 'lucide-react'
 import { cn } from '@/lib/utils'
-import WordReveal from '@/components/motion/WordReveal'
 import TextRollButton from '@/components/motion/TextRollButton'
-import { tiers, tiersSectionTitle, type Tier } from '@/data/tiers'
-import { useMediaQuery } from '@/components/motion/useMediaQuery'
+import SampleTag from '@/components/ui/SampleTag'
+import TierStack from './TierStack'
+import { tiers, tiersSection, type Tier } from '@/data/tiers'
 
+const ROOT_ID = 'tiers'
 const tierIcons = { silver: Home, gold: TrendingUp, platinum: Gem } as const
 
-const tierStyles: Record<Tier['id'], { card: string; overline: string; divider: string; body: string }> = {
-  silver: {
-    card: 'bg-soil-50 border border-soil-200 text-ink',
-    overline: 'text-soil-500',
-    divider: 'border-soil-200',
-    body: 'text-muted',
-  },
-  gold: {
-    card: 'bg-green-50 border border-green-100 text-ink',
-    overline: 'text-green-700',
-    divider: 'border-green-100',
-    body: 'text-muted',
-  },
-  platinum: {
-    card: 'bg-soil-900 text-white',
-    overline: 'text-marigold',
-    divider: 'border-marigold/40',
-    body: 'text-white/70',
-  },
-}
-
-function useDesktop() {
-  return useMediaQuery('(min-width: 768px)')
-}
-
-function TierCard({
-  tier,
-  index,
-  total,
-  progress,
-  stacked,
-}: {
-  tier: Tier
-  index: number
-  total: number
-  progress: MotionValue<number>
-  stacked: boolean
-}) {
-  const styles = tierStyles[tier.id]
+function TierCard({ tier, index }: { tier: Tier; index: number }) {
   const Icon = tierIcons[tier.id]
-
-  // As later cards arrive, this card settles back: scale toward its target and dim slightly.
-  const targetScale = 1 - (total - 1 - index) * 0.05
-  const scale = useTransform(progress, [index / total, 1], [1, targetScale])
-  const dim = useTransform(progress, [index / total, 1], [1, index === total - 1 ? 1 : 0.75])
+  const dark = tier.id === 'platinum'
 
   return (
-    <div
-      className={cn('md:sticky', stacked ? '' : 'static')}
-      style={stacked ? { top: `${110 + index * 26}px`, zIndex: index + 1 } : undefined}
-    >
-      <motion.article
-        style={stacked ? { scale, opacity: dim } : undefined}
-        className={cn(
-          'relative overflow-hidden rounded-[24px] p-8 md:min-h-[420px] md:p-14',
-          'shadow-[0_4px_20px_rgba(59,38,24,0.06)] origin-top',
-          styles.card
-        )}
+    // Sticky wrapper: each card pins a little lower than the one before
+    <div className="md:sticky" style={{ top: `${112 + index * 28}px`, zIndex: index + 1 }}>
+      <article
+        data-tier-card
         aria-label={`${tier.name} tier`}
+        className={cn(
+          'relative overflow-hidden rounded-[28px] p-7 md:min-h-[400px] md:p-14',
+          dark ? 'bg-espresso text-white shadow-lifted' : 'border border-hairline bg-white text-ink shadow-card'
+        )}
       >
-        {tier.id === 'platinum' && <LightSweep />}
+        {/* Slow brass light sweep — Platinum only */}
+        {dark && (
+          <span
+            aria-hidden="true"
+            className="es-brass-sweep pointer-events-none absolute inset-y-0 -left-1/3 w-1/3 -skew-x-12 bg-gradient-to-r from-transparent via-brass/20 to-transparent"
+          />
+        )}
 
         <div className="relative grid gap-8 md:grid-cols-2 md:gap-14">
-          {/* Left: identity */}
           <div>
             <p
               className={cn(
-                'mb-3 flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.18em]',
-                styles.overline
+                'mb-4 flex items-center gap-2 text-[12px] font-semibold tracking-[0.14em] uppercase',
+                dark ? 'text-brass' : 'text-leaf-deep'
               )}
             >
-              <Icon className="h-4 w-4" aria-hidden="true" />
+              <Icon className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
               {tier.name}
             </p>
-            <h3 className="font-heading text-[28px] leading-tight font-bold md:text-[36px]">
+            <h3 className={cn('font-heading text-[30px] leading-[1.1] font-bold md:text-[42px]', dark ? 'text-white' : 'text-soil')}>
               {tier.tagline}
             </h3>
+            {tier.privacyLine && <p className="mt-5 text-[13px] font-semibold tracking-[0.14em] text-brass uppercase">{tier.privacyLine}</p>}
           </div>
 
-          {/* Right: details */}
           <div className="flex flex-col justify-center gap-5">
-            <p className="text-2xl font-bold tabular-nums md:text-3xl">{tier.range}</p>
-            <div className={cn('border-t pt-5', styles.divider)}>
-              <p className={cn('text-base leading-relaxed', styles.body)}>{tier.types}</p>
-              <p className={cn('mt-2 text-base font-medium', tier.id === 'platinum' ? 'text-white/90' : 'text-ink')}>
-                {tier.service}
-              </p>
+            <div className="flex flex-wrap items-center gap-3">
+              <p className={cn('text-2xl font-bold tabular-nums md:text-3xl', dark ? 'text-white' : 'text-soil')}>{tier.range}</p>
+              <SampleTag className={dark ? 'border-brass/40 bg-espresso text-brass' : undefined} />
+            </div>
+            <div className={cn('border-t pt-5', dark ? 'border-brass/30' : 'border-hairline')}>
+              <p className={cn('text-base leading-relaxed', dark ? 'text-espresso-muted' : 'text-ink-muted')}>{tier.types}</p>
+              <p className={cn('mt-2 text-base font-semibold', dark ? 'text-white' : 'text-ink')}>{tier.service}</p>
             </div>
             {tier.cta && (
-              <div className="mt-2">
-                <TextRollButton variant="white" href={tier.cta.href} arrow>
+              <div className="mt-1">
+                {/* Premium CTA — brass outline on espresso, Platinum only (brief §6) */}
+                <TextRollButton variant="brass" href={tier.cta.href} arrow>
                   {tier.cta.label}
                 </TextRollButton>
               </div>
             )}
           </div>
         </div>
-      </motion.article>
+      </article>
     </div>
   )
 }
 
-/** One-time soft light sweep across the Platinum card */
-function LightSweep() {
-  const reduced = useReducedMotion()
-  if (reduced) return null
-  return (
-    <motion.div
-      aria-hidden="true"
-      className="pointer-events-none absolute inset-y-0 w-1/3 -skew-x-12 bg-gradient-to-r from-transparent via-white/10 to-transparent"
-      initial={{ left: '-40%' }}
-      whileInView={{ left: '120%' }}
-      viewport={{ once: true, amount: 0.5 }}
-      transition={{ duration: 1.4, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
-    />
-  )
-}
-
+/**
+ * Brief §7.11 — Choose your space: Silver · Gold · Platinum as sticky stacked
+ * cards. Silver and Gold are white with hairlines; Platinum is one of the two
+ * dark moments, espresso with brass. Server component + a small depth scene.
+ */
 export default function TierCards() {
-  const containerRef = useRef<HTMLDivElement>(null)
-  const reduced = useReducedMotion()
-  const desktop = useDesktop()
-  const stacked = desktop && !reduced
-
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ['start start', 'end end'],
-  })
-
   return (
-    <section className="bg-white py-16 md:py-28" aria-labelledby="tiers-title">
-      <div className="mx-auto max-w-[1240px] px-4 md:px-8">
-        <WordReveal
-          as="h2"
-          id="tiers-title"
-          className="font-heading mx-auto mb-14 max-w-2xl text-center text-[28px] font-bold text-soil-900 md:mb-20 md:text-[44px]"
-        >
-          {tiersSectionTitle}
-        </WordReveal>
+    <section id={ROOT_ID} aria-labelledby="tiers-title" className="bg-white py-[72px] md:py-32">
+      <div className="mx-auto max-w-[1320px] px-4 md:px-8">
+        <div className="mx-auto mb-12 max-w-2xl text-center md:mb-16" data-reveal>
+          <p className="text-[12px] font-semibold tracking-[0.14em] text-leaf-deep uppercase">{tiersSection.eyebrow}</p>
+          <h2 id="tiers-title" className="font-heading mt-4 text-[32px] leading-[1.08] font-bold text-soil md:text-[52px]">
+            {tiersSection.heading}
+          </h2>
+          <p className="mt-4 text-base text-ink-muted md:text-lg">{tiersSection.sub}</p>
+        </div>
 
-        <div ref={containerRef} className="relative flex flex-col gap-6 md:gap-10 md:pb-[10vh]">
+        <div className="relative flex flex-col gap-5 md:gap-10 md:pb-[8vh]">
           {tiers.map((tier, i) => (
-            <TierCard
-              key={tier.id}
-              tier={tier}
-              index={i}
-              total={tiers.length}
-              progress={scrollYProgress}
-              stacked={stacked}
-            />
+            <TierCard key={tier.id} tier={tier} index={i} />
           ))}
         </div>
       </div>
+      <TierStack rootId={ROOT_ID} />
     </section>
   )
 }

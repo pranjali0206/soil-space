@@ -21,6 +21,12 @@ export interface InvestGoalTab {
   id: string
   goal: string
   product: string
+  /** Brief §7.10 bento tile name */
+  bentoTitle: string
+  bentoLine: string
+  /** wide bento tile */
+  wide?: boolean
+  legalReview?: boolean
   cards: InvestCard[]
 }
 
@@ -32,16 +38,40 @@ export interface InvestToolCard {
   highlighted?: boolean
 }
 
+/** Brief §7.10 — Earth Invest. LEGAL REVIEW: the whole section, Earth Score, fractional, exit desk wording. */
 export const investSection = {
   eyebrow: 'Earth Invest',
   heading: 'Invest with an exit plan.',
-  sub: 'Every investment on Earth Spaces can be sold back through our 24-hour process.',
+  sub: 'Land and property chosen on title, growth and liquidity, never on hype. We show the data; the decision is yours.',
+  exitDesk: 'Sell any property you bought through Earth Spaces with the same 24-hour process.',
+  exitCta: { label: 'Talk to the exit desk', href: '/sell' },
+  /** V2 aerial strip (brief §9) — null until the Higgsfield phase */
+  media: null as null | {
+    desktopWebm: string
+    desktopMp4: string
+    mobileWebm: string
+    mobileMp4: string
+    posterAvif: string
+    posterWebp: string
+  },
+  sampleListing: 'Sample listing',
+}
+
+/** Brief §7.10 — Earth Score explainer */
+export const earthScoreExplainer = {
+  title: 'Earth Score',
+  sub: 'One number from 0 to 100, built from four things we check on every investment property.',
+  link: { label: 'How we score', href: '/invest#earth-score' },
+  note: 'Sample score — the method is illustrative until published.',
 }
 
 // SAMPLE — replace before launch. All cards, scores and metrics are illustrative.
 export const investTabs: InvestGoalTab[] = [
   {
     id: 'growth',
+    bentoTitle: 'Plots & land in growth corridors',
+    bentoLine: 'Approved plots where new roads and jobs are arriving.',
+    wide: true,
     goal: 'Growth',
     product: 'Plots & land',
     cards: [
@@ -85,6 +115,8 @@ export const investTabs: InvestGoalTab[] = [
   },
   {
     id: 'rental',
+    bentoTitle: 'Pre-leased commercial',
+    bentoLine: 'Spaces already earning rent from a tenant.',
     goal: 'Rental income',
     product: 'Pre-leased',
     cards: [
@@ -116,6 +148,8 @@ export const investTabs: InvestGoalTab[] = [
   },
   {
     id: 'below-market',
+    bentoTitle: 'Bank auction properties',
+    bentoLine: 'Bank-listed assets, title-checked before you bid.',
     goal: 'Below market',
     product: 'Bank auctions',
     cards: [
@@ -147,6 +181,8 @@ export const investTabs: InvestGoalTab[] = [
   },
   {
     id: 'early',
+    bentoTitle: 'Pre-launch projects',
+    bentoLine: 'Early allotment in RERA-registered projects.',
     goal: 'Early access',
     product: 'Pre-launch',
     cards: [
@@ -178,6 +214,9 @@ export const investTabs: InvestGoalTab[] = [
   },
   {
     id: 'fractional',
+    bentoTitle: 'Fractional ownership',
+    bentoLine: 'Only through SEBI-registered SM REIT partners.',
+    legalReview: true,
     goal: 'From ₹10 lakh',
     product: 'Fractional*',
     cards: [
@@ -201,6 +240,9 @@ export const investTabs: InvestGoalTab[] = [
   },
   {
     id: 'platinum',
+    bentoTitle: 'Platinum land banking & joint development',
+    bentoLine: 'Large parcels and JD deals, handled privately.',
+    wide: true,
     goal: 'Platinum',
     product: 'Land banking',
     cards: [

@@ -6,7 +6,10 @@ export interface FooterColumn {
 export interface CardRowCard {
   title: string
   pill?: string
-  image: string
+  /** clay cut-out render — null until the Higgsfield 3×2 render sheet exists */
+  image: string | null
+  /** line icon drawn as placeholder art while `image` is null */
+  icon: string
   href: string
 }
 
@@ -14,8 +17,7 @@ export interface CardRow {
   id: string
   title: string
   pill?: string
-  /** A = product card (bold title, cut-out image bottom) · B = person card (image overflows top, label below) · C = service card (title inside, image right/bottom) */
-  style: 'A' | 'B' | 'C'
+  tint: 'peach' | 'sage' | 'butter'
   cards: CardRowCard[]
 }
 
@@ -93,9 +95,11 @@ export const footerColumns: FooterColumn[] = [
   },
 ]
 
-/** §5.11 — NRI desk band */
+/** Brief §7.13 — NRI desk (sage band) */
 export const nriDesk = {
-  heading: 'Selling or investing from abroad? We handle it here.',
+  eyebrow: 'NRI desk',
+  heading: 'Selling from abroad? We handle it here.',
+  sub: 'One team in India does the running around, on your hours.',
   items: [
     { icon: 'FileSignature', label: 'Power of attorney help' },
     { icon: 'Video', label: 'Video inspection' },
@@ -103,12 +107,7 @@ export const nriDesk = {
     { icon: 'Clock', label: 'Calls in your time zone' },
   ],
   cta: { label: 'Talk to the NRI desk', href: '/nri' },
-  clocks: [
-    { label: 'IST', timeZone: 'Asia/Kolkata' },
-    { label: 'Dubai', timeZone: 'Asia/Dubai' },
-    { label: 'London', timeZone: 'Europe/London' },
-    { label: 'New York', timeZone: 'America/New_York' },
-  ],
+  clock: { indiaLabel: 'Our desk · India', localLabel: 'Your time', indiaZone: 'Asia/Kolkata' },
 }
 
 /** §5.14 — conscious commitment */
@@ -184,73 +183,58 @@ export const checkValueBand = {
   },
 }
 
-/** §5.8 — "Everything in one place" card rows */
+/** Brief §7.9 — Explore: sub-products only. Includes the three items folded in from the old service row. */
+export const exploreSection = {
+  eyebrow: 'Explore',
+  heading: 'Everything around your property, in one place.',
+}
+
 export const cardRows: CardRow[] = [
   {
     id: 'buy',
-    title: 'Buy property',
+    title: 'Buy',
     pill: 'Every listing verified',
-    style: 'A',
+    tint: 'sage',
     cards: [
-      { title: 'Homes under ₹1 Cr', image: '/images/row-under-1cr.png', href: '/buy#under-1cr' },
-      { title: 'Premium homes', image: '/images/row-premium.png', href: '/buy#premium' },
-      { title: 'Luxury & Platinum', pill: 'Private', image: '/images/row-luxury.png', href: '/platinum' },
-      { title: 'New projects', pill: 'New', image: '/images/row-new-projects.png', href: '/buy#new-projects' },
-      { title: 'Commercial spaces', image: '/images/row-commercial.png', href: '/commercial' },
+      { title: 'Homes under ₹1 Cr', image: null, icon: 'Home', href: '/buy#under-1cr' },
+      { title: 'Premium homes', image: null, icon: 'Building2', href: '/buy#premium' },
+      { title: 'Luxury & Platinum', pill: 'Private', image: null, icon: 'Gem', href: '/platinum' },
+      { title: 'New projects', pill: 'New', image: null, icon: 'Sparkles', href: '/buy#new-projects' },
+      { title: 'Bank auction properties', image: null, icon: 'Landmark', href: '/invest#auctions' },
     ],
   },
   {
     id: 'sell',
-    title: 'Sell your property',
-    style: 'B',
+    title: 'Sell',
+    tint: 'peach',
     cards: [
-      { title: 'Sell in 24 hrs', image: '/images/row-sell-24.png', href: '/sell' },
-      { title: 'Check property value', image: '/images/row-check-value.png', href: '/sell#check-value' },
-      { title: 'Fix my papers', image: '/images/row-fix-papers.png', href: '/property-check#fix-papers' },
-      { title: 'Sell & upgrade', image: '/images/row-upgrade.png', href: '/sell#upgrade' },
+      { title: 'Check value', image: null, icon: 'Calculator', href: '/sell#check-value' },
+      { title: 'Fix my papers', pill: 'Popular', image: null, icon: 'FileCheck', href: '/property-check#fix-papers' },
+      { title: 'Sell & upgrade', image: null, icon: 'ArrowUpRight', href: '/sell#upgrade' },
     ],
   },
   {
     id: 'loans',
-    title: 'Get loans',
-    style: 'C',
+    title: 'Loans',
+    tint: 'butter',
     cards: [
-      { title: 'Home loan', image: '/images/row-home-loan.png', href: '/loans' },
-      { title: 'Loan against property', image: '/images/row-lap.png', href: '/loans#lap' },
-      { title: 'Balance transfer', image: '/images/row-balance-transfer.png', href: '/loans#balance-transfer' },
-      { title: 'Check credit score', image: '/images/row-credit-score.png', href: '/loans#credit-score' },
+      { title: 'Home loan', image: null, icon: 'Home', href: '/loans' },
+      { title: 'Loan against property', image: null, icon: 'Landmark', href: '/loans#lap' },
+      { title: 'Balance transfer', image: null, icon: 'ArrowLeftRight', href: '/loans#balance-transfer' },
+      { title: 'Credit score', image: null, icon: 'Gauge', href: '/loans#credit-score' },
+      { title: 'Home insurance', image: null, icon: 'Shield', href: '/loans#insurance' },
     ],
   },
   {
     id: 'check',
-    title: 'Property check services',
-    style: 'B',
+    title: 'Property check',
+    tint: 'sage',
     cards: [
-      { title: 'Title report', image: '/images/row-title-report.png', href: '/property-check#title' },
-      { title: 'Encumbrance check', image: '/images/row-encumbrance.png', href: '/property-check#encumbrance' },
-      { title: 'Land records / namantaran', image: '/images/row-land-records.png', href: '/property-check#land-records' },
-      { title: 'RERA project check', image: '/images/row-rera-check.png', href: '/property-check#rera' },
+      { title: 'Title report', image: null, icon: 'FileSearch', href: '/property-check#title' },
+      { title: 'Encumbrance check', image: null, icon: 'ShieldCheck', href: '/property-check#encumbrance' },
+      { title: 'Land records / namantaran status', image: null, icon: 'ScrollText', href: '/property-check#land-records' },
+      { title: 'RERA project check', pill: 'New', image: null, icon: 'BadgeCheck', href: '/property-check#rera' },
+      { title: 'Property tax & dues', image: null, icon: 'Receipt', href: '/legal#dues' },
     ],
   },
-]
-
-export const calculatorsCard = {
-  title: 'Calculators',
-  note: 'Estimates only',
-  tabs: [
-    'EMI',
-    'Stamp duty & registration',
-    'Capital gains',
-    'What you get in hand',
-  ],
-}
-
-/** §5.8 — NoBroker-style service icon row */
-export const serviceIconRow = [
-  { icon: 'Globe', label: 'NRI desk', pill: 'New', href: '/nri' },
-  { icon: 'ArrowUpRight', label: 'Sell & upgrade', href: '/sell#upgrade' },
-  { icon: 'FileCheck', label: 'Fix my papers', pill: 'Popular', href: '/property-check#fix-papers' },
-  { icon: 'Receipt', label: 'Property tax & dues', href: '/legal' },
-  { icon: 'Shield', label: 'Home insurance', href: '/loans' },
-  { icon: 'Landmark', label: 'Bank auctions', href: '/invest#auctions' },
 ]
