@@ -1,0 +1,173 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@theme {
+  /* §2.1 — white page, green + soil. No other hues. */
+  --color-white: #FFFFFF;
+  --color-mist: #F6F8F5;
+  --color-linen: #FAF7F3;
+  --color-green-900: #1E3D2B;
+  --color-green-700: #2F6B45;
+  --color-green-500: #3E7B4F;
+  --color-green-100: #E3EFE6;
+  --color-green-50: #F1F7F2;
+  --color-soil-900: #3B2618;
+  --color-soil-700: #5B3A29;
+  --color-soil-500: #8A5A3C;
+  --color-soil-200: #E8DCCF;
+  --color-soil-50: #FBF7F2;
+  --color-marigold: #E8A33D;
+  --color-ink: #1F1A17;
+  --color-muted: #6B635C;
+
+  --font-heading: var(--font-fraunces), serif;
+  --font-sans: var(--font-manrope), sans-serif;
+  --font-body: var(--font-manrope), sans-serif;
+
+  --ease-reveal: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --shadow-soft: 0 4px 20px rgba(59, 38, 24, 0.06);
+  --shadow-lifted: 0 12px 32px rgba(59, 38, 24, 0.1);
+}
+
+/* shadcn semantic tokens mapped to the brand palette (light only) */
+@theme inline {
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  --background: #FFFFFF;
+  --foreground: #1F1A17;
+  --card: #FFFFFF;
+  --card-foreground: #1F1A17;
+  --popover: #FFFFFF;
+  --popover-foreground: #1F1A17;
+  --primary: #2F6B45;
+  --primary-foreground: #FFFFFF;
+  --secondary: #F1F7F2;
+  --secondary-foreground: #1E3D2B;
+  --muted-foreground: #6B635C;
+  --accent: #E3EFE6;
+  --accent-foreground: #1E3D2B;
+  --destructive: #b3493a;
+  --border: #E8DCCF;
+  --input: #E8DCCF;
+  --ring: #2F6B45;
+  --radius: 1rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--color-ink);
+  background-color: var(--color-white);
+  line-height: 1.6;
+  margin: 0;
+  overflow-x: hidden;
+}
+
+::selection {
+  background-color: var(--color-green-100);
+  color: var(--color-green-900);
+}
+
+.font-heading {
+  font-family: var(--font-heading);
+  letter-spacing: -0.02em;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-green-700);
+  outline-offset: 2px;
+}
+
+/* Hero headline reveal runs in pure CSS so the LCP element paints before hydration */
+@keyframes es-word-up {
+  from {
+    opacity: 0;
+    transform: translateY(0.35em);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.es-hero-word {
+  animation: es-word-up 0.5s var(--ease-reveal) both;
+}
+
+@keyframes es-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.es-fade-up {
+  animation: es-fade-up 0.7s var(--ease-reveal) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .es-hero-word,
+  .es-fade-up {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+}
