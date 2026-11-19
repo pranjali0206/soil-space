@@ -72,10 +72,10 @@ export default function TextRollButton({
   const isLink = variant === 'link'
   const classes = cn(
     'group relative inline-flex items-center justify-center gap-2 font-semibold',
-    'transition-colors duration-200 select-none',
+    'transition-colors duration-300 select-none',
     'motion-reduce:transition-none',
     isLink
-      ? 'text-sm'
+      ? 'min-h-6 text-sm'
       : cn(
           'rounded-full active:scale-[0.97]',
           size === 'lg' ? 'px-8 py-4 text-base' : 'px-6 py-3 text-sm'
@@ -101,7 +101,7 @@ export default function TextRollButton({
       </span>
       {arrow && (
         <ArrowRight
-          className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none"
+          className="h-4 w-4 shrink-0 transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transition-none"
           aria-hidden="true"
         />
       )}

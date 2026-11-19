@@ -13,7 +13,7 @@ export default function StubPage({ title, description, children }: StubPageProps
   return (
     <>
       <Header variant="solid" />
-      <main>
+      <main id="main" tabIndex={-1} className="outline-none">
         <section className="bg-mist pt-40 pb-16 md:pt-48 md:pb-24">
           <div className="mx-auto max-w-[1240px] px-4 md:px-8">
             <h1 className="font-heading text-4xl font-bold text-soil-900 md:text-5xl">

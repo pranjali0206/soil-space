@@ -15,6 +15,10 @@ import type { NextConfig } from 'next'
  * - 'unsafe-eval' is added in development only (React refresh needs it).
  */
 const isDev = process.env.NODE_ENV !== 'production'
+// Only upgrade sub-requests when the site is actually served over HTTPS.
+// WebKit upgrades even http://localhost, so an unconditional directive left a
+// local or HTTP-preview build with no scripts or styles in Safari.
+const servedOverHttps = (process.env.NEXT_PUBLIC_SITE_URL ?? '').startsWith('https://')
 
 const csp = [
   "default-src 'self'",
@@ -29,7 +33,7 @@ const csp = [
   "base-uri 'self'",
   "form-action 'self'",
   "object-src 'none'",
-  ...(isDev ? [] : ['upgrade-insecure-requests']),
+  ...(servedOverHttps ? ['upgrade-insecure-requests'] : []),
 ].join('; ')
 
 const securityHeaders = [

@@ -133,8 +133,9 @@ export default function CheckValueBand() {
                 aria-busy={loading}
                 data-magnetic
                 className={cn(
-                  'es-liquid-edge relative inline-flex h-12 items-center justify-center gap-2 overflow-hidden rounded-full bg-terracotta font-semibold text-white shadow-soft transition-[width,background-color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-terracotta-hover motion-reduce:transition-none',
-                  loading ? 'w-12' : 'w-full'
+                  'es-liquid-edge relative inline-flex h-12 w-full items-center justify-center gap-2 overflow-hidden rounded-full bg-terracotta font-semibold text-white shadow-soft transition-[clip-path,background-color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-terracotta-hover motion-reduce:transition-none',
+                  // Morph to a circle with clip-path (not width): brief §4 animates only transform, opacity, clip-path
+                  loading ? '[clip-path:inset(0_calc(50%_-_24px)_round_999px)]' : '[clip-path:inset(0_0_round_999px)]'
                 )}
               >
                 {loading ? (

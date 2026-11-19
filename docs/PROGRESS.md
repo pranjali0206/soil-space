@@ -5,15 +5,16 @@
 
 ## Current phase
 
-**Phase 4 (Sections) — complete and committed. All 20 sections (0–19) are built in the brief's order.** Phase 3 (Higgsfield) is still deferred until Q8 is answered.
+**Phase 5 (Polish and verify) — complete and committed.** Every pass in brief §12 has run. Two items cannot close yet: contrast over video (no films exist) and Lighthouse 90+ (see the Phase 5 log). Phase 3 (Higgsfield) is the only phase not started; it waits on Q8.
 
-**Exact next step — two options:**
-- **(a) Phase 5 — Polish and verify** (brief §12): motion timing pass, reduced-motion pass, contrast pass including over video, keyboard pass, Lighthouse median of 3 on a **quiet machine**, the three-browser test (Firefox + WebKit need installing — pre-approved), security headers / secrets / `npm audit`, final screenshot tour, definition-of-done checklist, and a real-iPhone checklist for you.
-- **(b) Phase 3 — Higgsfield**, once you answer Q8 (route, unlimited images or not, credit budget as a number). The page already has slots for V1 hero, V2 invest strip, V3 commitment and V4 final CTA; each renders a designed fallback until its film exists.
+**Exact next step:** Phase 3, Higgsfield, once you answer Q8 (route, unlimited images or not, credit budget as a number). After the films land: the over-video contrast pass (12 frames per film), then a final Lighthouse median of 3.
 
 **Waiting on you:**
-- **Remove unused libraries?** `framer-motion` and `recharts` are no longer imported anywhere (Act 5 and Act 4 replaced them). They are still in `package.json`. Removing a library needs your OK — say "remove them".
-- Q8 (Higgsfield), Q9 (lead destination + OTP), Q12 (real business data) and the legal-review items (§10) remain open.
+- **Q8**: blocks Phase 3, and through it four definition-of-done lines.
+- **Remove unused libraries?** `framer-motion` and `recharts` are imported nowhere. Removing a library needs your OK; say "remove them".
+- **Real-iPhone pass**: the checklist is in the Phase 5 log.
+- Q9 (lead destination and OTP), Q12 (real business data) and the legal-review items (§10) remain open.
+- **Before launch:** set `NEXT_PUBLIC_SITE_URL` to the `https://` address. The CSP's `upgrade-insecure-requests` turns on only when it starts with `https://`.
 
 Low-memory note: if a build dies with "memory allocation failed", the machine is out of commit memory (see the Act 2 log). `NEXT_BUILD_CPUS=2 npm run build` helps only when RAM, not commit, is short.
 
@@ -315,3 +316,85 @@ Performance did not move, as expected: Phase 2 adds foundations but does not yet
 | Interaction checks | — | **135/135** |
 | Sections built to the brief | — | **20 / 20** |
 
+### Phase 5 — Polish and verify · 2026-11-19 · complete, committed
+**Fixed**
+- **Motion timing.**
+  - Button text-roll 200 ms → 300 ms, so it reads as a roll, not a flicker.
+  - Mobile reveal travel 14 px → 24 px, to match desktop's feel at phone scale.
+  - The Check-value seedling morph moved from `width` to `clip-path`. It is now compositor-friendly, and the button keeps its width, so nothing around it reflows.
+  - The header's height shrink stays, because the brief asks for it.
+- **Keyboard.**
+  - Added a "Skip to content" link as the first focusable element on every page. It targets `<main id="main" tabIndex={-1}>` on the home page and the stub pages.
+  - Its padding had been reset by `focus:not-sr-only`, so the padding is restated under `focus:`.
+- **Target size (WCAG 2.5.8, ≥24 px).**
+  - The calculator and ROI range inputs are now 24 px tall.
+  - The text links ("See full insights", "See all guides", the footer grievance email and every `link` button) are now at least 24 px.
+  - The header search input fills its pill.
+- **WebKit on http.** The CSP's `upgrade-insecure-requests` made Safari/WebKit upgrade `http://localhost` and load **no scripts or CSS at all**. It is now sent only when `NEXT_PUBLIC_SITE_URL` is `https://`. HSTS still covers production.
+- **Paint cost.**
+  - Dropped `filter: blur(8px)` on the sunrise glow. Its gradients already fade to transparent, so the blur was invisible but repainted on every drift frame.
+  - Dropped `background-attachment: fixed` on `body`, which forces a full repaint on every scroll frame on mobile. Every section paints its own background, so neither change is visible (screenshot sheets checked).
+
+**Tried and reverted**
+- `content-visibility: auto` on the 14 below-the-fold sections: Lighthouse median 68 against 67, within noise.
+- It **broke anchor links.** Unrendered sections used a placeholder height, so jumps to `#tiers` or `#insights` missed by up to 3,800 px, and two hover tests hit the wrong spot.
+- Removed. Anchors land at 0 px again.
+
+**Verified (production build)**
+- **Interaction suites:** Act 1 42/42, Act 2 26/26, Act 3 21/21, Act 4 18/18, Act 5 28/28, plus the Phase 5 a11y suite 14/14, for **149/149** in total.
+  - The a11y suite covers: skip link, Tab walk to the footer, a visible focus ring on every stop, no focus inside closed menus or sheets, and all targets ≥ 24 px.
+- **Reduced motion:** 7/7. Nothing is hidden, there are no leaves, no cursor or magnetic effect, and the footer stays in the flow.
+- **Visibility sweep:** 107/107 animated blocks show when jumped to at random, at 1440 and 390.
+- **Three browsers:** Chromium, Firefox and WebKit at **360 / 390 / 768 / 1024 / 1280 / 1440 / 1920**, all with no horizontal overflow and 0 console errors. The flow smoke in Firefox + WebKit is 18/18.
+- **Contrast (axe, full page, reduced motion, after a scroll-through):** 0 violations at 360 / 390 / 768 / 1024 / 1440, and on `/sell` and `/nri`. **Over-video contrast is not testable yet** because there are no films; that check comes after Phase 3.
+- **Security:**
+  - Headers present: CSP, HSTS, nosniff, Referrer-Policy, Permissions-Policy, frame-ancestors / X-Frame-Options.
+  - `/api/lead` answers 422 (invalid) / 200 (valid) / 422 (honeypot) / 429 (rate limit), and stores nothing.
+  - The secrets scan finds 0.
+  - Public env vars: only `NEXT_PUBLIC_SITE_URL` and the empty `NEXT_PUBLIC_TURNSTILE_SITE_KEY` placeholder. A Turnstile site key is public by design; the secret is server-only.
+  - Only `.env.example` is tracked.
+- **npm audit:** production 0; all dependencies 4 moderate (dev tooling).
+- tsc, ESLint and the build are clean. **Initial JS 224 KB gz**, unchanged from Act 5; HTML 544 KB.
+- **Screens:** `artifacts/screenshots/phase5/` (`sheet-desktop.png`, `sheet-mobile.png`, plus the full-page PNGs).
+
+**Lighthouse: the 90+ target is not met, and this machine can't settle it**
+- Lighthouse 13.6.0, mobile preset. Across 8 runs of one build, the benchmark index swung from 684 to 1,707 while VS Code and other apps held 60–70% CPU. Performance followed it, from 43 to 69.
+- **Runs at a benchmark of 1,100 or more: median 66** (61 / 66 / 67).
+- a11y / BP / SEO are **100 / 100 / 100** on every run. **LCP 1.54 s, CLS 0**: both targets are met and stable.
+- The whole gap is TBT. Under 4× simulated throttling the page is now **rendering-bound, not script-bound**. Main-thread breakdown: Style & Layout ~2.1 s, Rendering ~0.9 s, Script eval ~1.4 s, plus one long unattributed task.
+- **What would move it, in order:**
+  1. Measure on a quiet machine, or on PageSpeed Insights after deploy. Throttled TBT here is several times what a mid-range phone sees.
+  2. Cut the DOM. There are 2,637 nodes, and each is also embedded as RSC data. Candidates: Explore's five rows, the Comparison race and the Insights cards.
+  3. Defer hydration of below-the-fold islands.
+  - Content-visibility would have been step 2's shortcut, but it breaks anchors (see above).
+- INP was not measurable in the lab; interaction handlers are delegated and rAF-batched.
+
+**Definition of done (brief §14)**
+| | Item | State |
+|---|---|---|
+| ✅ | All 20 sections (0–19) in order, design system and style keywords | done |
+| ✅ | CTA levels and no-repetition navigation | done (one primary per section, secondary/tertiary per §6) |
+| ⏳ | Hero, Earth Invest, Conscious Commitment and Final CTA films with posters | **blocked on Q8**; each slot renders a designed fallback |
+| ⏳ | 8 clay stickers + 6 property renders in one style | **blocked on Q8** (Phase 3) |
+| ✅ | Lenis + GSAP smooth; reduced motion respected everywhere | done; 60 fps still to confirm on your iPhone |
+| ◐ | WCAG AA text, including over video | AA everywhere today; over-video waits for the films |
+| ✗ | Lighthouse mobile 90+ in all four | a11y/BP/SEO 100; performance ~66 on this loaded machine; see the plan above |
+| ✅ | Forms: server validation, bot protection, rate limit, DPDP consent, no browser secrets | done; Turnstile turns on when you add keys |
+| ✅ | Security headers | done |
+| ✅ | No invented numbers, reviews, partners or press; placeholders tagged Sample; legal items tagged | done; legal sign-off is yours |
+| ◐ | VIDEO_PLAN.md, CREDIT_LEDGER.md, PROGRESS.md up to date | PROGRESS yes; the media files are created at Gate A |
+| ✅ | Final desktop and mobile screenshot tour | `artifacts/screenshots/phase5/` |
+
+**Real-iPhone checklist (Safari, about 10 minutes)**
+1. Open the site, scroll top to bottom at normal speed. Smooth? No jumps when the address bar hides or shows?
+2. Hero: is the headline visible instantly, with nothing covering it on first paint?
+3. Tap the menu: the sheet opens and closes, the page behind doesn't scroll, and the swipe-back gesture still works.
+4. Sell in 24 hrs: fill city, type and size, then Get my offer. On the second step, the keyboard must not cover the field you're typing in. Both consent boxes should start unticked.
+5. Swipe the Explore rows, the "How it works" steps and the experts. Rows swipe sideways without dragging the page; the step dots follow.
+6. The orange "Get my offer" bar appears after the hero and disappears at "Your next chapter starts today."
+7. Calculators: drag every slider with a thumb. Easy to grab? Do numbers update while you drag?
+8. FAQ: one answer open at a time, opening smoothly.
+9. Settings → Accessibility → Motion → Reduce Motion **on**, then reload. Everything is visible at once, with no floating leaves.
+10. Rotate to landscape on two or three sections; nothing should spill sideways.
+11. Settings → Display → Text Size at the largest, then reload. Text grows without overlapping.
+12. Anything that felt slow or janky: note the section name and I'll trace it.

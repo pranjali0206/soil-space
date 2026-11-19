@@ -99,7 +99,7 @@ function SliderField({ label, value, min, max, step, onChange, kind }: FieldProp
         value={value}
         aria-valuetext={display}
         onChange={(e) => onChange(Number(e.target.value))}
-        className="h-2 w-full cursor-pointer accent-leaf"
+        className="h-6 w-full cursor-pointer accent-leaf"
       />
       <div className="mt-1 flex justify-between text-xs text-ink-muted tabular-nums">
         <span>{kind === 'money' ? short(min) : `${min}${kind === 'percent' ? '%' : ''}`}</span>

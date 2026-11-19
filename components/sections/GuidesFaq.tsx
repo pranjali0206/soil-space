@@ -36,7 +36,7 @@ export default function GuidesFaq() {
                 <h3 className="font-heading text-[24px] font-bold text-soil">{articlesSection.subtitle}</h3>
                 <SampleTag />
               </div>
-              <Link href={articlesSection.cta.href} className="group inline-flex items-center gap-1.5 text-sm font-semibold text-terracotta-text">
+              <Link href={articlesSection.cta.href} className="group inline-flex min-h-6 items-center gap-1.5 text-sm font-semibold text-terracotta-text">
                 {articlesSection.cta.label}
                 <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
               </Link>

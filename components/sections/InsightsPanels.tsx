@@ -261,7 +261,7 @@ export default function InsightsPanels({ cities, data }: { cities: string[]; dat
             <InsightCard key={meta.id} meta={meta} city={city} data={data[city]} />
           ))}
         </div>
-        <Link href="/insights" className="group mt-8 inline-flex items-center gap-2 text-sm font-semibold text-terracotta-text">
+        <Link href="/insights" className="group mt-8 inline-flex min-h-6 items-center gap-2 text-sm font-semibold text-terracotta-text">
           {insightsSection.bottomLink(city)}
           <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
         </Link>

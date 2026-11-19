@@ -197,7 +197,6 @@ body {
   font-family: var(--font-body);
   color: var(--ink);
   background: var(--page-gradient);
-  background-attachment: fixed;
   line-height: 1.6;
   margin: 0;
   overflow-x: hidden;
@@ -296,7 +295,6 @@ body {
   pointer-events: none;
   z-index: 0;
   background: var(--glow);
-  filter: blur(8px);
 }
 
 @media (min-width: 1024px) {
@@ -717,12 +715,12 @@ dialog.es-sheet[open] {
 
 /* Magnetic CTAs ease back when released */
 /* Unlayered, so it outranks Tailwind's transition utilities on the same
-   element: it must carry every property those buttons animate (width is the
-   Check-value seedling morph). */
+   element: it must carry every property those buttons animate (clip-path is
+   the Check-value seedling morph). */
 [data-magnetic] {
   transition:
     translate 0.35s var(--ease-earth),
-    width 0.5s var(--ease-earth),
+    clip-path 0.5s var(--ease-earth),
     background-color 0.3s var(--ease-earth),
     color 0.3s var(--ease-earth);
 }

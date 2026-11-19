@@ -81,6 +81,13 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: INTRO_SCRIPT }} />
       </head>
       <body>
+        {/* WCAG 2.4.1 — first focusable element on every page */}
+        <a
+          href="#main"
+          className="sr-only z-[200] rounded-full bg-white px-5 py-3 text-sm font-semibold text-soil shadow-lifted focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:px-5 focus:py-3"
+        >
+          Skip to content
+        </a>
         <JsonLd data={organisation} />
         {children}
         <MotionProvider />

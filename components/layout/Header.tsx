@@ -253,7 +253,7 @@ export default function Header({ variant = 'transparent' }: HeaderProps) {
         aria-label={mainHeader.searchLabel}
         placeholder={mainHeader.searchPlaceholder}
         className={cn(
-          'w-full min-w-0 bg-transparent text-sm outline-none',
+          'h-full w-full min-w-0 bg-transparent text-sm outline-none',
           tone === 'dark' ? 'text-white placeholder:text-white/80' : 'text-ink placeholder:text-ink-muted'
         )}
       />

@@ -51,7 +51,7 @@ export default function RoiTeaser() {
           value={price}
           onChange={(e) => setPrice(Number(e.target.value))}
           aria-valuetext={fmt(price)}
-          className="w-full accent-leaf"
+          className="h-6 w-full cursor-pointer accent-leaf"
         />
       </div>
       <div>

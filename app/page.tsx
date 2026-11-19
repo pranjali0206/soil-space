@@ -47,7 +47,7 @@ export default function Home() {
       <ScrollProgress />
       <Header />
       <FooterReveal footer={<Footer />}>
-        <main>
+        <main id="main" tabIndex={-1} className="outline-none">
           <Hero />
           <CategoryStrip />
           <TrustBar />

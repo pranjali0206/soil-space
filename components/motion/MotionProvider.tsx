@@ -57,7 +57,7 @@ export default function MotionProvider() {
       // Elements already on screen when we boot stay as they are — no flash.
       const onScreen = (el: HTMLElement) => el.getBoundingClientRect().top < window.innerHeight
       const pending = reveals.filter((el) => !onScreen(el))
-      gsap.set(pending, { opacity: 0, y: (_: number, el: HTMLElement) => (desktop ? Number(el.dataset.revealY ?? 28) : 14) })
+      gsap.set(pending, { opacity: 0, y: (_: number, el: HTMLElement) => (desktop ? Number(el.dataset.revealY ?? 28) : 24) })
       reveals.filter(onScreen).forEach((el) => el.setAttribute('data-revealed', ''))
 
       const revealIO = new IntersectionObserver(

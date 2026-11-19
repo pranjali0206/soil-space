@@ -87,7 +87,7 @@ export default function Footer() {
           <span className="inline-flex items-center gap-2">
             <ShieldCheck className="h-4 w-4 text-brass" strokeWidth={1.5} aria-hidden="true" />
             {site.grievance.label}: {site.grievance.name} ·{' '}
-            <a href={`mailto:${site.grievance.email}`} className="underline underline-offset-4 hover:text-white">
+            <a href={`mailto:${site.grievance.email}`} className="inline-flex min-h-6 items-center underline underline-offset-4 hover:text-white">
               {site.grievance.email}
             </a>
           </span>
