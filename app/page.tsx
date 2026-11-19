@@ -1,6 +1,7 @@
 import ScrollProgress from '@/components/layout/ScrollProgress'
 import Header from '@/components/layout/Header'
-import { FooterReveal } from '@/components/layout/Footer'
+import FooterReveal from '@/components/layout/FooterReveal'
+import Footer from '@/components/layout/Footer'
 import FloatingActions from '@/components/layout/FloatingActions'
 import MobileStickyCTA from '@/components/layout/MobileStickyCTA'
 import CustomCursor from '@/components/motion/CustomCursor'
@@ -24,8 +25,7 @@ const NRIBand = dynamic(() => import('@/components/sections/NRIBand'))
 const Experts = dynamic(() => import('@/components/sections/Experts'))
 const Insights = dynamic(() => import('@/components/sections/Insights'))
 const ConsciousCommitment = dynamic(() => import('@/components/sections/ConsciousCommitment'))
-const GuidesNews = dynamic(() => import('@/components/sections/GuidesNews'))
-const FAQ = dynamic(() => import('@/components/sections/FAQ'))
+const GuidesFaq = dynamic(() => import('@/components/sections/GuidesFaq'))
 const Stories = dynamic(() => import('@/components/sections/Stories'))
 const FinalCTA = dynamic(() => import('@/components/sections/FinalCTA'))
 
@@ -46,7 +46,7 @@ export default function Home() {
       <JsonLd data={faqJsonLd} />
       <ScrollProgress />
       <Header />
-      <FooterReveal>
+      <FooterReveal footer={<Footer />}>
         <main>
           <Hero />
           <CategoryStrip />
@@ -64,8 +64,7 @@ export default function Home() {
           <Insights />
           <ConsciousCommitment />
           <Stories />
-          <GuidesNews />
-          <FAQ />
+          <GuidesFaq />
           <FinalCTA />
         </main>
       </FooterReveal>

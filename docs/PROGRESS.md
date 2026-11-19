@@ -5,15 +5,15 @@
 
 ## Current phase
 
-**Phase 4 — Act 4 (sections 14–16) — complete and committed.** Phase 3 (Higgsfield) is still deferred until Q8 is answered.
+**Phase 4 (Sections) — complete and committed. All 20 sections (0–19) are built in the brief's order.** Phase 3 (Higgsfield) is still deferred until Q8 is answered.
 
-**Exact next step:** on "continue", start **Phase 4 — Act 5** (sections 17–19: Guides + FAQ · Final CTA · Reveal footer) plus the always-on chrome (floating help, mobile sticky bar, custom cursor). Defaults unless you answer first:
-- **Guides and FAQ merge into one two-column section** (Q6): three guide cards with authors, dates and a clip-path image reveal on the left; the seven FAQ answers in a smooth accordion on the right. FAQPage JSON-LD is already live.
-- **Final CTA** becomes "Your next chapter starts today." with the two magnetic buttons, sunrise glow and the V4 film slot.
-- **Footer** becomes espresso + brass with menus, addresses, phone, RERA, social, privacy, terms and grievance contact (all Sample until real); it stays a normal footer on mobile.
-- The last framer-motion users (Footer, FAQ, FloatingActions, MobileStickyCTA, CustomCursor, Magnetic, Reveal, WordReveal, CountUp) are migrated or removed, so **framer-motion leaves the bundle**.
+**Exact next step — two options:**
+- **(a) Phase 5 — Polish and verify** (brief §12): motion timing pass, reduced-motion pass, contrast pass including over video, keyboard pass, Lighthouse median of 3 on a **quiet machine**, the three-browser test (Firefox + WebKit need installing — pre-approved), security headers / secrets / `npm audit`, final screenshot tour, definition-of-done checklist, and a real-iPhone checklist for you.
+- **(b) Phase 3 — Higgsfield**, once you answer Q8 (route, unlimited images or not, credit budget as a number). The page already has slots for V1 hero, V2 invest strip, V3 commitment and V4 final CTA; each renders a designed fallback until its film exists.
 
-**Waiting on you (new):** recharts is no longer used anywhere in the code (Act 4 replaced its charts with hand-drawn SVG). It is still in `package.json`. Removing a library needs your OK — say "remove recharts" and I will, along with framer-motion if Act 5 empties it too.
+**Waiting on you:**
+- **Remove unused libraries?** `framer-motion` and `recharts` are no longer imported anywhere (Act 5 and Act 4 replaced them). They are still in `package.json`. Removing a library needs your OK — say "remove them".
+- Q8 (Higgsfield), Q9 (lead destination + OTP), Q12 (real business data) and the legal-review items (§10) remain open.
 
 Low-memory note: if a build dies with "memory allocation failed", the machine is out of commit memory (see the Act 2 log). `NEXT_BUILD_CPUS=2 npm run build` helps only when RAM, not commit, is short.
 
@@ -280,4 +280,38 @@ Performance did not move, as expected: Phase 2 adds foundations but does not yet
 - tsc, ESLint, build clean.
 - **Initial JS 278 KB** (Act 3: 393 KB). Lighthouse is indicative only this act: a system process (`mc-sustainability`) held ~97% CPU with 0.6–0.8 GB RAM free. Three runs under that load: performance 63–67, a11y / BP / SEO 100 / 100 / 100, **LCP 1.40–1.78 s and stable** (the regressed build swung to 4.8 s). Re-measure on a quiet machine in Phase 5.
 - Screens: `artifacts/screenshots/act4/` (experts, insights, commitment).
+
+### Phase 4, Act 5 — sections 17–19 + always-on chrome · 2026-11-19 · complete, committed
+**Built**
+- **§17 Guides + FAQ** (`GuidesFaq.tsx`, server; replaces `GuidesNews.tsx` and `FAQ.tsx`, Q6): one two-column section. Left: three guide cards with named author + `<time>` date, clip-path image reveal on first view, tinted placeholders until real photography (`image: null`), Sample tag. Right: the seven FAQ answers in a **native `<details name="faq">` accordion** — one open at a time, keyboard and screen-reader native, zero JS; smooth height via `interpolate-size` + `::details-content` where supported, instant elsewhere. FAQPage JSON-LD unchanged.
+- **§18 Final CTA** (`FinalCTA.tsx`, server): "Your next chapter starts today.", primary "Get my offer in 24 hrs" + secondary "Talk to an expert", **both magnetic**. Warm white with sunrise glow (no fourth dark band); with the V4 film it switches to video + scrim + white text. `id="final-cta"` lets the mobile bar step aside.
+- **§19 Reveal footer** (`Footer.tsx` server + new `FooterReveal.tsx`): espresso + brass; menus, phone, email, WhatsApp, two office addresses, social links, RERA, grievance officer, privacy/terms, Sample note. Large brass "Rooted in trust." whose letters rise on view (CSS). Fixed-underneath reveal **from 768px only and never under reduced motion**; a normal footer on phones.
+- **Floating help** (`FloatingActions.tsx`): the brief's **single help button** (warm glass, ≥768px) opening a glass menu: Talk to an expert · WhatsApp · AI property assistant (only when `SHOW_AI_ASSISTANT`). The demo AI drawer moved to `AssistantDrawer.tsx`, loaded via `next/dynamic` only if the flag is on, now carrying the brief's "AI assistant. Answers may be wrong. Our team confirms everything." label.
+- **Mobile sticky bar** (`MobileStickyCTA.tsx`): appears after the hero, hides while the Final CTA is on screen (IntersectionObserver via `useChromeVisibility`).
+- **Custom cursor** (`CustomCursor.tsx`): soil dot + ring, "View" / "Drag" labels, `mix-blend-mode: difference` over `[data-cursor-blend]` (for the films). One rAF loop; CSS owns the look.
+- **Magnetic CTAs** (`MagneticEnhancer.tsx` in the layout): one delegated listener; `TextRollButton magnetic` / `data-magnetic` opt in. Applied to the header CTA, hero "Get my offer", Check value and both Final CTA buttons. ≤8px, fine pointers only, off under reduced motion.
+- **framer-motion and recharts are no longer imported anywhere.** Removed superseded components: `GuidesNews.tsx`, `FAQ.tsx`, `Reveal.tsx`, `WordReveal.tsx`, `CountUp.tsx`, `Magnetic.tsx` (all recoverable from git).
+
+**Caught during verification**
+- Wordmark read "Rootedintrust.": a lone regular space inside an `inline-block` letter collapses. Now a non-breaking space; gaps measure 28px.
+- An unlayered `[data-magnetic]` transition outranked Tailwind's utilities and would have killed the Check-value button's width morph; the rule now carries `width` too.
+
+**Verified (production build)**
+- **Act 5: 28/28**, Act 4: 18/18, Act 3: 21/21, Act 2: 26/26, Act 1: 42/42 — **135/135**. Includes: FAQ exclusive open + keyboard, guide clip reveal, magnetic pull 5.8px (≤8), View/Drag cursor, help menu + Esc focus return, mobile bar shows after hero and hides at the Final CTA, footer fixed on desktop / in-flow on mobile and under reduced motion, no cursor under reduced motion, **no console errors or warnings**, no framer-motion script loaded.
+- Visibility sweep: 107/107 animated blocks show when viewed, at 1440 and 390.
+- No horizontal overflow at 7 widths; axe 0 contrast violations at 360 / 768 / 1440.
+- tsc, ESLint, build clean.
+- **Initial JS 224 KB** (Act 4: 278; baseline: 620). Lighthouse, 4 runs while the machine ran 67% CPU with 0.65 GB RAM free: **performance 68–73**, a11y / BP / SEO **100 / 100 / 100**, LCP 1.53–1.77 s, CLS 0, TBT 1.4–2.8 s. React DOM's hydration chunk no longer appears among the top main-thread costs. A quiet-machine median is Phase 5's job.
+- Screens: `artifacts/screenshots/act5/` (guides-faq, final-cta, footer @1440 and @390, help-menu).
+
+### Phase 4 summary (Acts 1–5)
+| | Baseline | After Phase 4 |
+|---|---|---|
+| Initial JS (gz) | 620 KB | **224 KB** |
+| Lighthouse performance | 48 | ~70 (68–73, loaded machine) |
+| LCP | 6.6 s | **1.5–1.8 s** |
+| a11y / BP / SEO | 97 / 96 / 100 | **100 / 100 / 100** |
+| Contrast violations (full page) | not measured | **0** |
+| Interaction checks | — | **135/135** |
+| Sections built to the brief | — | **20 / 20** |
 

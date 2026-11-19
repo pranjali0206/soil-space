@@ -3,14 +3,20 @@ export interface Article {
   excerpt: string
   author: string
   date: string
-  image: string
+  /** real photography only — null shows a tinted placeholder */
+  image: string | null
   href: string
 }
 
+/** Brief §7.17 — guides (left column of the Guides + FAQ section) */
 export const articlesSection = {
-  title: 'News and guides',
-  subtitle: 'Read what’s happening in property',
-  cta: { label: 'See all articles', href: '/insights' },
+  title: 'Guides',
+  subtitle: 'Read before you decide',
+  cta: { label: 'See all guides', href: '/insights#guides' },
+}
+
+export const guidesFaqSection = {
+  eyebrow: 'Guides & answers',
 }
 
 // SAMPLE — replace before launch
@@ -21,7 +27,7 @@ export const articles: Article[] = [
       'Sale deed, tax receipts, encumbrance certificate — a plain-language checklist of what matters, what can wait, and what our legal team sorts out for you.',
     author: 'Earth Spaces editorial',
     date: '12 Nov 2026',
-    image: '/images/article-documents.png',
+    image: null,
     href: '/insights#guides',
   },
   {
@@ -30,7 +36,7 @@ export const articles: Article[] = [
       'Registration is not the last step. Here is how mutation works, why it protects the new owner, and how long it takes in different states.',
     author: 'Earth Spaces editorial',
     date: '5 Nov 2026',
-    image: '/images/article-namantaran.png',
+    image: null,
     href: '/insights#guides',
   },
   {
@@ -39,7 +45,7 @@ export const articles: Article[] = [
       'Plenty of family property changed hands on plain-paper agreements. The path to a clean, registered title is clearer than you might think.',
     author: 'Earth Spaces editorial',
     date: '28 Oct 2026',
-    image: '/images/article-sada-chitthi.png',
+    image: null,
     href: '/insights#guides',
   },
 ]

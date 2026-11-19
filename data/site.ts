@@ -35,6 +35,18 @@ export const site = {
   whatsapp: '#',
   address: '[Office address placeholder]',
   rera: 'RERA Registration No: [XXXX]',
+  // SAMPLE — TODO: REAL DATA (brief §7.19)
+  offices: [
+    { city: '[City]', address: '[Office address, line 1], [PIN]' },
+    { city: '[City]', address: '[Office address, line 1], [PIN]' },
+  ],
+  social: [
+    { label: 'Instagram', href: '#' },
+    { label: 'LinkedIn', href: '#' },
+    { label: 'YouTube', href: '#' },
+  ],
+  grievance: { label: 'Grievance officer', name: '[Name]', email: '[grievance@domain]' },
+  footerNote: 'Contact details, offices and registration numbers are samples until confirmed.',
 }
 
 /** §5.17 — footer columns */
@@ -134,11 +146,22 @@ export const consciousCommitment = {
 }
 
 /** §5.16 — final CTA */
+/** Brief §7.18 — Final CTA (one of the four decision points) */
 export const finalCta = {
+  eyebrow: 'Ready when you are',
   heading: 'Your next chapter starts today.',
-  sub: 'Get your verified offer in 24 hours.',
-  primary: { label: 'Sell my property', href: '/sell' },
+  sub: 'A verified offer within 24 hours of inspection, for document-ready properties.',
+  primary: { label: 'Get my offer in 24 hrs', href: '/sell' },
   secondary: { label: 'Talk to an expert', href: '/contact' },
+  /** V4 film (brief §9) — null until the Higgsfield phase */
+  media: null as null | {
+    desktopWebm: string
+    desktopMp4: string
+    mobileWebm: string
+    mobileMp4: string
+    posterAvif: string
+    posterWebp: string
+  },
 }
 
 /** §5.7 — check your value band */

@@ -131,6 +131,7 @@ export default function CheckValueBand() {
               <button
                 type="submit"
                 aria-busy={loading}
+                data-magnetic
                 className={cn(
                   'es-liquid-edge relative inline-flex h-12 items-center justify-center gap-2 overflow-hidden rounded-full bg-terracotta font-semibold text-white shadow-soft transition-[width,background-color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-terracotta-hover motion-reduce:transition-none',
                   loading ? 'w-12' : 'w-full'

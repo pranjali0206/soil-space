@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import { Fraunces, Manrope } from 'next/font/google'
 import MotionProvider from '@/components/motion/MotionProvider'
+import MagneticEnhancer from '@/components/motion/MagneticEnhancer'
 import JsonLd from '@/components/seo/JsonLd'
 import { site } from '@/data/site'
 import './globals.css'
@@ -83,6 +84,7 @@ export default function RootLayout({
         <JsonLd data={organisation} />
         {children}
         <MotionProvider />
+        <MagneticEnhancer />
       </body>
     </html>
   )

@@ -673,6 +673,121 @@ dialog.es-sheet[open] {
   opacity: 0;
 }
 
+/* ---------------------------------------------------------------------------
+   Act 5
+   --------------------------------------------------------------------------- */
+
+/* FAQ accordion: native <details>, smooth height where supported
+   (interpolate-size + ::details-content); instant elsewhere. */
+:root {
+  interpolate-size: allow-keywords;
+}
+.es-faq::details-content {
+  block-size: 0;
+  overflow-y: clip;
+  transition:
+    block-size 0.4s var(--ease-earth),
+    content-visibility 0.4s allow-discrete;
+}
+.es-faq[open]::details-content {
+  block-size: auto;
+}
+
+/* Clip-path image reveal on first view (guides) */
+.es-clip {
+  transition: clip-path 1.1s var(--ease-earth);
+}
+.es-reveal-ready [data-draw].es-clip {
+  clip-path: inset(0 0 100% 0 round 18px);
+}
+.es-reveal-ready [data-draw].es-clip.es-drawn {
+  clip-path: inset(0 0 0 0 round 18px);
+}
+
+/* Footer wordmark — letters rise once in view */
+.es-wm-l {
+  transition: transform 0.7s var(--ease-earth);
+}
+.es-reveal-ready [data-draw].es-wordmark .es-wm-l {
+  transform: translateY(100%);
+}
+.es-reveal-ready [data-draw].es-wordmark.es-drawn .es-wm-l {
+  transform: translateY(0);
+}
+
+/* Magnetic CTAs ease back when released */
+/* Unlayered, so it outranks Tailwind's transition utilities on the same
+   element: it must carry every property those buttons animate (width is the
+   Check-value seedling morph). */
+[data-magnetic] {
+  transition:
+    translate 0.35s var(--ease-earth),
+    width 0.5s var(--ease-earth),
+    background-color 0.3s var(--ease-earth),
+    color 0.3s var(--ease-earth);
+}
+
+/* Custom cursor (CustomCursor writes transforms; CSS owns the look) */
+.es-cursor-active [data-cursor],
+.es-cursor-active [data-cursor] * {
+  cursor: none;
+}
+.es-cursor-ring,
+.es-cursor-dot {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 90;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.es-cursor-ring[data-visible],
+.es-cursor-dot[data-visible] {
+  opacity: 1;
+}
+.es-cursor-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--soil);
+}
+.es-cursor-dot[data-mode='view'],
+.es-cursor-dot[data-mode='drag'] {
+  opacity: 0;
+}
+.es-cursor-ring {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  border: 1.5px solid rgb(91 58 41 / 0.45);
+  transition:
+    width 0.3s var(--ease-earth),
+    height 0.3s var(--ease-earth),
+    background-color 0.3s var(--ease-earth),
+    border-color 0.3s var(--ease-earth),
+    opacity 0.2s ease;
+}
+.es-cursor-ring[data-mode='view'],
+.es-cursor-ring[data-mode='drag'] {
+  width: 68px;
+  height: 68px;
+  background: var(--soil);
+  border-color: transparent;
+}
+.es-cursor-ring[data-blend] {
+  mix-blend-mode: difference;
+}
+.es-cursor-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: #fff;
+  user-select: none;
+}
+
 /* Brief §7.12 — partner-bank marquee */
 @keyframes es-marquee {
   to {
@@ -732,6 +847,12 @@ dialog.es-sheet[open] {
   }
   .es-leaf {
     display: none;
+  }
+  .es-faq::details-content,
+  .es-clip,
+  .es-wm-l,
+  [data-magnetic] {
+    transition: none;
   }
   .es-screen[data-on] .es-stagger > *,
   .es-seedling-loader path {

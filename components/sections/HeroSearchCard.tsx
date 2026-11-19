@@ -225,7 +225,7 @@ function SellPanel({ tab }: { tab: SearchTab }) {
       <Field field={type} value={v.propertyType} onChange={set('propertyType')} error={errors.propertyType} />
       <Field field={size} value={v.size} onChange={set('size')} error={errors.size} />
       <div className={cn('self-end', errors.size && 'mb-[22px]')}>
-        <TextRollButton type="submit" arrow className="min-h-11 w-full px-4">
+        <TextRollButton type="submit" arrow magnetic className="min-h-11 w-full px-4">
           {tab.button}
         </TextRollButton>
       </div>

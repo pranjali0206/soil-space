@@ -366,6 +366,7 @@ export default function Header({ variant = 'transparent' }: HeaderProps) {
               </Link>
               <Link
                 href={mainHeader.primaryCta.href}
+                data-magnetic
                 className="es-liquid-edge relative inline-flex h-10 items-center rounded-full bg-terracotta px-5 text-sm font-semibold whitespace-nowrap text-white shadow-soft transition-colors duration-300 hover:bg-terracotta-hover"
               >
                 {mainHeader.primaryCta.label}

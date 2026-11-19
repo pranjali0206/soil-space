@@ -54,6 +54,8 @@ interface TextRollButtonProps {
   onClick?: () => void
   type?: 'button' | 'submit'
   size?: 'md' | 'lg'
+  /** Brief §8 — magnetic pull (≤8px), fine pointers only; MagneticEnhancer does the work */
+  magnetic?: boolean
 }
 
 export default function TextRollButton({
@@ -65,6 +67,7 @@ export default function TextRollButton({
   onClick,
   type = 'button',
   size = 'md',
+  magnetic = false,
 }: TextRollButtonProps) {
   const isLink = variant === 'link'
   const classes = cn(
@@ -107,14 +110,14 @@ export default function TextRollButton({
 
   if (href) {
     return (
-      <Link href={href} className={classes} onClick={onClick}>
+      <Link href={href} className={classes} onClick={onClick} data-magnetic={magnetic ? '' : undefined}>
         {inner}
       </Link>
     )
   }
 
   return (
-    <button type={type} className={classes} onClick={onClick}>
+    <button type={type} className={classes} onClick={onClick} data-magnetic={magnetic ? '' : undefined}>
       {inner}
     </button>
   )
