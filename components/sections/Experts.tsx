@@ -1,130 +1,96 @@
-'use client'
-
-import { useRef, useState } from 'react'
-import { ChevronLeft, ChevronRight } from 'lucide-react'
+import Image from 'next/image'
+import { MapPin } from 'lucide-react'
 import { cn } from '@/lib/utils'
-import { experts, expertsSectionTitle } from '@/data/experts'
-import Reveal from '@/components/motion/Reveal'
-import WordReveal from '@/components/motion/WordReveal'
+import ScrollRow from '@/components/ui/ScrollRow'
 import TextRollButton from '@/components/motion/TextRollButton'
+import SampleTag from '@/components/ui/SampleTag'
+import { experts, expertsSection, type Expert } from '@/data/experts'
 
-/** §5.12 — expert profile carousel */
-export default function Experts() {
-  const trackRef = useRef<HTMLUListElement>(null)
-  const [canScrollLeft, setCanScrollLeft] = useState(false)
-  const [canScrollRight, setCanScrollRight] = useState(true)
+const TINTS = ['bg-tint-peach', 'bg-tint-sage', 'bg-tint-butter'] as const
 
-  const updateArrows = () => {
-    const el = trackRef.current
-    if (!el) return
-    setCanScrollLeft(el.scrollLeft > 8)
-    setCanScrollRight(el.scrollLeft < el.scrollWidth - el.clientWidth - 8)
-  }
+const initials = (name: string) =>
+  name
+    .split(' ')
+    .map((p) => p[0])
+    .slice(0, 2)
+    .join('')
 
-  const scrollByCard = (dir: 1 | -1) => {
-    const el = trackRef.current
-    if (!el) return
-    const card = el.querySelector('li')
-    const w = card ? card.getBoundingClientRect().width + 20 : 300
-    el.scrollBy({ left: dir * w, behavior: 'smooth' })
-  }
-
+function ExpertCard({ expert, index }: { expert: Expert; index: number }) {
   return (
-    <section aria-labelledby="experts-title" className="bg-white py-16 md:py-28">
-      <div className="mx-auto max-w-[1240px] px-4 md:px-8">
-        <WordReveal
-          as="h2"
-          className="font-heading text-3xl font-bold text-soil-900 md:text-[44px] md:leading-tight"
-        >
-          {expertsSectionTitle}
-        </WordReveal>
-        <Reveal delay={0.1}>
-          <p className="mt-3 max-w-xl text-muted">
-            Real people, RERA-registered, who stay with you from first call to
-            registration day.
-          </p>
-          <p className="mt-2 text-xs text-muted">Sample profiles — replaced before launch.</p>
-        </Reveal>
+    <article className="group w-[264px] shrink-0 snap-start md:w-[288px]">
+      {/* Real team photo only (brief §7.14). Until then an elegant monogram, marked Sample. */}
+      <div data-cursor="view" className={cn('relative aspect-[4/5] overflow-hidden rounded-[28px]', TINTS[index % 3])}>
+        {expert.photo ? (
+          <Image src={expert.photo} alt={`${expert.name}, ${expert.role}`} fill sizes="288px" className="object-cover" />
+        ) : (
+          <div className="flex h-full items-center justify-center" aria-hidden="true">
+            <span className="font-heading flex h-28 w-28 items-center justify-center rounded-full border border-soil/15 bg-white/70 text-[44px] font-bold text-soil">
+              {initials(expert.name)}
+            </span>
+          </div>
+        )}
+        <SampleTag className="absolute top-4 left-4" />
+        {/* Bio — slides up on hover or keyboard focus (desktop) */}
+        <div className="absolute inset-x-3 bottom-3 hidden translate-y-[calc(100%+12px)] rounded-2xl bg-white/95 p-4 text-sm leading-relaxed text-ink shadow-card transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-focus-within:translate-y-0 group-hover:translate-y-0 motion-reduce:transition-none md:block">
+          {expert.bio}
+        </div>
+      </div>
 
-        <div className="relative mt-10 md:mt-12">
-          {/* edge arrows */}
-          {canScrollLeft && (
-            <button
-              type="button"
-              onClick={() => scrollByCard(-1)}
-              aria-label="Previous experts"
-              className="absolute -left-3 top-1/3 z-10 hidden h-11 w-11 items-center justify-center rounded-full bg-white text-soil-900 shadow-[0_8px_24px_rgba(59,38,24,0.14)] transition-transform hover:scale-105 md:flex"
-            >
-              <ChevronLeft className="h-5 w-5" aria-hidden="true" />
-            </button>
-          )}
-          {canScrollRight && (
-            <button
-              type="button"
-              onClick={() => scrollByCard(1)}
-              aria-label="More experts"
-              className="absolute -right-3 top-1/3 z-10 hidden h-11 w-11 items-center justify-center rounded-full bg-white text-soil-900 shadow-[0_8px_24px_rgba(59,38,24,0.14)] transition-transform hover:scale-105 md:flex"
-            >
-              <ChevronRight className="h-5 w-5" aria-hidden="true" />
-            </button>
-          )}
+      <div className="mt-4">
+        <h3 className="font-heading text-[22px] font-bold text-soil">{expert.name}</h3>
+        <p className="text-sm text-ink-muted">{expert.role}</p>
+        <p className="mt-1 text-[13px] text-ink-muted tabular-nums">{expert.reraId}</p>
+        <p className="mt-2 flex items-start gap-1.5 text-sm text-ink">
+          <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-leaf-deep" strokeWidth={1.5} aria-hidden="true" />
+          <span>
+            {expert.cities.join(' · ')} <span className="text-ink-muted">· {expert.areas}</span>
+          </span>
+        </p>
+        <ul className="mt-3 flex flex-wrap gap-1.5" aria-label="Languages">
+          {expert.languages.map((lang) => (
+            <li key={lang} className="rounded-full bg-tint-sage px-2.5 py-0.5 text-xs font-semibold text-leaf-deep">
+              {lang}
+            </li>
+          ))}
+        </ul>
+        <p className="mt-3 text-sm text-ink">
+          {expertsSection.dealsLabel}:{' '}
+          <span className="font-semibold tabular-nums">{expert.dealsClosed ?? '[XX]'}</span>
+        </p>
+        <p className="mt-2 text-sm leading-relaxed text-ink-muted md:hidden">{expert.bio}</p>
+        {/* Tertiary CTA per card — the brief allows one secondary per section */}
+        <TextRollButton href="/contact" variant="link" arrow className="mt-3">
+          {expertsSection.bookCall}
+        </TextRollButton>
+      </div>
+    </article>
+  )
+}
 
-          <ul
-            ref={trackRef}
-            onScroll={updateArrows}
-            data-cursor="drag"
-            className="flex snap-x snap-mandatory gap-5 overflow-x-auto pb-4 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-          >
-            {experts.map((expert) => (
-              <li
-                key={expert.name}
-                className="group w-[260px] shrink-0 snap-start md:w-[280px]"
-              >
-                {/* portrait with hover bio */}
-                <div data-cursor="view" className="relative aspect-[4/5] overflow-hidden rounded-[20px]">
-                  <div
-                    aria-hidden="true"
-                    className="absolute inset-0 bg-gradient-to-br from-soil-50 via-soil-200 to-green-100"
-                  />
-                  <span className="absolute inset-x-0 bottom-3 text-center text-[11px] text-soil-500/70">
-                    Image slot: {expert.photo}
-                  </span>
-                  {/* bio overlay — desktop hover */}
-                  <div className="absolute inset-x-0 bottom-0 hidden translate-y-full bg-white/95 p-4 text-sm leading-relaxed text-ink backdrop-blur-sm transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0 group-focus-within:translate-y-0 md:block motion-reduce:transition-none">
-                    {expert.bio}
-                  </div>
-                </div>
+/**
+ * Brief §7.14 — Meet our experts. Real team photos only, never AI or stock
+ * faces; monogram placeholders marked Sample until they arrive. Server
+ * component; the row scroller is the only client part.
+ */
+export default function Experts() {
+  return (
+    <section id="experts" aria-labelledby="experts-title" className="bg-white py-[72px] md:py-32">
+      <div className="mx-auto max-w-[1320px] px-4 md:px-8">
+        <div className="max-w-2xl" data-reveal>
+          <p className="text-[12px] font-semibold tracking-[0.14em] text-leaf-deep uppercase">{expertsSection.eyebrow}</p>
+          <h2 id="experts-title" className="font-heading mt-4 text-[32px] leading-[1.08] font-bold text-soil md:text-[52px]">
+            {expertsSection.heading}
+          </h2>
+          <p className="mt-4 text-base text-ink-muted md:text-lg">{expertsSection.sub}</p>
+          <p className="mt-2 text-[13px] text-ink-muted">{expertsSection.sampleNote}</p>
+        </div>
 
-                <div className="mt-4">
-                  <h3 className="text-lg font-bold text-ink">{expert.name}</h3>
-                  <p className="text-sm text-muted">{expert.role}</p>
-                  <p className="mt-1 text-xs text-muted">{expert.reraId}</p>
-                  <p className="mt-1 text-sm text-soil-700">{expert.cities.join(' · ')}</p>
-                  <ul className="mt-3 flex flex-wrap gap-1.5" aria-label="Languages">
-                    {expert.languages.map((lang) => (
-                      <li
-                        key={lang}
-                        className="rounded-full bg-green-50 px-2.5 py-0.5 text-xs font-medium text-green-900"
-                      >
-                        {lang}
-                      </li>
-                    ))}
-                  </ul>
-                  {/* bio inline — mobile */}
-                  <p className="mt-3 text-sm leading-relaxed text-muted md:hidden">
-                    {expert.bio}
-                  </p>
-                  <TextRollButton
-                    href="/contact"
-                    variant="outline-green"
-                    className={cn('mt-4 w-full')}
-                  >
-                    Book a call
-                  </TextRollButton>
-                </div>
-              </li>
+        <div className="mt-10 md:mt-12" data-reveal>
+          <ScrollRow label="Our experts">
+            {experts.map((e, i) => (
+              <ExpertCard key={e.name} expert={e} index={i} />
             ))}
-          </ul>
+          </ScrollRow>
         </div>
       </div>
     </section>

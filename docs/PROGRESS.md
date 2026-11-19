@@ -5,15 +5,15 @@
 
 ## Current phase
 
-**Phase 4 — Act 3 (sections 9–13) — complete and committed.** Phase 3 (Higgsfield) is still deferred until Q8 is answered.
+**Phase 4 — Act 4 (sections 14–16) — complete and committed.** Phase 3 (Higgsfield) is still deferred until Q8 is answered.
 
-**Exact next step:** on "continue", start **Phase 4 — Act 4** (sections 14–16: Meet our experts · Earth Insights · Conscious Commitment, plus the hidden customer stories). Defaults unless you answer first:
-- **Conscious Commitment turns from espresso to the butter band** (V3 video slot ready). After that the page has exactly the brief's two dark moments: Platinum and the footer.
-- **Tree-per-deal, Green Property badge and soil/water claims** ship with dev-only **Legal review** tags (the brief says they need proof).
-- **Experts** keep monogram placeholders marked Sample, and gain the RERA agent ID field. No AI or stock faces.
-- **Insights charts move to the validated chart pair** (leaf `#2F7D4F` + sunset `#E2733A`, direct labels, 2px gaps), with a source and date on every card.
-- **Customer stories** stay hidden behind `SHOW_REVIEWS` and move into Act 4's position (Q6).
-- Migrate all three off framer-motion and retire their legacy colour aliases.
+**Exact next step:** on "continue", start **Phase 4 — Act 5** (sections 17–19: Guides + FAQ · Final CTA · Reveal footer) plus the always-on chrome (floating help, mobile sticky bar, custom cursor). Defaults unless you answer first:
+- **Guides and FAQ merge into one two-column section** (Q6): three guide cards with authors, dates and a clip-path image reveal on the left; the seven FAQ answers in a smooth accordion on the right. FAQPage JSON-LD is already live.
+- **Final CTA** becomes "Your next chapter starts today." with the two magnetic buttons, sunrise glow and the V4 film slot.
+- **Footer** becomes espresso + brass with menus, addresses, phone, RERA, social, privacy, terms and grievance contact (all Sample until real); it stays a normal footer on mobile.
+- The last framer-motion users (Footer, FAQ, FloatingActions, MobileStickyCTA, CustomCursor, Magnetic, Reveal, WordReveal, CountUp) are migrated or removed, so **framer-motion leaves the bundle**.
+
+**Waiting on you (new):** recharts is no longer used anywhere in the code (Act 4 replaced its charts with hand-drawn SVG). It is still in `package.json`. Removing a library needs your OK — say "remove recharts" and I will, along with framer-motion if Act 5 empties it too.
 
 Low-memory note: if a build dies with "memory allocation failed", the machine is out of commit memory (see the Act 2 log). `NEXT_BUILD_CPUS=2 npm run build` helps only when RAM, not commit, is short.
 
@@ -259,4 +259,25 @@ Performance did not move, as expected: Phase 2 adds foundations but does not yet
 - Sheets: `artifacts/screenshots/act3-sheet-desktop-1440.png`, `act3-sheet-mobile-360.png`; states in `artifacts/screenshots/act3/`.
 
 **Dark bands now:** Platinum card, Conscious Commitment (until Act 4), footer.
+
+### Phase 4, Act 4 — sections 14–16 · 2026-11-19 · complete, committed
+**Built**
+- **§14 Meet our experts** (`Experts.tsx`, server; `data/experts.ts`): monogram placeholders on rotating tints, Sample tag on every card, RERA agent ID, cities + areas, languages, "Deals closed: [XX]" (real counts only; `dealsClosed` stays null until then), bio on hover/focus (desktop) or inline (mobile). `photo` takes a real team photo only. "Book a call" is a tertiary link per card — the brief allows one secondary per section.
+- **§15 Earth Insights** (`Insights.tsx` server shell + `InsightsPanels.tsx` client; `data/insights.ts`): the brief's four cards — price trend, circle rate vs market rate, registered deals, **growth drivers** (replaces "asking price spread", which isn't in the brief). Source + date on every card. Hand-drawn SVG charts: the trend line draws on scroll, last value labelled directly, ≥10px hover targets with values, a screen-reader table; circle vs market on the validated leaf + sunset pair with direct values and a gap bracket. City tabs follow the ARIA tabs pattern. **recharts is no longer used anywhere.**
+- **§16 Conscious Commitment** (`ConsciousCommitment.tsx` server + `ScrollLit.tsx`): **butter band** (the last of the extra dark bands is gone). Scroll-lit paragraph: words light from a dim `#8F8177` to soil `#5B3A29` via a ScrollTrigger scene; set as large text so the dim state still clears 3:1. Tree-per-deal, Green Property badge and soil/water points carry dev-only Legal review tags. CSS drifting leaves on desktop only, none under reduced motion. V3 film slot.
+- **Customer stories** moved to Act 4's position, still hidden behind `SHOW_REVIEWS`, and converted off framer-motion so it stops shipping that code for a section no one sees.
+- `MotionProvider` now also watches for `[data-draw]` blocks mounted after boot (a newly selected city's charts draw on switch).
+- Security header fix: dropped `interest-cohort` from Permissions-Policy — Chrome no longer recognises it and logged a console warning.
+
+**A regression caught and fixed before commit**
+- The first version server-rendered all seven city panels. Lighthouse dropped to a median of 56 with LCP swinging to 4.8 s. Cause, measured: Insights alone was 1,325 of the page's 3,766 DOM nodes, and Next embeds every server-rendered node a second time as RSC data — the HTML grew to 749 KB. Now only the active city is in the DOM: **2,637 nodes total (Insights 203), HTML 534 KB.**
+
+**Verified (production build)**
+- **Act 4: 18/18**, Act 3: 21/21, Act 2: 26/26, Act 1: 42/42 — **107/107**. City switches draw 8/8 icons on Mumbai, Bangalore and Jaipur.
+- Visibility sweep: 95/95 animated blocks show when jumped to, at 1440 and 390.
+- No horizontal overflow at 7 widths; axe 0 contrast violations at 360 / 390 / 1024 / 1440.
+- Dark surfaces are now exactly the brief's: hero (stand-in for the video scrim), Platinum card, footer.
+- tsc, ESLint, build clean.
+- **Initial JS 278 KB** (Act 3: 393 KB). Lighthouse is indicative only this act: a system process (`mc-sustainability`) held ~97% CPU with 0.6–0.8 GB RAM free. Three runs under that load: performance 63–67, a11y / BP / SEO 100 / 100 / 100, **LCP 1.40–1.78 s and stable** (the regressed build swung to 4.8 s). Re-measure on a quiet machine in Phase 5.
+- Screens: `artifacts/screenshots/act4/` (experts, insights, commitment).
 

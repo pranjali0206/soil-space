@@ -111,18 +111,26 @@ export const nriDesk = {
 }
 
 /** §5.14 — conscious commitment */
+/** Brief §7.16 — Conscious Commitment (butter band). LEGAL REVIEW: tree-per-deal and green claims need proof. */
 export const consciousCommitment = {
+  eyebrow: 'Conscious Commitment',
   heading: 'We don’t just sell land. We honour it.',
   paragraph:
     'Every property is part of the earth that feeds and shelters us. That’s why every deal closed on Earth Spaces plants trees, and every eco-friendly home gets the recognition it deserves.',
   points: [
     { icon: 'TreePine', label: 'A tree planted for every deal' },
-    {
-      icon: 'Award',
-      label: 'Green Property badge for solar, rainwater harvesting and green cover',
-    },
+    { icon: 'Award', label: 'Green Property badge for solar, rainwater harvesting and green cover' },
     { icon: 'Droplets', label: 'Soil and water details on every land listing' },
   ],
+  /** V3 film (brief §9) — null until the Higgsfield phase */
+  media: null as null | {
+    desktopWebm: string
+    desktopMp4: string
+    mobileWebm: string
+    mobileMp4: string
+    posterAvif: string
+    posterWebp: string
+  },
 }
 
 /** §5.16 — final CTA */

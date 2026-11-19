@@ -19,20 +19,28 @@ export interface DealStat {
   value: string
 }
 
+export interface GrowthDriver {
+  icon: string
+  label: string
+  status: string
+}
+
 export interface CityInsights {
   priceTrend: PriceTrendPoint[]
   rateComparison: RateComparison
   priceSpread: PriceBand[]
   dealStats: DealStat[]
+  growthDrivers?: GrowthDriver[]
 }
 
+/** Brief §7.15 — Earth Insights */
 export const insightsSection = {
-  title: 'Property price insights',
-  paragraph:
-    'City-wise trends, registered deals and growth drivers — so every decision is made with clarity.',
+  eyebrow: 'Earth Insights',
+  title: 'Decide with data, not guesswork.',
+  paragraph: 'City-wise trends, registered deals and growth drivers, each with its source and date.',
   sampleLabel: 'Sample data',
-  cardFootnote: 'Source: [placeholder] · Period: [placeholder]',
-  bottomLink: (city: string) => `See full insights for ${city} →`,
+  bottomLink: (city: string) => `See full insights for ${city}`,
+  tableCaption: (title: string, city: string) => `${title} in ${city} (sample data)`,
 }
 
 export const insightCities = [
@@ -46,43 +54,57 @@ export const insightCities = [
 ]
 
 export interface InsightCardMeta {
-  id: 'trend' | 'rates' | 'spread' | 'deals'
+  id: 'trend' | 'rates' | 'deals' | 'drivers'
   title: string
   icon: string
-  /** tinted header background token */
-  tint: 'green-50' | 'linen' | 'soil-50' | 'mist'
   insight: string
+  // SAMPLE — TODO: REAL DATA
+  source: string
+  asOf: string
 }
 
+/** The brief's four cards: price trend, circle vs market, registered deals, growth drivers */
 export const insightCards: InsightCardMeta[] = [
   {
     id: 'trend',
     title: 'Price trend',
     icon: 'TrendingUp',
-    tint: 'green-50',
     insight: 'Rates have moved steadily over the last eight quarters.',
+    source: '[Registered transactions, sub-registrar data]',
+    asOf: '[Quarter YYYY]',
   },
   {
     id: 'rates',
     title: 'Circle rate vs market rate',
     icon: 'Scale',
-    tint: 'linen',
-    insight: 'The gap between official and market rates affects your stamp duty.',
-  },
-  {
-    id: 'spread',
-    title: 'Asking price spread',
-    icon: 'BarChart3',
-    tint: 'soil-50',
-    insight: 'Most listings sit in the middle bands — price yours with proof.',
+    insight: 'The gap between the official and market rate shapes your stamp duty.',
+    source: '[State circle-rate notification; registered deals]',
+    asOf: '[Month YYYY]',
   },
   {
     id: 'deals',
     title: 'Registered deals',
     icon: 'FileCheck',
-    tint: 'mist',
     insight: 'Registered values are the ground truth behind every estimate.',
+    source: '[Sub-registrar office records]',
+    asOf: '[Quarter YYYY]',
   },
+  {
+    id: 'drivers',
+    title: 'Growth drivers',
+    icon: 'Lightbulb',
+    insight: 'What is changing nearby: transport, jobs and approvals.',
+    source: '[Government project notifications]',
+    asOf: '[Month YYYY]',
+  },
+]
+
+/** Sample growth drivers; cities without their own list use these. */
+// SAMPLE — replace before launch.
+export const defaultGrowthDrivers: GrowthDriver[] = [
+  { icon: 'TrainFront', label: '[Metro line extension]', status: 'Under construction' },
+  { icon: 'Route', label: '[Expressway link]', status: 'Approved' },
+  { icon: 'Building2', label: '[Business park]', status: 'Announced' },
 ]
 
 // SAMPLE — replace before launch. All figures below are illustrative.

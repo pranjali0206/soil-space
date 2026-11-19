@@ -111,6 +111,20 @@ export default function MotionProvider() {
         if (!el.closest('[data-draw-group]')) drawIO.observe(el)
       })
 
+      // Blocks mounted after boot (e.g. a newly selected Insights city) still draw.
+      const watchNew = new MutationObserver((records) => {
+        for (const r of records) {
+          r.addedNodes.forEach((node) => {
+            if (!(node instanceof Element)) return
+            const found = [node, ...Array.from(node.querySelectorAll('[data-draw]'))].filter((el) => el.matches('[data-draw]'))
+            found.forEach((el) => {
+              if (!el.closest('[data-draw-group]')) drawIO.observe(el)
+            })
+          })
+        }
+      })
+      watchNew.observe(document.body, { childList: true, subtree: true })
+
       const mm = gsap.matchMedia()
       // Slow parallax depth layers (hero media): desktop only, scrubbed.
       mm.add('(min-width: 768px) and (prefers-reduced-motion: no-preference)', () => {
@@ -140,6 +154,7 @@ export default function MotionProvider() {
         revealIO.disconnect()
         drawIO.disconnect()
         groupIO.disconnect()
+        watchNew.disconnect()
         heightRO.disconnect()
         window.clearTimeout(refreshTimer)
         tweens.forEach((t) => t.kill())

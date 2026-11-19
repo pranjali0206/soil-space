@@ -52,9 +52,10 @@ function Sparkline({ data, label }: { data: number[]; label: string }) {
   const last = pts[pts.length - 1]
   return (
     <figure className="flex items-end gap-3">
-      <span data-draw className="block">
+      <span data-draw className="es-draw-unit block">
         <svg viewBox={`0 0 ${w} ${h}`} width={w} height={h} role="img" aria-label={`${label}: rising trend, sample data`}>
           <polyline
+            pathLength={1}
             points={pts.map((p) => p.join(',')).join(' ')}
             fill="none"
             stroke={LEAF}

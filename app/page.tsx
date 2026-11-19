@@ -63,9 +63,9 @@ export default function Home() {
           <Experts />
           <Insights />
           <ConsciousCommitment />
+          <Stories />
           <GuidesNews />
           <FAQ />
-          <Stories />
           <FinalCTA />
         </main>
       </FooterReveal>

@@ -548,19 +548,21 @@ dialog.es-sheet[open] {
    reduced motion. Lucide strokes are short in a 24-unit box, so a 120-unit
    dash covers them; custom icons use pathLength="1" with .es-draw-unit.
    --------------------------------------------------------------------------- */
-.es-reveal-ready [data-draw] svg :is(path, circle, rect, line, polyline, ellipse) {
+.es-reveal-ready [data-draw]:not(.es-draw-unit) svg :is(path, circle, rect, line, polyline, ellipse) {
   stroke-dasharray: 120;
   stroke-dashoffset: 120;
   transition: stroke-dashoffset 1.3s var(--ease-earth);
 }
-.es-reveal-ready [data-draw].es-drawn svg :is(path, circle, rect, line, polyline, ellipse) {
+.es-reveal-ready [data-draw]:not(.es-draw-unit).es-drawn svg :is(path, circle, rect, line, polyline, ellipse) {
   stroke-dashoffset: 0;
 }
-.es-reveal-ready [data-draw].es-draw-unit svg :is(path, circle, rect, line, polyline, ellipse) {
+/* Unit drawings: only shapes that declare pathLength="1" draw (chart grids etc. stay solid) */
+.es-reveal-ready [data-draw].es-draw-unit svg [pathLength] {
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
+  transition: stroke-dashoffset 1.3s var(--ease-earth);
 }
-.es-reveal-ready [data-draw].es-draw-unit.es-drawn svg :is(path, circle, rect, line, polyline, ellipse) {
+.es-reveal-ready [data-draw].es-draw-unit.es-drawn svg [pathLength] {
   stroke-dashoffset: 0;
 }
 [data-draw] svg :is(path, circle, rect, line, polyline, ellipse):nth-child(2) { transition-delay: 0.08s; }
@@ -651,6 +653,26 @@ dialog.es-sheet[open] {
   transform: scaleX(1);
 }
 
+/* Brief §7.16 — slow drifting leaves (desktop only; hidden under reduced motion) */
+@keyframes es-leaf-float {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+    opacity: 0;
+  }
+  10%,
+  85% {
+    opacity: var(--leaf-opacity, 0.15);
+  }
+  100% {
+    transform: translate3d(var(--leaf-drift, 0px), -105vh, 0) rotate(50deg);
+    opacity: 0;
+  }
+}
+.es-leaf {
+  animation: es-leaf-float var(--leaf-dur, 20s) linear var(--leaf-delay, 0s) infinite;
+  opacity: 0;
+}
+
 /* Brief §7.12 — partner-bank marquee */
 @keyframes es-marquee {
   to {
@@ -707,6 +729,9 @@ dialog.es-sheet[open] {
   }
   .es-marquee {
     animation: none;
+  }
+  .es-leaf {
+    display: none;
   }
   .es-screen[data-on] .es-stagger > *,
   .es-seedling-loader path {
