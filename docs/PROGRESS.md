@@ -11,7 +11,6 @@
 
 **Waiting on you:**
 - **Q8**: blocks Phase 3, and through it four definition-of-done lines.
-- **Remove unused libraries?** `framer-motion` and `recharts` are imported nowhere. Removing a library needs your OK; say "remove them".
 - **Real-iPhone pass**: the checklist is in the Phase 5 log.
 - Q9 (lead destination and OTP), Q12 (real business data) and the legal-review items (§10) remain open.
 - **Before launch:** set `NEXT_PUBLIC_SITE_URL` to the `https://` address. The CSP's `upgrade-insecure-requests` turns on only when it starts with `https://`.
@@ -398,3 +397,11 @@ Performance did not move, as expected: Phase 2 adds foundations but does not yet
 10. Rotate to landscape on two or three sections; nothing should spill sideways.
 11. Settings → Display → Text Size at the largest, then reload. Text grows without overlapping.
 12. Anything that felt slow or janky: note the section name and I'll trace it.
+
+### Cleanup — unused libraries removed · 2026-11-19 · committed
+- **You said "remove them".** `framer-motion` and `recharts` were uninstalled. Neither was imported anywhere outside `_legacy-vite/`, which keeps its own package.json. The lockfile dropped about 420 lines.
+- **Re-verified on a fresh production build:**
+  - tsc, ESLint and the build are clean.
+  - All suites pass: Act 1 42/42, Act 2 26/26, Act 3 21/21, Act 4 18/18, Act 5 28/28, a11y 14/14, cross-browser 18/18, and visibility 107/107 at 1440 and 390.
+  - npm audit: production 0, all dependencies 4 moderate (unchanged).
+  - Act 1's lead submit failed once on a cold server. Its 800 ms wait can be shorter than the API route's first response; it passed on the re-run. That's a test timing flake, not a site bug.
