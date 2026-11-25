@@ -17,8 +17,8 @@ export interface WhyColumn {
   icon: string
   title: string
   description: string
-  /** sage "trust mode" card (brief §3) */
-  sage?: boolean
+  /** solid olive "trust mode" card */
+  solid?: boolean
   /** shows a dev-only Legal review tag until signed off (brief §10) */
   legalReview?: boolean
 }
@@ -47,7 +47,7 @@ export const whyColumns: WhyColumn[] = [
     icon: 'Lock',
     title: 'Token protected in escrow',
     description: 'Held safely until the agreement is signed.',
-    sage: true,
+    solid: true,
     legalReview: true,
   },
   {

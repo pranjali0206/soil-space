@@ -127,7 +127,7 @@ export const hero = {
     'Offer timing applies to document-ready properties after inspection. Registration and full payout take 3–15 days.',
   /**
    * Background film (brief §9, video V1). Null until the Higgsfield phase
-   * delivers it — until then the hero shows its espresso fallback rather than
+   * delivers it — until then the hero shows its white → ivory fallback rather than
    * requesting a file that does not exist.
    */
   media: null as null | {

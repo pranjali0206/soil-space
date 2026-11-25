@@ -8,41 +8,37 @@ import type { ReactNode, ComponentPropsWithoutRef } from 'react'
 /**
  * Brief §6 — four CTA levels, and only four.
  *
- *   solid         Primary.   Filled terracotta pill. Header, hero, Check your
- *                            value, Final CTA, mobile sticky bar.
- *   brass         Premium.   Brass outline on espresso. Platinum only.
- *   outline-soil  Secondary. Soil outline pill, at most one per section.
- *   link          Tertiary.  Terracotta text link with an arrow.
+ *   solid          Primary.   Filled burgundy pill. Header, hero, Check your
+ *                             value, Final CTA, mobile sticky bar.
+ *   outline-ivory  Premium.   Ivory outline on dark brown. Platinum only.
+ *   outline-brown  Secondary. Brown outline pill, at most one per section.
+ *   link           Tertiary.  Burgundy text link with an arrow.
  *
  * `white` and `outline-white` are the over-video forms of primary and
- * secondary, for the hero and any espresso surface.
+ * secondary, for the hero and any solid colour surface.
  *
  * Primary buttons only ever get *darker* on hover, never lighter.
  */
 type Variant =
   | 'solid'
-  | 'brass'
-  | 'outline-soil'
+  | 'outline-ivory'
+  | 'outline-brown'
   | 'link'
   | 'white'
   | 'outline-white'
-  /** @deprecated use 'outline-soil' — kept so v1 call sites keep compiling */
-  | 'outline-green'
 
 const variantClasses: Record<Variant, string> = {
   solid:
-    'es-liquid-edge bg-terracotta text-white hover:bg-terracotta-hover shadow-soft',
-  brass:
-    'border-2 border-brass bg-transparent text-brass hover:bg-brass/10',
-  'outline-soil':
-    'border-2 border-soil bg-transparent text-soil hover:bg-tint-peach',
+    'bg-burgundy text-white hover:bg-burgundy-deep',
+  'outline-ivory':
+    'border-2 border-ivory bg-transparent text-ivory hover:bg-ivory hover:text-brown',
+  'outline-brown':
+    'border-2 border-brown bg-transparent text-brown hover:bg-ivory',
   link:
-    'bg-transparent px-0 py-0 text-terracotta-text underline-offset-4 hover:underline',
-  white: 'bg-white text-soil hover:bg-bg-warm',
+    'bg-transparent px-0 py-0 text-burgundy underline-offset-4 hover:underline',
+  white: 'bg-white text-brown hover:bg-bg-warm',
   'outline-white':
-    'border-2 border-white/80 bg-transparent text-white hover:bg-white/10',
-  'outline-green':
-    'border-2 border-soil bg-transparent text-soil hover:bg-tint-peach',
+    'border-2 border-white bg-transparent text-white hover:bg-white hover:text-brown',
 }
 
 interface TextRollButtonProps {

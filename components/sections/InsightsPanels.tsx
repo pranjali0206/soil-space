@@ -36,11 +36,11 @@ const ICONS: Record<string, LucideIcon> = {
   Building2,
 }
 
-// Validated chart pair (dataviz validator, EARTH BRIGHT): leaf + sunset, direct labels, 2px gaps
-const LEAF = '#2F7D4F'
-const SUNSET = '#E2733A'
-const GRID = '#EFE7DD'
-const MUTED = '#6B5E55'
+// Validated chart pair (dataviz validator, white surface): olive + burgundy, direct labels, 2px gaps
+const OLIVE = '#5D6C20'
+const BURGUNDY = '#7A1B2E'
+const GRID = '#E8DFCB'
+const MUTED = '#6A564A'
 
 const k = (v: number) => `₹${(v / 1000).toFixed(1)}k`
 
@@ -78,10 +78,10 @@ function TrendChart({ data, title, city }: { data: CityInsights['priceTrend']; t
           <text x={W - 12} y={H - 4} fontSize="11" fill={MUTED} textAnchor="end">
             {last.quarter}
           </text>
-          <polyline points={pts} pathLength={1} fill="none" stroke={LEAF} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-          <circle cx={x(data.length - 1)} cy={y(last.rate)} r="4" fill={LEAF} stroke="#fff" strokeWidth="2" />
+          <polyline points={pts} pathLength={1} fill="none" stroke={OLIVE} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+          <circle cx={x(data.length - 1)} cy={y(last.rate)} r="4" fill={OLIVE} stroke="#fff" strokeWidth="2" />
           {/* direct label on the latest point */}
-          <text x={x(data.length - 1)} y={y(last.rate) - 9} textAnchor="end" fontSize="12" fontWeight="700" fill="#1F1A17">
+          <text x={x(data.length - 1)} y={y(last.rate) - 9} textAnchor="end" fontSize="12" fontWeight="700" fill="#3B2417">
             {k(last.rate)}
           </text>
           {/* hover targets, larger than the mark */}
@@ -129,10 +129,10 @@ function RateBars({ data }: { data: CityInsights['rateComparison'] }) {
   )
   return (
     <div data-draw className="flex flex-col gap-3 pt-2">
-      {row('Circle rate', data.circleRate, c, LEAF)}
-      {row('Market rate', data.marketRate, m, SUNSET)}
+      {row('Circle rate', data.circleRate, c, OLIVE)}
+      {row('Market rate', data.marketRate, m, BURGUNDY)}
       <div className="relative h-7">
-        <div className="absolute top-0 h-2 border-x border-b border-ink/40" style={{ left: `${c}%`, width: `${m - c}%` }} aria-hidden="true" />
+        <div className="absolute top-0 h-2 border-x border-b border-ink-muted" style={{ left: `${c}%`, width: `${m - c}%` }} aria-hidden="true" />
         <span className="absolute top-2.5 -translate-x-1/2 text-[12px] font-semibold whitespace-nowrap text-ink" style={{ left: `${(c + m) / 2}%` }}>
           +{gap}% gap
         </span>
@@ -148,8 +148,8 @@ function DealStats({ data }: { data: CityInsights['dealStats'] }) {
         const Icon = ICONS[s.icon] ?? FileCheck
         return (
           <li key={s.label} className="flex items-center gap-3">
-            <span data-draw className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-tint-sage">
-              <Icon className="h-4 w-4 text-leaf-deep" strokeWidth={1.5} aria-hidden="true" />
+            <span data-draw className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-ivory">
+              <Icon className="h-4 w-4 text-olive" strokeWidth={1.5} aria-hidden="true" />
             </span>
             <span className="min-w-0 flex-1 text-sm text-ink-muted">{s.label}</span>
             <span className="rounded-full bg-bg-warm px-3 py-1 text-sm font-bold text-ink tabular-nums">{s.value}</span>
@@ -167,8 +167,8 @@ function Drivers({ data }: { data: NonNullable<CityInsights['growthDrivers']> })
         const Icon = ICONS[d.icon] ?? Building2
         return (
           <li key={d.label} className="flex items-center gap-3">
-            <span data-draw className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-tint-butter">
-              <Icon className="h-4 w-4 text-soil" strokeWidth={1.5} aria-hidden="true" />
+            <span data-draw className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-ivory">
+              <Icon className="h-4 w-4 text-brown" strokeWidth={1.5} aria-hidden="true" />
             </span>
             <span className="min-w-0 flex-1 text-sm text-ink">{d.label}</span>
             <span className="text-[12px] font-semibold text-ink-muted">{d.status}</span>
@@ -184,12 +184,12 @@ function InsightCard({ meta, city, data }: { meta: InsightCardMeta; city: string
   return (
     <article className="flex flex-col rounded-[28px] border border-hairline bg-white p-5 shadow-card md:p-6">
       <div className="flex items-start justify-between gap-3">
-        <h3 className="font-heading text-[20px] leading-snug font-bold text-soil">
+        <h3 className="font-heading text-[20px] leading-snug font-bold text-brown">
           {meta.title}
           <span className="block font-sans text-sm font-medium text-ink-muted">in {city}</span>
         </h3>
         <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-bg-warm">
-          <Icon className="h-4 w-4 text-soil" strokeWidth={1.5} aria-hidden="true" />
+          <Icon className="h-4 w-4 text-brown" strokeWidth={1.5} aria-hidden="true" />
         </span>
       </div>
       <p className="mt-2 text-[13px] leading-snug text-ink-muted">{meta.insight}</p>
@@ -247,7 +247,7 @@ export default function InsightsPanels({ cities, data }: { cities: string[]; dat
             onKeyDown={(e) => onKey(e, i)}
             className={cn(
               'min-h-11 shrink-0 rounded-full border px-4 text-sm font-semibold transition-colors duration-300',
-              i === active ? 'border-terracotta bg-terracotta text-white' : 'border-input-border bg-white text-ink hover:border-soil'
+              i === active ? 'border-burgundy bg-burgundy text-white' : 'border-input-border bg-white text-ink hover:border-brown'
             )}
           >
             {c}
@@ -261,7 +261,7 @@ export default function InsightsPanels({ cities, data }: { cities: string[]; dat
             <InsightCard key={meta.id} meta={meta} city={city} data={data[city]} />
           ))}
         </div>
-        <Link href="/insights" className="group mt-8 inline-flex min-h-6 items-center gap-2 text-sm font-semibold text-terracotta-text">
+        <Link href="/insights" className="group mt-8 inline-flex min-h-6 items-center gap-2 text-sm font-semibold text-burgundy">
           {insightsSection.bottomLink(city)}
           <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
         </Link>

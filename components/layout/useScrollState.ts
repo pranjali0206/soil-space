@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react'
 
 export interface ScrollState {
-  /** scrolled at all — the header turns to frosted glass and shrinks (brief §7.1) */
+  /** scrolled at all — the header turns solid white and shrinks (brief §7.1) */
   scrolled: boolean
   /** scrolling down and far enough from the top to hide chrome */
   hidden: boolean
@@ -12,7 +12,7 @@ export interface ScrollState {
 }
 
 /**
- * Scroll state for the header: shrink + glass once scrolled, hide while
+ * Scroll state for the header: shrink + solid once scrolled, hide while
  * scrolling down, return on scroll up.
  */
 export function useScrollState(): ScrollState {

@@ -41,7 +41,7 @@ function SeedlingLoader() {
 }
 
 /**
- * Brief §7.8 — a wide sunset band (ink text only), grain and sunrise glow.
+ * Brief §7.8 — a solid olive panel on white.
  * City, type and size, then the button morphs into a seedling loader, then a
  * result card unfolds: price range, tier, and "Why this price?" with a source
  * and date on every row and a marker for where the estimate sits. All Sample.
@@ -85,22 +85,21 @@ export default function CheckValueBand() {
   return (
     <section
       aria-labelledby="check-value-title"
-      className="es-grain es-grain-strong relative isolate overflow-hidden bg-sunset"
+      className="bg-white px-4 py-[72px] md:px-8 md:py-32"
     >
-      <div className="es-glow" aria-hidden="true" />
-      <div className="relative mx-auto grid max-w-[1320px] items-center gap-10 px-4 py-[72px] md:px-8 md:py-32 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+      <div className="mx-auto grid max-w-[1256px] items-center gap-10 rounded-[32px] bg-olive px-5 py-12 md:p-16 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
         <div data-reveal>
-          <p className="text-[12px] font-semibold tracking-[0.14em] text-ink uppercase">{copy.eyebrow}</p>
+          <p className="text-[12px] font-semibold tracking-[0.14em] text-ivory uppercase">{copy.eyebrow}</p>
           <h2
             id="check-value-title"
-            className="font-heading mt-4 text-[34px] leading-[1.06] font-bold text-ink md:text-[56px]"
+            className="font-heading mt-4 text-[34px] leading-[1.06] font-bold text-white md:text-[52px]"
           >
             {copy.heading}
           </h2>
-          <p className="mt-4 max-w-md text-base leading-relaxed text-ink md:text-lg">{copy.sub}</p>
+          <p className="mt-4 max-w-md text-base leading-relaxed text-white md:text-lg">{copy.sub}</p>
         </div>
 
-        <div className="rounded-[28px] bg-white p-5 shadow-lifted md:p-8">
+        <div className="rounded-[28px] bg-white p-5 md:p-8">
           <form onSubmit={submit} noValidate className="grid gap-3 sm:grid-cols-3">
             <SelectField
               label="City"
@@ -133,7 +132,7 @@ export default function CheckValueBand() {
                 aria-busy={loading}
                 data-magnetic
                 className={cn(
-                  'es-liquid-edge relative inline-flex h-12 w-full items-center justify-center gap-2 overflow-hidden rounded-full bg-terracotta font-semibold text-white shadow-soft transition-[clip-path,background-color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-terracotta-hover motion-reduce:transition-none',
+                  'relative inline-flex h-12 w-full items-center justify-center gap-2 overflow-hidden rounded-full bg-burgundy font-semibold text-white transition-[clip-path,background-color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-burgundy-deep motion-reduce:transition-none',
                   // Morph to a circle with clip-path (not width): brief §4 animates only transform, opacity, clip-path
                   loading ? '[clip-path:inset(0_calc(50%_-_24px)_round_999px)]' : '[clip-path:inset(0_0_round_999px)]'
                 )}
@@ -163,12 +162,12 @@ export default function CheckValueBand() {
                       <p className="text-sm text-ink-muted">
                         {copy.resultFor.replace('{type}', type.toLowerCase()).replace('{city}', city)}
                       </p>
-                      <p className="font-heading mt-1 text-[30px] leading-tight font-bold text-soil tabular-nums md:text-[36px]">
+                      <p className="font-heading mt-1 text-[30px] leading-tight font-bold text-brown tabular-nums md:text-[36px]">
                         {inr(low)} – {inr(high)}
                       </p>
                     </div>
                     <div className="flex items-center gap-2">
-                      <span className="rounded-full bg-tint-sage px-3 py-1 text-sm font-bold text-leaf-deep">
+                      <span className="rounded-full bg-ivory px-3 py-1 text-sm font-bold text-olive">
                         {tier} {copy.tierSuffix}
                       </span>
                       <SampleTag />
@@ -185,12 +184,12 @@ export default function CheckValueBand() {
                         </div>
                         <div className="relative mt-2 h-1.5 rounded-full bg-hairline">
                           <span
-                            className="es-fade-up absolute top-0 h-full rounded-full bg-leaf"
+                            className="es-fade-up absolute top-0 h-full rounded-full bg-olive"
                             style={{ left: `${row.bar.left}%`, width: `${row.bar.width}%` }}
                           />
                           <span
                             aria-hidden="true"
-                            className="absolute top-1/2 h-4 w-0.5 -translate-y-1/2 rounded-full bg-terracotta"
+                            className="absolute top-1/2 h-4 w-0.5 -translate-y-1/2 rounded-full bg-burgundy"
                             style={{ left: `${copy.marker.left}%` }}
                           />
                         </div>
@@ -201,13 +200,13 @@ export default function CheckValueBand() {
                     ))}
                   </ul>
                   <p className="mt-3 flex items-center gap-2 text-[12px] text-ink-muted">
-                    <span aria-hidden="true" className="inline-block h-3 w-0.5 rounded-full bg-terracotta" />
+                    <span aria-hidden="true" className="inline-block h-3 w-0.5 rounded-full bg-burgundy" />
                     {copy.marker.label}
                   </p>
                   <p className="mt-4 text-xs text-ink-muted">{copy.sampleNote}</p>
 
                   <div className="mt-6">
-                    <TextRollButton href={copy.secondaryCta.href} variant="outline-soil" arrow>
+                    <TextRollButton href={copy.secondaryCta.href} variant="outline-brown" arrow>
                       {copy.secondaryCta.label}
                     </TextRollButton>
                   </div>

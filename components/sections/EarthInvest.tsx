@@ -13,10 +13,10 @@ import {
   type InvestCard,
 } from '@/data/invest'
 
-const LEAF = '#2F7D4F'
-const TRACK = '#EFE7DD'
+const OLIVE = '#5D6C20'
+const TRACK = '#E8DFCB'
 
-/** Earth Score ring — a single value, so one hue (leaf) on a hairline track */
+/** Earth Score ring — a single value, so one hue (olive) on a hairline track */
 function ScoreRing({ score, size = 48 }: { score: number; size?: number }) {
   const r = 16
   const c = 2 * Math.PI * r
@@ -29,13 +29,13 @@ function ScoreRing({ score, size = 48 }: { score: number; size?: number }) {
           cy="20"
           r={r}
           fill="none"
-          stroke={LEAF}
+          stroke={OLIVE}
           strokeWidth="3.5"
           strokeLinecap="round"
           strokeDasharray={`${(score / 100) * c} ${c}`}
         />
       </svg>
-      <span className="text-[13px] font-bold text-soil tabular-nums">{score}</span>
+      <span className="text-[13px] font-bold text-brown tabular-nums">{score}</span>
       <span className="sr-only">Earth Score {score} out of 100</span>
     </span>
   )
@@ -58,15 +58,15 @@ function Sparkline({ data, label }: { data: number[]; label: string }) {
             pathLength={1}
             points={pts.map((p) => p.join(',')).join(' ')}
             fill="none"
-            stroke={LEAF}
+            stroke={OLIVE}
             strokeWidth="2"
             strokeLinecap="round"
             strokeLinejoin="round"
           />
-          <circle cx={last[0]} cy={last[1]} r="4" fill={LEAF} stroke="#fff" strokeWidth="2" />
+          <circle cx={last[0]} cy={last[1]} r="4" fill={OLIVE} stroke="#fff" strokeWidth="2" />
         </svg>
       </span>
-      <figcaption className="pb-0.5 text-xs font-semibold text-leaf-deep">{label}</figcaption>
+      <figcaption className="pb-0.5 text-xs font-semibold text-olive">{label}</figcaption>
     </figure>
   )
 }
@@ -95,7 +95,7 @@ function BentoTile({
       )}
     >
       <div className="min-w-0 flex-1">
-        <h3 className="font-heading text-[22px] leading-snug font-bold text-soil md:text-[26px]">{title}</h3>
+        <h3 className="font-heading text-[22px] leading-snug font-bold text-brown md:text-[26px]">{title}</h3>
         <p className="mt-1.5 text-[15px] leading-relaxed text-ink-muted">{line}</p>
         {legalReview && <LegalReviewTag className="mt-3" />}
       </div>
@@ -107,7 +107,7 @@ function BentoTile({
             <p className="text-[12px] font-semibold tracking-[0.14em] text-ink-muted uppercase">{investSection.sampleListing}</p>
             <p className="mt-1 text-[15px] font-semibold text-ink">{card.title}</p>
             <p className="mt-0.5 flex items-center gap-1 text-[13px] text-ink-muted">
-              <MapPin className="h-3.5 w-3.5 shrink-0 text-leaf-deep" aria-hidden="true" />
+              <MapPin className="h-3.5 w-3.5 shrink-0 text-olive" aria-hidden="true" />
               {card.location}
             </p>
           </div>
@@ -115,7 +115,7 @@ function BentoTile({
         </div>
         <div className="mt-3 flex flex-wrap items-end justify-between gap-3 border-t border-hairline pt-3">
           <div>
-            <p className="text-lg font-bold text-soil tabular-nums">{card.ticket}</p>
+            <p className="text-lg font-bold text-brown tabular-nums">{card.ticket}</p>
             <p className="text-[13px] text-ink-muted">
               {card.metric.label}: <span className="font-semibold text-ink">{card.metric.value}</span>
             </p>
@@ -140,7 +140,7 @@ export default function EarthInvest() {
   const scoreCard = investTabs[0].cards[0]
 
   return (
-    <section id="invest" aria-labelledby="invest-heading" className="relative isolate overflow-hidden bg-bg-warm">
+    <section id="invest" aria-labelledby="invest-heading" className="es-ivory-band relative isolate overflow-hidden">
       {/* V2 aerial strip, once the film exists */}
       {investSection.media && (
         <div className="relative aspect-[21/9] max-h-[420px] w-full">
@@ -148,21 +148,20 @@ export default function EarthInvest() {
         </div>
       )}
 
-      <div className="es-glow opacity-70" aria-hidden="true" />
       <div className="relative mx-auto max-w-[1320px] px-4 py-[72px] md:px-8 md:py-32">
         <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
           <div data-reveal>
-            <p className="text-[12px] font-semibold tracking-[0.14em] text-leaf-deep uppercase">{investSection.eyebrow}</p>
-            <h2 id="invest-heading" className="font-heading mt-4 text-[34px] leading-[1.06] font-bold text-soil md:text-[56px]">
+            <p className="text-[12px] font-semibold tracking-[0.14em] text-olive uppercase">{investSection.eyebrow}</p>
+            <h2 id="invest-heading" className="font-heading mt-4 text-[34px] leading-[1.06] font-bold text-brown md:text-[56px]">
               {investSection.heading}
             </h2>
             <p className="mt-4 max-w-xl text-base leading-relaxed text-ink-muted md:text-lg">{investSection.sub}</p>
             <LegalReviewTag className="mt-3" />
           </div>
-          <div data-reveal className="flex items-start gap-4 rounded-[24px] bg-tint-sage p-5">
-            <DoorOpen className="mt-0.5 h-6 w-6 shrink-0 text-leaf-deep" strokeWidth={1.5} aria-hidden="true" />
+          <div data-reveal className="flex items-start gap-4 rounded-[24px] bg-ivory p-5">
+            <DoorOpen className="mt-0.5 h-6 w-6 shrink-0 text-olive" strokeWidth={1.5} aria-hidden="true" />
             <div>
-              <p className="text-[15px] font-semibold text-soil">{investSection.exitDesk}</p>
+              <p className="text-[15px] font-semibold text-brown">{investSection.exitDesk}</p>
               <TextRollButton variant="link" href={investSection.exitCta.href} arrow className="mt-2">
                 {investSection.exitCta.label}
               </TextRollButton>
@@ -183,7 +182,7 @@ export default function EarthInvest() {
             <div className="flex items-center gap-4">
               <ScoreRing score={scoreCard.earthScore} size={64} />
               <div>
-                <h3 className="font-heading text-[22px] font-bold text-soil">{earthScoreExplainer.title}</h3>
+                <h3 className="font-heading text-[22px] font-bold text-brown">{earthScoreExplainer.title}</h3>
                 <p className="text-[13px] text-ink-muted">{scoreCard.title}</p>
               </div>
             </div>
@@ -198,7 +197,7 @@ export default function EarthInvest() {
                       <span className="font-semibold text-ink tabular-nums">{v}</span>
                     </div>
                     <div className="h-2 overflow-hidden rounded-full bg-hairline">
-                      <div className="es-bar h-full rounded-full bg-leaf" style={{ width: `${v}%` }} />
+                      <div className="es-bar h-full rounded-full bg-olive" style={{ width: `${v}%` }} />
                     </div>
                   </li>
                 )
@@ -214,17 +213,17 @@ export default function EarthInvest() {
           </div>
 
           <div data-reveal className="rounded-[28px] border border-hairline bg-white p-6 shadow-card md:p-7">
-            <h3 className="font-heading text-[22px] font-bold text-soil">Returns, honestly</h3>
+            <h3 className="font-heading text-[22px] font-bold text-brown">Returns, honestly</h3>
             <p className="mt-1 mb-5 text-[15px] text-ink-muted">Stamp duty, tax, rent and exit costs, in one view.</p>
             <RoiTeaser />
           </div>
 
           <div data-reveal className="flex flex-col rounded-[28px] border border-hairline bg-white p-6 shadow-card md:p-7">
             <div className="flex items-center gap-3">
-              <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-tint-sage">
-                <LayoutDashboard className="h-5 w-5 text-leaf-deep" strokeWidth={1.5} aria-hidden="true" />
+              <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-ivory">
+                <LayoutDashboard className="h-5 w-5 text-olive" strokeWidth={1.5} aria-hidden="true" />
               </span>
-              <h3 className="font-heading text-[22px] font-bold text-soil">Portfolio dashboard</h3>
+              <h3 className="font-heading text-[22px] font-bold text-brown">Portfolio dashboard</h3>
             </div>
             <p className="mt-3 text-[15px] text-ink-muted">Track every property you hold through Earth Spaces in one place.</p>
             <div className="mt-5 grid grid-cols-2 gap-3" aria-label="Portfolio preview, sample interface">

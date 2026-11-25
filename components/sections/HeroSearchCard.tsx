@@ -135,10 +135,10 @@ function SellPanel({ tab }: { tab: SearchTab }) {
   if (step === 'done') {
     return (
       <div role="status" className="flex flex-col items-start gap-3 py-2">
-        <span className="flex h-11 w-11 items-center justify-center rounded-full bg-tint-sage">
-          <Check className="h-5 w-5 text-leaf-deep" aria-hidden="true" />
+        <span className="flex h-11 w-11 items-center justify-center rounded-full bg-ivory">
+          <Check className="h-5 w-5 text-olive" aria-hidden="true" />
         </span>
-        <p className="font-heading text-2xl font-bold text-soil">{sellLeadStep.doneTitle}</p>
+        <p className="font-heading text-2xl font-bold text-brown">{sellLeadStep.doneTitle}</p>
         <p className="text-sm text-ink">{sellLeadStep.done}</p>
         {stub && <p className="text-xs text-ink-muted">{sellLeadStep.donePreview}</p>}
         <TextRollButton
@@ -163,12 +163,12 @@ function SellPanel({ tab }: { tab: SearchTab }) {
           <button
             type="button"
             onClick={() => setStep(1)}
-            className="-ml-1 inline-flex min-h-6 items-center gap-1 rounded-full px-1 text-[13px] font-semibold text-terracotta-text"
+            className="-ml-1 inline-flex min-h-6 items-center gap-1 rounded-full px-1 text-[13px] font-semibold text-burgundy"
           >
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
             {sellLeadStep.back}
           </button>
-          <h3 ref={stepTwoRef} tabIndex={-1} className="font-heading mt-1 text-xl font-bold text-soil outline-none">
+          <h3 ref={stepTwoRef} tabIndex={-1} className="font-heading mt-1 text-xl font-bold text-brown outline-none">
             {sellLeadStep.title}
           </h3>
           <p className="mt-1 text-[13px] leading-snug text-ink-muted">{sellLeadStep.sub}</p>
@@ -208,7 +208,7 @@ function SellPanel({ tab }: { tab: SearchTab }) {
           error={errors.consent}
         />
         {(formError || errors.form) && (
-          <p role="alert" className="text-sm font-medium text-terracotta-text">
+          <p role="alert" className="text-sm font-medium text-burgundy">
             {formError || errors.form}
           </p>
         )}
@@ -234,7 +234,7 @@ function SellPanel({ tab }: { tab: SearchTab }) {
 }
 
 /**
- * Brief §7.2 — warm glass search card. Tabs: Sell in 24 hrs (default) · Buy ·
+ * Brief §7.2 — solid white search card. Tabs: Sell in 24 hrs (default) · Buy ·
  * Invest, with a sliding indicator. ARIA tabs pattern with roving tabindex and
  * arrow keys. No framer-motion: the indicator is a CSS transform.
  */
@@ -257,7 +257,7 @@ export default function HeroSearchCard() {
   }
 
   return (
-    <div className="es-glass es-liquid-edge w-full rounded-[28px] p-4 text-ink sm:p-5 md:p-6">
+    <div className="es-panel w-full rounded-[28px] p-4 text-ink sm:p-5 md:p-6">
       <div
         role="tablist"
         aria-label="What would you like to do?"
@@ -266,7 +266,7 @@ export default function HeroSearchCard() {
         {/* Sliding indicator */}
         <span
           aria-hidden="true"
-          className="absolute inset-y-1 left-1 rounded-full bg-terracotta shadow-soft transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
+          className="absolute inset-y-1 left-1 rounded-full bg-burgundy transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
           style={{ width: 'calc((100% - 0.5rem) / 3)', transform: `translateX(${active * 100}%)` }}
         />
         {searchTabs.map((tab, i) => {

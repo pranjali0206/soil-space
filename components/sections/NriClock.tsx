@@ -28,7 +28,7 @@ export default function NriClock() {
   const cell = (label: string, sub: string, time: string) => (
     <div className="rounded-2xl bg-white px-5 py-4">
       <p className="text-[12px] font-semibold tracking-[0.14em] text-ink-muted uppercase">{label}</p>
-      <p className="font-heading mt-1 text-[32px] leading-none font-bold text-soil tabular-nums">{time}</p>
+      <p className="font-heading mt-1 text-[32px] leading-none font-bold text-brown tabular-nums">{time}</p>
       <p className="mt-1 text-[13px] text-ink-muted">{sub}</p>
     </div>
   )

@@ -18,11 +18,11 @@ export default function SampleTag({
     <span
       title={title}
       className={cn(
-        'inline-flex items-center gap-1 rounded-full border border-hairline bg-tint-butter px-2 py-0.5 text-[10px] font-semibold tracking-wide text-soil uppercase',
+        'inline-flex items-center gap-1 rounded-full border border-hairline bg-ivory px-2 py-0.5 text-[10px] font-semibold tracking-wide text-brown uppercase',
         className
       )}
     >
-      <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-marigold" />
+      <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-current" />
       {label}
     </span>
   )
@@ -38,7 +38,7 @@ export function LegalReviewTag({ className }: { className?: string }) {
     <SampleTag
       label="Legal review"
       title="Awaiting legal sign-off before launch (brief §10)."
-      className={cn('bg-tint-peach', className)}
+      className={cn('bg-ivory', className)}
     />
   )
 }

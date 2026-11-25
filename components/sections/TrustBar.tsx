@@ -32,7 +32,7 @@ export default function TrustBar() {
                   (i === trustBarItems.length - 1 ? ' col-span-2 lg:col-span-1' : '')
                 }
               >
-                <Icon className="mt-0.5 h-5 w-5 shrink-0 text-leaf-deep" strokeWidth={1.5} aria-hidden="true" />
+                <Icon className="mt-0.5 h-5 w-5 shrink-0 text-olive" strokeWidth={1.5} aria-hidden="true" />
                 <div className="min-w-0">
                   <p className="text-[12px] leading-tight font-semibold text-ink-muted">{item.label}</p>
                   <p className="mt-1 text-[15px] leading-snug font-semibold text-ink tabular-nums">{item.value}</p>

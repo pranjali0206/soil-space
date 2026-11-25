@@ -1,31 +1,27 @@
 export interface CategoryTab {
   id: string
   label: string
-  /** path under /public */
+  /** lucide icon name, mapped in CategoryStrip */
   icon: string
   href: string
-  /** CSS badge (brief §7.3: the marigold "24 hrs" on Sell) */
+  /** CSS badge (brief §7.3: the "24 hrs" badge on Sell) */
   badge?: string
-  /** small overlay icon while a sticker is borrowed from another tile */
-  overlay?: 'globe'
-  tint: 'peach' | 'sage' | 'butter'
+  tone: 'burgundy' | 'olive' | 'brown'
 }
 
 /**
- * Brief §7.3 — the eight stickers, in this order. The only place stickers
- * appear on the page. Tints rotate peach → sage → butter.
- * TODO: REAL DATA — clay sticker set from the Higgsfield phase (one 4×2 sheet).
- * NRI desk borrows the house sticker with a globe badge until its own exists.
+ * Brief §7.3 — the eight tiles, in this order. Solid tones rotate burgundy →
+ * olive → brown. The earlier multi-colour stickers stay in public/icons, unused.
  */
 export const categoryTabs: CategoryTab[] = [
-  { id: 'sell', label: 'Sell in 24 hrs', icon: '/icons/sell.png', href: '/sell', badge: '24 hrs', tint: 'peach' },
-  { id: 'buy', label: 'Buy', icon: '/icons/buy.png', href: '/buy', tint: 'sage' },
-  { id: 'invest', label: 'Invest', icon: '/icons/invest.png', href: '/invest', tint: 'butter' },
-  { id: 'commercial', label: 'Commercial', icon: '/icons/commercial.png', href: '/commercial', tint: 'peach' },
-  { id: 'loans', label: 'Home loans', icon: '/icons/loans.png', href: '/loans', tint: 'sage' },
-  { id: 'property-check', label: 'Property check', icon: '/icons/property-check.png', href: '/property-check', tint: 'butter' },
-  { id: 'legal', label: 'Legal & registration', icon: '/icons/legal.png', href: '/legal', tint: 'peach' },
-  { id: 'nri', label: 'NRI desk', icon: '/icons/home.png', href: '/nri', overlay: 'globe', tint: 'sage' },
+  { id: 'sell', label: 'Sell in 24 hrs', icon: 'HandCoins', href: '/sell', badge: '24 hrs', tone: 'burgundy' },
+  { id: 'buy', label: 'Buy', icon: 'Home', href: '/buy', tone: 'olive' },
+  { id: 'invest', label: 'Invest', icon: 'TrendingUp', href: '/invest', tone: 'brown' },
+  { id: 'commercial', label: 'Commercial', icon: 'Building2', href: '/commercial', tone: 'burgundy' },
+  { id: 'loans', label: 'Home loans', icon: 'Landmark', href: '/loans', tone: 'olive' },
+  { id: 'property-check', label: 'Property check', icon: 'FileSearch', href: '/property-check', tone: 'brown' },
+  { id: 'legal', label: 'Legal & registration', icon: 'Stamp', href: '/legal', tone: 'burgundy' },
+  { id: 'nri', label: 'NRI desk', icon: 'Globe', href: '/nri', tone: 'olive' },
 ]
 
 /** Your heading + intro above the stickers (kept at your request, Q5) */

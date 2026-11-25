@@ -60,7 +60,7 @@ const whyIconPaths: Record<string, IconPath[]> = {
 }
 
 /** Self-drawing (CSS, via data-draw + pathLength=1) once it scrolls into view */
-function DrawnIcon({ icon }: { icon: string }) {
+function DrawnIcon({ icon, solid }: { icon: string; solid?: boolean }) {
   const paths = whyIconPaths[icon] ?? whyIconPaths.Clock
   return (
     <span data-draw className="es-draw-unit block">
@@ -70,7 +70,7 @@ function DrawnIcon({ icon }: { icon: string }) {
             key={i}
             d={p.d}
             pathLength={1}
-            stroke={p.accent ? '#266B44' : '#5B3A29'}
+            stroke={solid ? '#FFFFFF' : p.accent ? '#5D6C20' : '#3B2417'}
             strokeWidth={1.5}
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -83,16 +83,16 @@ function DrawnIcon({ icon }: { icon: string }) {
 
 /**
  * Brief §7.7 — "Our promises". Your heading and intro, the six promises as
- * cards (escrow on a sage card), staggered rise, and the Earth Spaces Assured
+ * cards (escrow on a solid olive card), staggered rise, and the Earth Spaces Assured
  * badge. Server component; only the badge is a client island.
  */
 export default function TrustWhy() {
   return (
-    <section className="bg-bg-warm py-[72px] md:py-32" aria-labelledby="why-title">
+    <section className="es-ivory-band py-[72px] md:py-32" aria-labelledby="why-title">
       <div className="mx-auto max-w-[1320px] px-4 md:px-8">
         <div className="relative z-20 mx-auto mb-10 max-w-2xl text-center md:mb-14" data-reveal>
-          <p className="text-[12px] font-semibold tracking-[0.14em] text-leaf-deep uppercase">{whyStatement.eyebrow}</p>
-          <h2 id="why-title" className="font-heading mt-4 text-[32px] leading-[1.1] font-bold text-soil md:text-[52px]">
+          <p className="text-[12px] font-semibold tracking-[0.14em] text-olive uppercase">{whyStatement.eyebrow}</p>
+          <h2 id="why-title" className="font-heading mt-4 text-[32px] leading-[1.1] font-bold text-brown md:text-[52px]">
             {whyStatement.heading}
           </h2>
           <p className="mx-auto mt-5 text-base leading-relaxed text-ink-muted md:text-lg">{whyStatement.sub}</p>
@@ -109,12 +109,12 @@ export default function TrustWhy() {
               data-reveal-delay={String((i % 3) * 0.08)}
               className={cn(
                 'flex flex-col rounded-[28px] border p-6 md:p-8',
-                col.sage ? 'border-transparent bg-tint-sage' : 'border-hairline bg-white shadow-card'
+                col.solid ? 'border-olive bg-olive' : 'border-hairline bg-white shadow-card'
               )}
             >
-              <DrawnIcon icon={col.icon} />
-              <h3 className="font-heading mt-5 text-[22px] leading-snug font-bold text-soil">{col.title}</h3>
-              <p className="mt-2 text-[15px] leading-relaxed text-ink-muted">{col.description}</p>
+              <DrawnIcon icon={col.icon} solid={col.solid} />
+              <h3 className={cn('font-heading mt-5 text-[22px] leading-snug font-bold', col.solid ? 'text-white' : 'text-brown')}>{col.title}</h3>
+              <p className={cn('mt-2 text-[15px] leading-relaxed', col.solid ? 'text-ivory' : 'text-ink-muted')}>{col.description}</p>
               {col.legalReview && <LegalReviewTag className="mt-4 self-start" />}
             </li>
           ))}

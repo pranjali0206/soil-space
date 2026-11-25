@@ -23,17 +23,17 @@ export default function MobileStickyCTA() {
       )}
       inert={!visible}
     >
-      <div className="es-glass flex items-center gap-3 border-t border-hairline px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+      <div className="flex items-center gap-3 border-t border-hairline bg-white px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
         <Link
           href="/sell"
-          className="flex h-12 flex-1 items-center justify-center rounded-full bg-terracotta text-sm font-semibold text-white transition-colors hover:bg-terracotta-hover"
+          className="flex h-12 flex-1 items-center justify-center rounded-full bg-burgundy text-sm font-semibold text-white transition-colors hover:bg-burgundy-deep"
         >
           Get my offer in 24 hrs
         </Link>
         <a
           href={site.whatsapp}
           aria-label="Chat on WhatsApp"
-          className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-tint-sage text-leaf-deep"
+          className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-ivory text-olive"
         >
           <MessageCircle className="h-5 w-5" aria-hidden="true" />
         </a>

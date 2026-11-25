@@ -84,7 +84,7 @@ export default function RootLayout({
         {/* WCAG 2.4.1 — first focusable element on every page */}
         <a
           href="#main"
-          className="sr-only z-[200] rounded-full bg-white px-5 py-3 text-sm font-semibold text-soil shadow-lifted focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:px-5 focus:py-3"
+          className="sr-only z-[200] rounded-full bg-white px-5 py-3 text-sm font-semibold text-brown shadow-lifted focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:px-5 focus:py-3"
         >
           Skip to content
         </a>

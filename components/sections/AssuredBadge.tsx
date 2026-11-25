@@ -67,7 +67,7 @@ export default function AssuredBadge() {
             setPinned(true)
           }
         }}
-        className="inline-flex min-h-11 items-center gap-2 rounded-full border border-leaf/30 bg-tint-sage py-2 pr-4 pl-2.5 text-sm font-semibold text-leaf-deep transition-colors duration-300 hover:border-leaf"
+        className="inline-flex min-h-11 items-center gap-2 rounded-full border border-olive bg-ivory py-2 pr-4 pl-2.5 text-sm font-semibold text-olive transition-colors duration-300 hover:border-olive"
       >
         <BadgeCheck className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
         {assured.label}
@@ -86,7 +86,7 @@ export default function AssuredBadge() {
         <ul className="mt-3 space-y-2">
           {assured.checks.map((c) => (
             <li key={c} className="flex items-start gap-2 text-sm text-ink">
-              <Check className="mt-0.5 h-4 w-4 shrink-0 text-leaf-deep" aria-hidden="true" />
+              <Check className="mt-0.5 h-4 w-4 shrink-0 text-olive" aria-hidden="true" />
               {c}
             </li>
           ))}

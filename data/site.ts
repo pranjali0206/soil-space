@@ -17,7 +17,7 @@ export interface CardRow {
   id: string
   title: string
   pill?: string
-  tint: 'peach' | 'sage' | 'butter'
+  tone: 'burgundy' | 'olive' | 'brown'
   cards: CardRowCard[]
 }
 
@@ -107,7 +107,7 @@ export const footerColumns: FooterColumn[] = [
   },
 ]
 
-/** Brief §7.13 — NRI desk (sage band) */
+/** Brief §7.13 — NRI desk (ivory band) */
 export const nriDesk = {
   eyebrow: 'NRI desk',
   heading: 'Selling from abroad? We handle it here.',
@@ -123,7 +123,7 @@ export const nriDesk = {
 }
 
 /** §5.14 — conscious commitment */
-/** Brief §7.16 — Conscious Commitment (butter band). LEGAL REVIEW: tree-per-deal and green claims need proof. */
+/** Brief §7.16 — Conscious Commitment (ivory band). LEGAL REVIEW: tree-per-deal and green claims need proof. */
 export const consciousCommitment = {
   eyebrow: 'Conscious Commitment',
   heading: 'We don’t just sell land. We honour it.',
@@ -165,7 +165,7 @@ export const finalCta = {
 }
 
 /** §5.7 — check your value band */
-/** Brief §7.8 — Check your value (sunset band) */
+/** Brief §7.8 — Check your value (solid olive panel) */
 // SAMPLE — replace before launch. TODO: REAL DATA: rates, sources and dates.
 export const checkValueBand = {
   eyebrow: 'Check your value',
@@ -225,7 +225,7 @@ export const cardRows: CardRow[] = [
     id: 'buy',
     title: 'Buy',
     pill: 'Every listing verified',
-    tint: 'sage',
+    tone: 'olive',
     cards: [
       { title: 'Homes under ₹1 Cr', image: null, icon: 'Home', href: '/buy#under-1cr' },
       { title: 'Premium homes', image: null, icon: 'Building2', href: '/buy#premium' },
@@ -237,7 +237,7 @@ export const cardRows: CardRow[] = [
   {
     id: 'sell',
     title: 'Sell',
-    tint: 'peach',
+    tone: 'burgundy',
     cards: [
       { title: 'Check value', image: null, icon: 'Calculator', href: '/sell#check-value' },
       { title: 'Fix my papers', pill: 'Popular', image: null, icon: 'FileCheck', href: '/property-check#fix-papers' },
@@ -247,7 +247,7 @@ export const cardRows: CardRow[] = [
   {
     id: 'loans',
     title: 'Loans',
-    tint: 'butter',
+    tone: 'brown',
     cards: [
       { title: 'Home loan', image: null, icon: 'Home', href: '/loans' },
       { title: 'Loan against property', image: null, icon: 'Landmark', href: '/loans#lap' },
@@ -259,7 +259,7 @@ export const cardRows: CardRow[] = [
   {
     id: 'check',
     title: 'Property check',
-    tint: 'sage',
+    tone: 'olive',
     cards: [
       { title: 'Title report', image: null, icon: 'FileSearch', href: '/property-check#title' },
       { title: 'Encumbrance check', image: null, icon: 'ShieldCheck', href: '/property-check#encumbrance' },

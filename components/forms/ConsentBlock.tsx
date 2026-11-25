@@ -12,7 +12,7 @@ interface ConsentBlockProps {
   marketing: boolean
   onMarketingChange: (v: boolean) => void
   error?: string
-  /** 'light' on white/warm surfaces, 'dark' on espresso */
+  /** 'light' on white/warm surfaces, 'dark' on solid brown */
   tone?: 'light' | 'dark'
   className?: string
 }
@@ -37,11 +37,11 @@ export default function ConsentBlock({
   const noticeId = `${id}-notice`
 
   const dark = tone === 'dark'
-  const text = dark ? 'text-espresso-muted' : 'text-ink-muted'
+  const text = dark ? 'text-ivory' : 'text-ink-muted'
   const strong = dark ? 'text-white' : 'text-ink'
   const box = cn(
-    'mt-0.5 h-5 w-5 shrink-0 cursor-pointer rounded-[5px] border-2 accent-leaf',
-    dark ? 'border-espresso-muted' : 'border-input-border'
+    'mt-0.5 h-5 w-5 shrink-0 cursor-pointer rounded-[5px] border-2 accent-olive',
+    dark ? 'border-ivory' : 'border-input-border'
   )
 
   return (
@@ -64,7 +64,7 @@ export default function ConsentBlock({
         </label>
       </div>
       {error && (
-        <p id={errorId} role="alert" className="pl-8 text-sm font-medium text-terracotta-text">
+        <p id={errorId} role="alert" className="pl-8 text-sm font-medium text-burgundy">
           {error}
         </p>
       )}
@@ -98,7 +98,7 @@ export default function ConsentBlock({
         </ul>
         <Link
           href={consentNotice.privacyHref}
-          className={cn('mt-2 inline-block font-semibold underline underline-offset-4', dark ? 'text-brass' : 'text-terracotta-text')}
+          className={cn('mt-2 inline-block font-semibold underline underline-offset-4', dark ? 'text-ivory' : 'text-burgundy')}
         >
           {consentNotice.privacyLinkLabel}
         </Link>

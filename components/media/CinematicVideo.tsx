@@ -173,7 +173,7 @@ export default function CinematicVideo({
         <button
           type="button"
           onClick={togglePause}
-          className="absolute bottom-4 right-4 z-20 inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/40 bg-black/30 text-white backdrop-blur-sm transition-colors hover:bg-black/50"
+          className="absolute bottom-4 right-4 z-20 inline-flex h-11 w-11 items-center justify-center rounded-full border border-ivory bg-brown text-white transition-colors hover:bg-burgundy"
         >
           {paused ? (
             <Play className="ml-0.5 h-4 w-4 fill-current" aria-hidden="true" />

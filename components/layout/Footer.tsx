@@ -4,9 +4,9 @@ import SampleTag from '@/components/ui/SampleTag'
 import { site, footerColumns } from '@/data/site'
 
 /**
- * Brief §7.19 — the reveal footer, one of the two dark moments: espresso with
- * brass. Menus, office addresses, phone, RERA number, social links, privacy,
- * terms, grievance contact, and a large brass Fraunces "Rooted in trust."
+ * Brief §7.19 — the reveal footer, solid dark brown with ivory:
+ * Menus, office addresses, phone, RERA number, social links, privacy,
+ * terms, grievance contact, and a large ivory Fraunces "Rooted in trust."
  * Server component — the reveal behaviour lives in FooterReveal. The wordmark
  * letters rise once it scrolls into view ([data-draw] → .es-drawn, CSS only).
  */
@@ -14,7 +14,7 @@ export default function Footer() {
   const letters = site.tagline.split('')
 
   return (
-    <footer className="bg-espresso text-espresso-muted">
+    <footer className="bg-brown text-ivory">
       <div className="mx-auto max-w-[1320px] px-4 pt-16 md:px-8 md:pt-24">
         <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:grid-cols-[1.6fr_repeat(6,1fr)]">
           {/* Contact */}
@@ -23,19 +23,19 @@ export default function Footer() {
             <ul className="mt-5 space-y-2.5 text-sm">
               <li>
                 <a href={`tel:${site.phone.replace(/\s/g, '')}`} className="inline-flex min-h-6 items-center gap-2.5 transition-colors hover:text-white">
-                  <Phone className="h-4 w-4 shrink-0 text-brass" strokeWidth={1.5} aria-hidden="true" />
+                  <Phone className="h-4 w-4 shrink-0 text-ivory" strokeWidth={1.5} aria-hidden="true" />
                   {site.phone}
                 </a>
               </li>
               <li>
                 <a href={`mailto:${site.email}`} className="inline-flex min-h-6 items-center gap-2.5 transition-colors hover:text-white">
-                  <Mail className="h-4 w-4 shrink-0 text-brass" strokeWidth={1.5} aria-hidden="true" />
+                  <Mail className="h-4 w-4 shrink-0 text-ivory" strokeWidth={1.5} aria-hidden="true" />
                   {site.email}
                 </a>
               </li>
               <li>
                 <a href={site.whatsapp} className="inline-flex min-h-6 items-center gap-2.5 transition-colors hover:text-white">
-                  <MessageCircle className="h-4 w-4 shrink-0 text-brass" strokeWidth={1.5} aria-hidden="true" />
+                  <MessageCircle className="h-4 w-4 shrink-0 text-ivory" strokeWidth={1.5} aria-hidden="true" />
                   WhatsApp
                 </a>
               </li>
@@ -43,7 +43,7 @@ export default function Footer() {
             <ul className="mt-5 space-y-2.5 text-sm">
               {site.offices.map((o, i) => (
                 <li key={i} className="flex items-start gap-2.5">
-                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brass" strokeWidth={1.5} aria-hidden="true" />
+                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-ivory" strokeWidth={1.5} aria-hidden="true" />
                   <span>
                     <span className="font-semibold text-white">{o.city}</span> · {o.address}
                   </span>
@@ -55,7 +55,7 @@ export default function Footer() {
                 <li key={s.label}>
                   <a
                     href={s.href}
-                    className="inline-flex min-h-10 items-center rounded-full border border-brass/40 px-4 text-[13px] font-semibold text-brass transition-colors hover:bg-brass/10"
+                    className="inline-flex min-h-10 items-center rounded-full border border-ivory px-4 text-[13px] font-semibold text-ivory transition-colors hover:bg-ivory hover:text-brown"
                   >
                     {s.label}
                   </a>
@@ -82,25 +82,25 @@ export default function Footer() {
         </div>
 
         {/* Registration + grievance */}
-        <div className="mt-12 flex flex-col gap-3 border-t border-white/10 pt-6 text-[13px] md:flex-row md:flex-wrap md:items-center md:gap-x-8">
+        <div className="mt-12 flex flex-col gap-3 border-t border-brown-line pt-6 text-[13px] md:flex-row md:flex-wrap md:items-center md:gap-x-8">
           <span>{site.rera}</span>
           <span className="inline-flex items-center gap-2">
-            <ShieldCheck className="h-4 w-4 text-brass" strokeWidth={1.5} aria-hidden="true" />
+            <ShieldCheck className="h-4 w-4 text-ivory" strokeWidth={1.5} aria-hidden="true" />
             {site.grievance.label}: {site.grievance.name} ·{' '}
             <a href={`mailto:${site.grievance.email}`} className="inline-flex min-h-6 items-center underline underline-offset-4 hover:text-white">
               {site.grievance.email}
             </a>
           </span>
           <span className="inline-flex items-center gap-2">
-            <SampleTag className="border-brass/40 bg-espresso text-brass" />
+            <SampleTag className="border-ivory bg-brown text-ivory" />
             {site.footerNote}
           </span>
         </div>
 
-        {/* Large brass wordmark */}
+        {/* Large ivory wordmark */}
         <p
           data-draw
-          className="es-wordmark font-heading mt-10 text-center text-[clamp(40px,11.5vw,148px)] leading-none font-bold whitespace-nowrap text-brass select-none"
+          className="es-wordmark font-heading mt-10 text-center text-[clamp(40px,11.5vw,148px)] leading-none font-bold whitespace-nowrap text-ivory select-none"
         >
           <span className="sr-only">{site.tagline}</span>
           <span aria-hidden="true">

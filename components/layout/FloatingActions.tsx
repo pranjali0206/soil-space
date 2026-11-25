@@ -14,7 +14,7 @@ const AssistantDrawer = dynamic(() => import('./AssistantDrawer'), { ssr: false 
 
 /**
  * Brief §7 — one floating help button, bottom right (≥768px; phones use the
- * sticky bar). Opens a warm-glass menu: Talk to an expert · WhatsApp · AI
+ * sticky bar). Opens a solid white menu: Talk to an expert · WhatsApp · AI
  * property assistant (the last only when SHOW_AI_ASSISTANT is true).
  * Disclosure pattern; Esc and outside click close. No framer-motion.
  */
@@ -66,16 +66,16 @@ export default function FloatingActions() {
         inert={!pastHero}
       >
         {open && (
-          <div id={menuId} role="region" aria-label="Help" className="es-glass es-mega-in w-64 rounded-[24px] p-2">
+          <div id={menuId} role="region" aria-label="Help" className="es-panel es-mega-in w-64 rounded-[24px] p-2">
             <Link href="/contact" className={item} onClick={() => setOpen(false)}>
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-tint-peach">
-                <Phone className="h-4 w-4 text-terracotta-text" strokeWidth={1.75} aria-hidden="true" />
+              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-ivory">
+                <Phone className="h-4 w-4 text-burgundy" strokeWidth={1.75} aria-hidden="true" />
               </span>
               Talk to an expert
             </Link>
             <a href={site.whatsapp} className={item} onClick={() => setOpen(false)}>
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-tint-sage">
-                <MessageCircle className="h-4 w-4 text-leaf-deep" strokeWidth={1.75} aria-hidden="true" />
+              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-ivory">
+                <MessageCircle className="h-4 w-4 text-olive" strokeWidth={1.75} aria-hidden="true" />
               </span>
               WhatsApp
             </a>
@@ -88,8 +88,8 @@ export default function FloatingActions() {
                   setAssistant(true)
                 }}
               >
-                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-tint-butter">
-                  <Sparkles className="h-4 w-4 text-soil" strokeWidth={1.75} aria-hidden="true" />
+                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-ivory">
+                  <Sparkles className="h-4 w-4 text-brown" strokeWidth={1.75} aria-hidden="true" />
                 </span>
                 AI property assistant
               </button>
@@ -103,7 +103,7 @@ export default function FloatingActions() {
           aria-expanded={open}
           aria-controls={menuId}
           onClick={() => setOpen((v) => !v)}
-          className="es-glass flex h-14 items-center gap-2 rounded-full pr-5 pl-4 text-sm font-semibold text-soil transition-colors duration-300 hover:bg-white"
+          className="es-panel flex h-14 items-center gap-2 rounded-full pr-5 pl-4 text-sm font-semibold text-brown transition-colors duration-300 hover:bg-ivory"
         >
           {open ? <X className="h-5 w-5" aria-hidden="true" /> : <LifeBuoy className="h-5 w-5" aria-hidden="true" />}
           Help

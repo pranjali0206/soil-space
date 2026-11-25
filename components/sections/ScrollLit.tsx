@@ -4,9 +4,9 @@ import { useRef } from 'react'
 import { useScrollScene } from '@/lib/gsap'
 
 /**
- * Brief §7.16 — scroll-lit text. The server renders every word lit (soil);
+ * Brief §7.16 — scroll-lit text. The server renders every word lit (brown);
  * this scene dims them and lights each one in turn as the paragraph scrolls
- * through. The dim colour is chosen for ≥3:1 on butter because the paragraph
+ * through. The dim colour is chosen for ≥3:1 on ivory because the paragraph
  * is set as large text, so it stays readable even before it lights up.
  */
 export default function ScrollLit({ targetId, dim, lit }: { targetId: string; dim: string; lit: string }) {

@@ -54,8 +54,8 @@ function CitySelect({ form, tone, className }: { form?: string; tone: 'light' | 
         className={cn(
           'h-10 cursor-pointer appearance-none rounded-full border bg-transparent py-0 pr-8 pl-4 text-sm font-semibold transition-colors duration-300',
           tone === 'dark'
-            ? 'border-white/35 text-white hover:border-white/70 [&>option]:text-ink'
-            : 'border-input-border text-ink hover:border-soil'
+            ? 'border-white text-white hover:border-ivory [&>option]:text-ink'
+            : 'border-input-border text-ink hover:border-brown'
         )}
       >
         {headerCities.map((c) => (
@@ -73,13 +73,15 @@ function CitySelect({ form, tone, className }: { form?: string; tone: 'light' | 
 }
 
 interface HeaderProps {
-  /** 'transparent' = over the dark hero at the top (home); 'solid' = always solid (inner pages) */
+  /** 'transparent' = over the hero at the top (home); 'solid' = always solid (inner pages) */
   variant?: 'transparent' | 'solid'
+  /** the hero is playing a film, so the transparent state needs white text */
+  overFilm?: boolean
 }
 
 /**
- * Brief §7.1. Transparent with white text over the hero, then a 64px frosted
- * glass bar with ink text. Hides on scroll down, returns on scroll up.
+ * Brief §7.1. Transparent over the hero (white text only over a film), then a
+ * 64px solid white bar. Hides on scroll down, returns on scroll up.
  *   ≥1400px   six menus, city + search field, Login, primary CTA
  *             (brief says 1280; the six menus + field need ~1300px of row, so
  *             the field collapses to an icon up to 1399px instead)
@@ -87,7 +89,7 @@ interface HeaderProps {
  *   <1024px   everything moves into a full-screen menu
  * No framer-motion: every transition here is CSS.
  */
-export default function Header({ variant = 'transparent' }: HeaderProps) {
+export default function Header({ variant = 'transparent', overFilm = false }: HeaderProps) {
   const { scrolled, hidden } = useScrollState()
   const [openId, setOpenId] = useState<string | null>(null)
   const [searchOpen, setSearchOpen] = useState(false)
@@ -103,7 +105,7 @@ export default function Header({ variant = 'transparent' }: HeaderProps) {
   const uid = useId()
   const searchFormId = `${uid}-search`
   const solid = variant === 'solid' || scrolled || openId !== null || searchOpen
-  const tone = solid ? 'light' : 'dark'
+  const tone = solid || !overFilm ? 'light' : 'dark'
   const openMenu = headerMenus.find((m) => m.id === openId) ?? null
 
   const clearTimers = () => {
@@ -241,7 +243,7 @@ export default function Header({ variant = 'transparent' }: HeaderProps) {
     <div
       className={cn(
         'flex h-10 items-center gap-2 rounded-full border px-4 transition-colors duration-300',
-        tone === 'dark' ? 'border-white/35 bg-white/10' : 'border-input-border bg-white'
+        tone === 'dark' ? 'border-white bg-transparent' : 'border-input-border bg-white'
       )}
     >
       <Search className="h-4 w-4 shrink-0 opacity-75" aria-hidden="true" />
@@ -254,7 +256,7 @@ export default function Header({ variant = 'transparent' }: HeaderProps) {
         placeholder={mainHeader.searchPlaceholder}
         className={cn(
           'h-full w-full min-w-0 bg-transparent text-sm outline-none',
-          tone === 'dark' ? 'text-white placeholder:text-white/80' : 'text-ink placeholder:text-ink-muted'
+          tone === 'dark' ? 'text-white placeholder:text-ivory' : 'text-ink placeholder:text-ink-muted'
         )}
       />
     </div>
@@ -276,17 +278,9 @@ export default function Header({ variant = 'transparent' }: HeaderProps) {
         <div
           className={cn(
             'relative transition-[background-color,box-shadow,color] duration-300',
-            solid ? 'es-glass border-b border-hairline text-ink' : 'text-white'
+            solid ? 'border-b border-hairline bg-white text-ink' : tone === 'dark' ? 'text-white' : 'text-ink'
           )}
         >
-          {/* Soft top shade so white text reads over any hero frame */}
-          {!solid && (
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-32 bg-gradient-to-b from-espresso/55 to-transparent"
-            />
-          )}
-
           <div
             className={cn(
               'mx-auto flex max-w-[1320px] items-center gap-3 px-4 transition-[height] duration-300 md:px-8 lg:gap-2 xl:gap-4',
@@ -294,7 +288,7 @@ export default function Header({ variant = 'transparent' }: HeaderProps) {
             )}
           >
             <Link href="/" className="flex shrink-0 items-center gap-2" aria-label={mainHeader.homeLabel}>
-              <LeafMark className={cn('h-7 w-7', solid ? 'text-leaf-deep' : 'text-white')} />
+              <LeafMark className={cn('h-7 w-7', tone === 'light' ? 'text-olive' : 'text-white')} />
               <span className="font-heading text-xl font-bold tracking-tight lg:text-[19px] xl:text-[21px]">{mainHeader.brand}</span>
             </Link>
 
@@ -317,8 +311,8 @@ export default function Header({ variant = 'transparent' }: HeaderProps) {
                         onKeyDown={(e) => onTriggerKey(e, i)}
                         className={cn(
                           'relative flex h-11 items-center gap-1 rounded-full px-1.5 text-[13px] font-semibold whitespace-nowrap transition-colors duration-300 xl:px-2 xl:text-[14px]',
-                          tone === 'dark' ? 'hover:bg-white/10' : 'hover:bg-bg-warm',
-                          isOpen && (tone === 'dark' ? 'bg-white/10' : 'bg-bg-warm text-terracotta-text')
+                          tone === 'dark' ? 'hover:bg-brown' : 'hover:bg-bg-warm',
+                          isOpen && (tone === 'dark' ? 'bg-brown' : 'bg-bg-warm text-burgundy')
                         )}
                       >
                         {m.label}
@@ -349,7 +343,7 @@ export default function Header({ variant = 'transparent' }: HeaderProps) {
                 aria-controls={`${uid}-search-panel`}
                 className={cn(
                   'flex h-10 w-10 items-center justify-center rounded-full border transition-colors duration-300 min-[1400px]:hidden',
-                  tone === 'dark' ? 'border-white/35 hover:bg-white/10' : 'border-input-border hover:bg-bg-warm'
+                  tone === 'dark' ? 'border-white hover:bg-brown' : 'border-input-border hover:bg-bg-warm'
                 )}
               >
                 <Search className="h-4 w-4" aria-hidden="true" />
@@ -359,7 +353,7 @@ export default function Header({ variant = 'transparent' }: HeaderProps) {
                 href={mainHeader.login.href}
                 className={cn(
                   'flex h-10 items-center rounded-full px-2 text-sm font-semibold transition-colors duration-300 xl:px-3',
-                  tone === 'dark' ? 'hover:bg-white/10' : 'hover:bg-bg-warm'
+                  tone === 'dark' ? 'hover:bg-brown' : 'hover:bg-bg-warm'
                 )}
               >
                 {mainHeader.login.label}
@@ -367,7 +361,7 @@ export default function Header({ variant = 'transparent' }: HeaderProps) {
               <Link
                 href={mainHeader.primaryCta.href}
                 data-magnetic
-                className="es-liquid-edge relative inline-flex h-10 items-center rounded-full bg-terracotta px-5 text-sm font-semibold whitespace-nowrap text-white shadow-soft transition-colors duration-300 hover:bg-terracotta-hover"
+                className="relative inline-flex h-10 items-center rounded-full bg-burgundy px-5 text-sm font-semibold whitespace-nowrap text-white transition-colors duration-300 hover:bg-burgundy-deep"
               >
                 {mainHeader.primaryCta.label}
               </Link>
@@ -381,7 +375,7 @@ export default function Header({ variant = 'transparent' }: HeaderProps) {
               aria-expanded={mobileOpen}
               className={cn(
                 'flex h-11 w-11 items-center justify-center rounded-full transition-colors lg:hidden',
-                tone === 'dark' ? 'hover:bg-white/10' : 'hover:bg-bg-warm'
+                tone === 'dark' ? 'hover:bg-brown' : 'hover:bg-bg-warm'
               )}
             >
               <Menu className="h-6 w-6" aria-hidden="true" />
@@ -420,12 +414,12 @@ export default function Header({ variant = 'transparent' }: HeaderProps) {
         ref={dialogRef}
         aria-label={mainHeader.menuTitle}
         data-lenis-prevent
-        className="es-sheet m-0 h-dvh max-h-none w-full max-w-none bg-white p-0 text-ink backdrop:bg-espresso/40 lg:hidden"
+        className="es-sheet m-0 h-dvh max-h-none w-full max-w-none bg-white p-0 text-ink backdrop:bg-brown lg:hidden"
       >
         <div className="flex h-full flex-col">
           <div className="flex h-[72px] shrink-0 items-center justify-between border-b border-hairline px-4">
             <Link href="/" onClick={closeMobile} className="flex items-center gap-2" aria-label={mainHeader.homeLabel}>
-              <LeafMark className="h-7 w-7 text-leaf-deep" />
+              <LeafMark className="h-7 w-7 text-olive" />
               <span className="font-heading text-xl font-bold tracking-tight">{mainHeader.brand}</span>
             </Link>
             <button
@@ -489,14 +483,14 @@ export default function Header({ variant = 'transparent' }: HeaderProps) {
               <Link
                 href={mainHeader.primaryCta.href}
                 onClick={closeMobile}
-                className="inline-flex min-h-12 items-center justify-center rounded-full bg-terracotta px-6 font-semibold text-white transition-colors hover:bg-terracotta-hover"
+                className="inline-flex min-h-12 items-center justify-center rounded-full bg-burgundy px-6 font-semibold text-white transition-colors hover:bg-burgundy-deep"
               >
                 {mainHeader.primaryCta.label}
               </Link>
               <Link
                 href={mainHeader.login.href}
                 onClick={closeMobile}
-                className="inline-flex min-h-12 items-center justify-center rounded-full border-2 border-soil px-6 font-semibold text-soil"
+                className="inline-flex min-h-12 items-center justify-center rounded-full border-2 border-brown px-6 font-semibold text-brown"
               >
                 {mainHeader.login.label}
               </Link>

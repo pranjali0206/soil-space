@@ -3,7 +3,7 @@
 import { useEffect } from 'react'
 
 /**
- * Brief §8 — 3D tilt on cards (max 6°) with a moving specular highlight.
+ * Brief §8 — 3D tilt on cards (max 6°).
  * One delegated listener per section: any [data-tilt] inside `rootId` tilts
  * toward the pointer by writing CSS variables; CSS does the rest. Runs only
  * for fine pointers with hover and when motion is allowed.
@@ -30,8 +30,6 @@ export default function TiltCards({ rootId, max = 6 }: { rootId: string; max?: n
         const y = (e.clientY - r.top) / r.height
         card.style.setProperty('--ry', `${((x - 0.5) * 2 * max).toFixed(2)}deg`)
         card.style.setProperty('--rx', `${((0.5 - y) * 2 * max).toFixed(2)}deg`)
-        card.style.setProperty('--mx', `${(x * 100).toFixed(1)}%`)
-        card.style.setProperty('--my', `${(y * 100).toFixed(1)}%`)
       })
     }
     const reset = (card: HTMLElement) => {

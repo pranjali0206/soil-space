@@ -11,14 +11,14 @@ import { getCityInsights, insightCities, insightsSection } from '@/data/insights
 export default function Insights() {
   const data = Object.fromEntries(insightCities.map((c) => [c, getCityInsights(c)]))
   return (
-    <section id="insights" aria-labelledby="insights-title" className="bg-bg-warm py-[72px] md:py-32">
+    <section id="insights" aria-labelledby="insights-title" className="es-ivory-band py-[72px] md:py-32">
       <div className="mx-auto max-w-[1320px] px-4 md:px-8">
         <div className="max-w-2xl" data-reveal>
           <div className="flex flex-wrap items-center gap-3">
-            <p className="text-[12px] font-semibold tracking-[0.14em] text-leaf-deep uppercase">{insightsSection.eyebrow}</p>
+            <p className="text-[12px] font-semibold tracking-[0.14em] text-olive uppercase">{insightsSection.eyebrow}</p>
             <SampleTag label={insightsSection.sampleLabel} />
           </div>
-          <h2 id="insights-title" className="font-heading mt-4 text-[32px] leading-[1.08] font-bold text-soil md:text-[52px]">
+          <h2 id="insights-title" className="font-heading mt-4 text-[32px] leading-[1.08] font-bold text-brown md:text-[52px]">
             {insightsSection.title}
           </h2>
           <p className="mt-4 text-base text-ink-muted md:text-lg">{insightsSection.paragraph}</p>

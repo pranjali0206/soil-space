@@ -85,7 +85,7 @@ function SliderField({ label, value, min, max, step, onChange, kind }: FieldProp
             onChange={(e) => setDraft(e.target.value)}
             onBlur={commit}
             onKeyDown={(e) => e.key === 'Enter' && commit()}
-            className="h-9 w-[124px] rounded-lg border border-input-border bg-bg-warm px-2.5 text-right text-sm font-semibold text-ink tabular-nums focus:border-leaf focus:bg-white"
+            className="h-9 w-[124px] rounded-lg border border-input-border bg-bg-warm px-2.5 text-right text-sm font-semibold text-ink tabular-nums focus:border-olive focus:bg-white"
           />
           {kind !== 'money' && <span className="w-7 text-sm text-ink-muted">{kind === 'percent' ? '%' : 'yrs'}</span>}
         </div>
@@ -99,7 +99,7 @@ function SliderField({ label, value, min, max, step, onChange, kind }: FieldProp
         value={value}
         aria-valuetext={display}
         onChange={(e) => onChange(Number(e.target.value))}
-        className="h-6 w-full cursor-pointer accent-leaf"
+        className="h-6 w-full cursor-pointer accent-olive"
       />
       <div className="mt-1 flex justify-between text-xs text-ink-muted tabular-nums">
         <span>{kind === 'money' ? short(min) : `${min}${kind === 'percent' ? '%' : ''}`}</span>
@@ -113,7 +113,7 @@ function Stat({ label, value, big }: { label: string; value: number; big?: boole
   return (
     <div>
       <p className="text-[13px] text-ink-muted">{label}</p>
-      <p className={cn('font-bold text-soil', big ? 'font-heading text-[30px] md:text-[36px]' : 'text-lg')}>
+      <p className={cn('font-bold text-brown', big ? 'font-heading text-[30px] md:text-[36px]' : 'text-lg')}>
         <Tween value={value} />
       </p>
     </div>
@@ -143,10 +143,10 @@ function RatesUsed({ list }: { list: Rate[] }) {
   )
 }
 
-/* ---------- EMI donut — two series, validated pair (leaf + sunset), 2px gap, direct labels ---------- */
+/* ---------- EMI donut — two series, validated pair (olive + burgundy), 2px gap, direct labels ---------- */
 
-const PRINCIPAL = '#2F7D4F'
-const INTEREST = '#E2733A'
+const PRINCIPAL = '#5D6C20'
+const INTEREST = '#7A1B2E'
 
 function Donut({ principal, interest }: { principal: number; interest: number }) {
   const total = principal + interest || 1
@@ -317,11 +317,11 @@ export default function CalculatorSuite() {
   }
 
   return (
-    <section id="calculators" aria-labelledby="calculators-title" className="bg-bg-warm py-[72px] md:py-32">
+    <section id="calculators" aria-labelledby="calculators-title" className="es-ivory-band py-[72px] md:py-32">
       <div className="mx-auto max-w-[1320px] px-4 md:px-8">
         <div className="max-w-2xl" data-reveal>
-          <p className="text-[12px] font-semibold tracking-[0.14em] text-leaf-deep uppercase">{copy.eyebrow}</p>
-          <h2 id="calculators-title" className="font-heading mt-4 text-[32px] leading-[1.08] font-bold text-soil md:text-[52px]">
+          <p className="text-[12px] font-semibold tracking-[0.14em] text-olive uppercase">{copy.eyebrow}</p>
+          <h2 id="calculators-title" className="font-heading mt-4 text-[32px] leading-[1.08] font-bold text-brown md:text-[52px]">
             {copy.heading}
           </h2>
           <p className="mt-4 text-base text-ink-muted md:text-lg">{copy.sub}</p>
@@ -350,7 +350,7 @@ export default function CalculatorSuite() {
                 onKeyDown={(e) => onKey(e, i)}
                 className={cn(
                   'min-h-11 shrink-0 rounded-full px-4 text-sm font-semibold whitespace-nowrap transition-colors duration-300 md:flex-1',
-                  active === i ? 'bg-terracotta text-white shadow-soft' : 'text-ink-muted hover:text-ink'
+                  active === i ? 'bg-burgundy text-white' : 'text-ink-muted hover:text-ink'
                 )}
               >
                 {tab}
@@ -369,7 +369,7 @@ export default function CalculatorSuite() {
             <p className="text-[12px] font-semibold tracking-[0.14em] text-ink-muted uppercase">{copy.partnerBanksLabel}</p>
             <SampleTag />
           </div>
-          <div className="overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
+          <div className="overflow-hidden">
             <ul className="es-marquee flex w-max gap-4" aria-label="Partner banks (sample placeholders)">
               {[...copy.partnerBanks, ...copy.partnerBanks].map((b, i) => (
                 <li

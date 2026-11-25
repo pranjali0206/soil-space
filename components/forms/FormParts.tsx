@@ -8,7 +8,7 @@ import { cn } from '@/lib/utils'
  * so the edge of every control is visible. 44px minimum height for touch.
  */
 const control =
-  'w-full min-h-11 rounded-xl border border-input-border bg-bg-warm px-4 text-[15px] text-ink placeholder:text-ink-muted transition-colors focus:border-leaf focus:bg-white aria-invalid:border-terracotta-text'
+  'w-full min-h-11 rounded-xl border border-input-border bg-bg-warm px-4 text-[15px] text-ink placeholder:text-ink-muted transition-colors focus:border-olive focus:bg-white aria-invalid:border-burgundy'
 
 interface FieldShellProps {
   label: string
@@ -36,7 +36,7 @@ function FieldShell({ label, error, hint, children, className }: FieldShellProps
         </p>
       )}
       {error && (
-        <p id={errorId} role="alert" className="text-xs font-medium text-terracotta-text">
+        <p id={errorId} role="alert" className="text-xs font-medium text-burgundy">
           {error}
         </p>
       )}

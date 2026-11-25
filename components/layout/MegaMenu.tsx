@@ -68,10 +68,10 @@ const ICONS: Record<string, LucideIcon> = {
   Warehouse,
 }
 
-const TINT = {
-  peach: 'bg-tint-peach',
-  sage: 'bg-tint-sage',
-  butter: 'bg-tint-butter',
+const TONE = {
+  burgundy: 'bg-burgundy',
+  olive: 'bg-olive',
+  brown: 'bg-brown',
 } as const
 
 interface MegaMenuProps {
@@ -123,12 +123,12 @@ const MegaMenu = forwardRef<HTMLDivElement, MegaMenuProps>(function MegaMenu(
                           className="group flex items-start gap-3 rounded-2xl px-3 py-2.5 transition-colors duration-300 hover:bg-bg-warm focus-visible:bg-bg-warm"
                         >
                           {Icon && (
-                            <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-tint-sage transition-colors duration-300 group-hover:bg-tint-peach">
-                              <Icon className="h-4 w-4 text-leaf-deep" strokeWidth={1.5} aria-hidden="true" />
+                            <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-ivory">
+                              <Icon className="h-4 w-4 text-olive" strokeWidth={1.5} aria-hidden="true" />
                             </span>
                           )}
                           <span className="flex flex-col">
-                            <span className="text-[15px] font-semibold text-ink transition-colors duration-300 group-hover:text-terracotta-text">
+                            <span className="text-[15px] font-semibold text-ink transition-colors duration-300 group-hover:text-burgundy">
                               {link.label}
                             </span>
                             {link.hint && <span className="text-[13px] leading-snug text-ink-muted">{link.hint}</span>}
@@ -146,22 +146,21 @@ const MegaMenu = forwardRef<HTMLDivElement, MegaMenuProps>(function MegaMenu(
           <div
             className={cn(
               'relative isolate flex w-[300px] shrink-0 flex-col overflow-hidden rounded-[24px] p-6',
-              TINT[menu.feature.tint]
+              TONE[menu.feature.tone]
             )}
           >
-            <div className="es-glow opacity-70" aria-hidden="true" />
-            <p className="relative text-[12px] font-semibold tracking-[0.14em] text-soil uppercase">
+            <p className="relative text-[12px] font-semibold tracking-[0.14em] text-ivory uppercase">
               {menu.feature.eyebrow}
             </p>
-            <p className="font-heading relative mt-3 text-[22px] leading-[1.15] font-bold text-soil">
+            <p className="font-heading relative mt-3 text-[22px] leading-[1.15] font-bold text-white">
               {menu.feature.title}
             </p>
-            <p className="relative mt-2 text-sm leading-relaxed text-ink-muted">{menu.feature.description}</p>
+            <p className="relative mt-2 text-sm leading-relaxed text-ivory">{menu.feature.description}</p>
             <Link
               href={menu.feature.href}
               onClick={onNavigate}
               data-mega-link
-              className="group relative mt-auto inline-flex items-center gap-1.5 pt-6 text-sm font-semibold text-terracotta-text"
+              className="group relative mt-auto inline-flex items-center gap-1.5 pt-6 text-sm font-semibold text-white focus-visible:outline-white"
             >
               {menu.feature.cta}
               <ArrowRight

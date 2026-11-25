@@ -64,7 +64,7 @@ export default function AssistantDrawer({ onClose }: { onClose: () => void }) {
 
   return (
     <>
-      <button type="button" aria-label="Close assistant" className="fixed inset-0 z-[70] bg-espresso/30" onClick={onClose} />
+      <button type="button" aria-label="Close assistant" className="fixed inset-0 z-[70] bg-scrim" onClick={onClose} />
       <div
         role="dialog"
         aria-modal="true"
@@ -73,7 +73,7 @@ export default function AssistantDrawer({ onClose }: { onClose: () => void }) {
       >
         <div className="flex items-center justify-between border-b border-hairline px-5 py-4">
           <div>
-            <p className="font-heading text-lg font-bold text-soil">Ask {site.brand}</p>
+            <p className="font-heading text-lg font-bold text-brown">Ask {site.brand}</p>
             <p className="text-[12px] text-ink-muted">{LABEL}</p>
           </div>
           <button
@@ -96,7 +96,7 @@ export default function AssistantDrawer({ onClose }: { onClose: () => void }) {
                     key={chip.label}
                     type="button"
                     onClick={() => ask(chip.label, faqs[chip.faqIndex].answer)}
-                    className="rounded-full border border-leaf/30 bg-tint-sage px-4 py-2 text-[13px] font-medium text-leaf-deep transition-colors hover:border-leaf"
+                    className="rounded-full border border-olive bg-ivory px-4 py-2 text-[13px] font-medium text-olive transition-colors hover:border-olive"
                   >
                     {chip.label}
                   </button>
@@ -109,13 +109,13 @@ export default function AssistantDrawer({ onClose }: { onClose: () => void }) {
               key={i}
               className={
                 m.role === 'user'
-                  ? 'ml-8 rounded-2xl rounded-br-md bg-leaf-deep px-4 py-2.5 text-sm text-white'
+                  ? 'ml-8 rounded-2xl rounded-br-md bg-olive px-4 py-2.5 text-sm text-white'
                   : 'mr-8 rounded-2xl rounded-bl-md bg-bg-warm px-4 py-2.5 text-sm text-ink'
               }
             >
               {m.text}
               {m.role === 'assistant' && m.text === FALLBACK_REPLY && (
-                <Link href="/contact" className="mt-1.5 block text-[13px] font-semibold text-terracotta-text hover:underline">
+                <Link href="/contact" className="mt-1.5 block text-[13px] font-semibold text-burgundy hover:underline">
                   Talk to an expert →
                 </Link>
               )}
@@ -140,12 +140,12 @@ export default function AssistantDrawer({ onClose }: { onClose: () => void }) {
             onChange={(e) => setInput(e.target.value)}
             placeholder="Type a question…"
             aria-label="Ask the assistant"
-            className="h-11 flex-1 rounded-full border border-input-border bg-white px-4 text-sm text-ink outline-none placeholder:text-ink-muted focus:border-leaf"
+            className="h-11 flex-1 rounded-full border border-input-border bg-white px-4 text-sm text-ink outline-none placeholder:text-ink-muted focus:border-olive"
           />
           <button
             type="submit"
             aria-label="Send"
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-terracotta text-white transition-colors hover:bg-terracotta-hover"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-burgundy text-white transition-colors hover:bg-burgundy-deep"
           >
             <Send className="h-4 w-4" aria-hidden="true" />
           </button>

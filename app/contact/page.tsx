@@ -26,11 +26,11 @@ export default function ContactPage() {
         {contacts.map(({ icon: Icon, label, value, href }) => {
           const inner = (
             <>
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-green-50 text-green-700">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-olive text-white">
                 <Icon className="h-5 w-5" aria-hidden="true" />
               </span>
               <span className="min-w-0">
-                <span className="block text-xs font-medium uppercase tracking-wide text-muted">
+                <span className="block text-xs font-medium uppercase tracking-wide text-ink-muted">
                   {label}
                 </span>
                 <span className="block truncate text-sm font-semibold text-ink">{value}</span>
@@ -38,9 +38,9 @@ export default function ContactPage() {
             </>
           )
           const cardClass =
-            'flex items-center gap-4 rounded-[20px] bg-white p-5 shadow-[0_4px_20px_rgba(59,38,24,0.06)] ring-1 ring-soil-200'
+            'flex items-center gap-4 rounded-[20px] bg-white p-5 ring-1 ring-hairline'
           return href ? (
-            <a key={label} href={href} className={`${cardClass} transition-shadow hover:shadow-[0_12px_32px_rgba(59,38,24,0.1)]`}>
+            <a key={label} href={href} className={`${cardClass} transition-colors hover:bg-bg-warm`}>
               {inner}
             </a>
           ) : (

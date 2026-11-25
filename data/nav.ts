@@ -13,8 +13,8 @@ export interface MegaMenuFeature {
   description: string
   cta: string
   href: string
-  /** which EARTH BRIGHT tint the featured card sits on */
-  tint: 'peach' | 'sage' | 'butter'
+  /** which solid colour the featured card is */
+  tone: 'burgundy' | 'olive' | 'brown'
   /** featured image — null until real photography exists (brief §9.5: no AI as real listings) */
   image: string | null
 }
@@ -89,7 +89,7 @@ export const headerMenus: HeaderMenu[] = [
       description: 'Token money the same day. Registration and full payout in 3–15 days.',
       cta: 'Get my offer',
       href: '/sell',
-      tint: 'peach',
+      tone: 'burgundy',
       image: null,
     },
   },
@@ -114,7 +114,7 @@ export const headerMenus: HeaderMenu[] = [
       description: 'Browse homes our legal team has already looked through.',
       cta: 'Explore homes',
       href: '/buy',
-      tint: 'sage',
+      tone: 'olive',
       image: null,
     },
   },
@@ -147,7 +147,7 @@ export const headerMenus: HeaderMenu[] = [
       description: 'Sell anything you bought through us with the same 24-hour process.',
       cta: 'See how it works',
       href: '/invest',
-      tint: 'butter',
+      tone: 'brown',
       image: null,
     },
   },
@@ -173,7 +173,7 @@ export const headerMenus: HeaderMenu[] = [
       description: 'Shops to full buildings, with titles checked before listing.',
       cta: 'Explore commercial',
       href: '/commercial',
-      tint: 'peach',
+      tone: 'burgundy',
       image: null,
     },
   },
@@ -207,7 +207,7 @@ export const headerMenus: HeaderMenu[] = [
       description: 'Documents, bank NOC, registration and mutation — handled by one team.',
       cta: 'Talk to an expert',
       href: '/contact',
-      tint: 'sage',
+      tone: 'olive',
       image: null,
     },
   },
@@ -231,7 +231,7 @@ export const headerMenus: HeaderMenu[] = [
       description: 'Registered deals, circle rates and growth drivers for your city.',
       cta: 'See insights',
       href: '/insights',
-      tint: 'butter',
+      tone: 'brown',
       image: null,
     },
   },

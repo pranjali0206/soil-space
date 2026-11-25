@@ -2,9 +2,9 @@ import { stories, storiesSectionTitle } from '@/data/stories'
 import { SHOW_REVIEWS } from '@/lib/flags'
 
 const tierStyles: Record<string, string> = {
-  Silver: 'border border-hairline bg-white text-soil',
-  Gold: 'bg-tint-sage text-leaf-deep',
-  Platinum: 'bg-espresso text-brass',
+  Silver: 'border border-hairline bg-white text-brown',
+  Gold: 'bg-ivory text-olive',
+  Platinum: 'bg-brown text-ivory',
 }
 
 /**
@@ -20,7 +20,7 @@ export default function Stories() {
         <h2
           id="stories-heading"
           data-reveal
-          className="font-heading mb-12 text-center text-[32px] leading-[1.08] font-bold text-soil md:text-[52px]"
+          className="font-heading mb-12 text-center text-[32px] leading-[1.08] font-bold text-brown md:text-[52px]"
         >
           {storiesSectionTitle}
         </h2>
@@ -37,7 +37,7 @@ export default function Stories() {
                   &ldquo;{story.quote}&rdquo;
                 </blockquote>
                 <figcaption className="flex items-center gap-3">
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-leaf-deep text-sm font-bold text-white">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-olive text-sm font-bold text-white">
                     {story.initials}
                   </span>
                   <span className="min-w-0">
