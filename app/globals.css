@@ -338,6 +338,28 @@ dialog.es-sheet[open] {
   }
 }
 
+/* §7.5 auto-advancing step list — the active step's timer bar fills left→right. */
+@keyframes es-step-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* §7.5 media crossfade between steps */
+@keyframes es-media-in {
+  from {
+    opacity: 0;
+    transform: scale(1.03);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
 /* ---------------------------------------------------------------------------
    §7.0 Intro moment — non-blocking. html[data-intro="1"] is set by an inline
    script in <head> on the first visit per session (never under reduced motion).

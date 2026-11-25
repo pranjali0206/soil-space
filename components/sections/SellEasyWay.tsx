@@ -1,272 +1,216 @@
-import { Calculator, Camera, Check, FileText, Lock, ShieldCheck, Stamp, Wallet, type LucideIcon } from 'lucide-react'
+'use client'
+
+import { useEffect, useRef, useState } from 'react'
+import { Calculator, Camera, FileText, Play, ShieldCheck, Stamp, Wallet, type LucideIcon } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import TextRollButton from '@/components/motion/TextRollButton'
-import StepSync from './StepSync'
-import {
-  sellSteps,
-  sellSectionEyebrow,
-  sellSectionTitle,
-  sellSectionIntro,
-  sellStepsCta,
-  type SellStep,
-} from '@/data/steps'
+import SampleTag from '@/components/ui/SampleTag'
+import { sellSteps, sellSectionEyebrow, sellSectionTitle, sellSectionIntro, sellStepsCta } from '@/data/steps'
+import { sellStepMedia, stepAdvanceMs } from '@/data/sellFlow'
 
-const stepIcons: Record<string, LucideIcon> = { Calculator, Camera, ShieldCheck, FileText, Wallet, Stamp }
 const ROOT_ID = 'sell-easy'
+const stepIcons: Record<string, LucideIcon> = { Calculator, Camera, ShieldCheck, FileText, Wallet, Stamp }
+const N = sellSteps.length
 
-/* ---------- phone screens: real React UI, not images (brief §7.5) ---------- */
+/* ---------- left media panel: one slide per step, crossfaded ---------- */
 
-function ScreenEstimate() {
+function MediaSlide({ index, active }: { index: number; active: boolean }) {
+  const step = sellSteps[index]
+  const media = sellStepMedia[index]
+  const Icon = stepIcons[step.icon] ?? Calculator
+
   return (
-    <div className="es-stagger flex h-full flex-col gap-3 p-4">
-      <div className="h-2 w-16 rounded-full bg-hairline" />
-      <div className="rounded-2xl bg-ivory p-4">
-        <p className="text-[10px] font-semibold tracking-wide text-ink-muted uppercase">Your estimate</p>
-        <p className="mt-1 text-lg font-bold text-brown tabular-nums">₹XX L – ₹XX L</p>
-        <span className="mt-2 inline-block rounded-full bg-olive px-2.5 py-0.5 text-[10px] font-semibold text-white">
-          Silver tier
-        </span>
-      </div>
-      <div className="h-2 w-24 rounded-full bg-hairline" />
-      <div className="h-2 w-20 rounded-full bg-hairline" />
+    <div
+      aria-hidden={!active}
+      className={cn(
+        'absolute inset-0 transition-opacity duration-500 motion-reduce:transition-none',
+        active ? 'z-10 opacity-100' : 'pointer-events-none opacity-0'
+      )}
+    >
+      {media.video ? (
+        // A real clip plays once uploaded (see data/sellFlow.ts).
+        <video className="h-full w-full object-cover" src={media.video} poster={media.poster ?? undefined} muted loop playsInline autoPlay={active} aria-hidden="true" />
+      ) : media.poster ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={media.poster} alt="" className="h-full w-full object-cover" />
+      ) : (
+        <div className="flex h-full w-full flex-col items-center justify-center gap-3 bg-ivory text-center">
+          <span className="flex h-16 w-16 items-center justify-center rounded-full bg-olive text-white">
+            <Icon className="h-7 w-7" strokeWidth={1.5} aria-hidden="true" />
+          </span>
+          <p className="font-heading max-w-[22ch] px-6 text-xl leading-snug font-bold text-brown">{step.title}</p>
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-[11px] font-semibold text-ink-muted">
+            <Play className="h-3 w-3 fill-current" aria-hidden="true" /> Video placeholder
+          </span>
+        </div>
+      )}
     </div>
   )
-}
-
-function ScreenPhotoTour() {
-  const corners = [
-    'top-0 left-0 border-t-2 border-l-2',
-    'top-0 right-0 border-t-2 border-r-2',
-    'bottom-0 left-0 border-b-2 border-l-2',
-    'bottom-0 right-0 border-b-2 border-r-2',
-  ]
-  return (
-    <div className="relative flex h-full flex-col justify-between bg-brown p-4">
-      <div className="relative mx-auto mt-2 h-[55%] w-[88%]">
-        {corners.map((pos) => (
-          <span key={pos} className={cn('absolute h-5 w-5 rounded-sm border-white', pos)} />
-        ))}
-      </div>
-      <div className="flex flex-col items-center gap-2 pb-1">
-        <p className="text-[10px] font-medium text-ivory">Living room · 2/8</p>
-        <span className="h-9 w-9 rounded-full border-2 border-white bg-burgundy" />
-      </div>
-    </div>
-  )
-}
-
-function ScreenChecklist() {
-  const rows = ['Sale deed', 'Tax receipts', 'Encumbrance', 'ID proof']
-  return (
-    <div className="flex h-full flex-col gap-2.5 p-4">
-      <p className="text-[10px] font-semibold tracking-wide text-ink-muted uppercase">Legal check</p>
-      <div className="es-stagger flex flex-col gap-2.5">
-        {rows.map((label) => (
-          <div key={label} className="flex items-center gap-2 rounded-xl bg-bg-warm px-3 py-2">
-            <span className="flex h-4 w-4 items-center justify-center rounded-full bg-olive text-white">
-              <Check className="h-2.5 w-2.5" strokeWidth={3} aria-hidden="true" />
-            </span>
-            <span className="text-[11px] font-medium text-ink">{label}</span>
-          </div>
-        ))}
-      </div>
-    </div>
-  )
-}
-
-function ScreenOffer() {
-  return (
-    <div className="es-stagger flex h-full flex-col items-center justify-center gap-3 p-4 text-center">
-      <p className="text-[10px] font-semibold tracking-wide text-ink-muted uppercase">Final offer</p>
-      <p className="text-2xl font-bold text-brown tabular-nums">₹XX,XX,XXX</p>
-      <span className="inline-flex items-center gap-1 rounded-full bg-ivory px-3 py-1 text-[10px] font-semibold text-olive">
-        <Lock className="h-3 w-3" aria-hidden="true" /> Price locked
-      </span>
-    </div>
-  )
-}
-
-function ScreenToken() {
-  return (
-    <div className="es-stagger flex h-full flex-col items-center justify-center gap-3 p-4 text-center">
-      <span className="flex h-12 w-12 items-center justify-center rounded-full bg-olive text-white">
-        <Check className="h-6 w-6" strokeWidth={3} aria-hidden="true" />
-      </span>
-      <p className="text-sm font-bold text-brown">Token received</p>
-      <p className="text-xs font-semibold text-ink-muted tabular-nums">₹X,XX,XXX in escrow</p>
-    </div>
-  )
-}
-
-function ScreenTimeline() {
-  const stops = ['Agreement', 'Registration day', 'Full payout']
-  return (
-    <div className="flex h-full flex-col justify-center gap-4 p-5">
-      <p className="text-[10px] font-semibold tracking-wide text-ink-muted uppercase">What happens next</p>
-      <div className="es-stagger relative flex flex-col gap-5 pl-1">
-        {stops.map((label, i) => (
-          <div key={label} className="relative flex items-center gap-3">
-            <span
-              className={cn(
-                'relative z-10 h-3.5 w-3.5 rounded-full border-2',
-                i === 1 ? 'border-olive bg-olive' : 'border-hairline bg-white'
-              )}
-            />
-            <span className={cn('text-[11px]', i === 1 ? 'font-bold text-brown' : 'font-medium text-ink-muted')}>
-              {label}
-            </span>
-          </div>
-        ))}
-      </div>
-    </div>
-  )
-}
-
-const SCREENS: Record<SellStep['screen'], () => React.ReactElement> = {
-  estimate: ScreenEstimate,
-  'photo-tour': ScreenPhotoTour,
-  'legal-checklist': ScreenChecklist,
-  offer: ScreenOffer,
-  'token-success': ScreenToken,
-  'registration-timeline': ScreenTimeline,
 }
 
 /**
- * Brief §7.5 — "Sell the easy way". Server component.
- * Desktop: six steps scroll on the left past a sticky phone on the right whose
- * screen cross-fades to match; an olive progress line fills as you go.
- * Mobile: a swipeable snap stepper, nothing pinned.
+ * §7.5 — "Sell your property the easy way". One screen.
+ * Client island: the active step auto-advances (its timer bar fills), the media
+ * panel swaps to match, and any step is clickable. SSR renders step 1 active, so
+ * the section is complete and readable without JavaScript. Hovering/focusing the
+ * section pauses the timer; reduced motion disables auto-advance entirely.
  */
 export default function SellEasyWay() {
-  const last = sellSteps.length - 1
+  const [active, setActive] = useState(0)
+  const pausedRef = useRef(false)
+  const reducedRef = useRef(false)
+  const barRef = useRef<HTMLSpanElement | null>(null)
+  const resetRef = useRef<() => void>(() => {})
+
+  useEffect(() => {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)')
+    reducedRef.current = reduce.matches
+    if (reduce.matches) {
+      if (barRef.current) barRef.current.style.transform = 'scaleX(1)'
+      return
+    }
+
+    let raf = 0
+    let last = performance.now()
+    let elapsed = 0
+
+    resetRef.current = () => {
+      elapsed = 0
+      last = performance.now()
+      if (barRef.current) barRef.current.style.transform = 'scaleX(0)'
+    }
+
+    const tick = (now: number) => {
+      const dt = now - last
+      last = now
+      if (!pausedRef.current) {
+        elapsed += dt
+        const p = Math.min(elapsed / stepAdvanceMs, 1)
+        if (barRef.current) barRef.current.style.transform = `scaleX(${p})`
+        if (p >= 1) {
+          elapsed = 0
+          setActive((i) => (i + 1) % N)
+        }
+      }
+      raf = requestAnimationFrame(tick)
+    }
+    raf = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(raf)
+  }, [])
+
+  const go = (i: number) => {
+    setActive(i)
+    resetRef.current()
+    // reduced motion: no timer runs, so just show the chosen step's bar full
+    if (reducedRef.current) requestAnimationFrame(() => barRef.current && (barRef.current.style.transform = 'scaleX(1)'))
+  }
 
   return (
-    <section id={ROOT_ID} aria-labelledby={`${ROOT_ID}-title`} className="es-ivory-band py-[72px] md:py-32">
-      <div className="mx-auto max-w-[1320px] px-4 md:px-8">
-        <div className="max-w-2xl" data-reveal>
-          <p className="text-[12px] font-semibold tracking-[0.14em] text-olive uppercase">{sellSectionEyebrow}</p>
-          <h2
-            id={`${ROOT_ID}-title`}
-            className="font-heading mt-4 text-[34px] leading-[1.06] font-bold text-brown md:text-[56px]"
-          >
-            {sellSectionTitle}
-          </h2>
-          <p className="mt-4 text-base leading-relaxed text-ink-muted md:text-lg">{sellSectionIntro}</p>
-        </div>
+    <section
+      id={ROOT_ID}
+      aria-labelledby={`${ROOT_ID}-title`}
+      className="es-ivory-band flex min-h-screen items-center overflow-x-clip py-12 md:py-14"
+      onMouseEnter={() => (pausedRef.current = true)}
+      onMouseLeave={() => (pausedRef.current = false)}
+      onFocusCapture={() => (pausedRef.current = true)}
+      onBlurCapture={() => (pausedRef.current = false)}
+    >
+      <div className="mx-auto w-full max-w-[1320px] px-4 md:px-8">
+        <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1fr)] lg:gap-16">
+          {/* ---------------- LEFT: changing media ---------------- */}
+          <div className="relative order-2 lg:order-1" data-reveal>
+            <div className="relative mx-auto aspect-[4/5] w-full max-w-[460px] overflow-hidden rounded-[28px] bg-ivory shadow-lifted">
+              {sellSteps.map((step, i) => (
+                <MediaSlide key={step.id} index={i} active={i === active} />
+              ))}
 
-        <div className="mt-10 md:mt-6 md:grid md:grid-cols-[minmax(0,1fr)_minmax(0,480px)] md:gap-16">
-          {/* Phone — first on mobile, sticky on the right from 768px */}
-          <div className="md:order-2">
-            <div className="md:sticky md:top-[max(96px,calc(50vh-300px))]">
-              <div className="relative isolate mx-auto flex h-[370px] items-center justify-center overflow-hidden rounded-[32px] bg-olive md:h-[600px]">
-                <div className="relative w-[176px] rotate-[-3deg] md:w-[260px]" aria-hidden="true">
-                  <div className="rounded-[36px] bg-brown p-2.5">
-                    <div className="relative aspect-[9/18.5] overflow-hidden rounded-[28px] bg-white">
-                      <span className="absolute top-2 left-1/2 z-10 h-4 w-20 -translate-x-1/2 rounded-full bg-brown" />
-                      <div className="absolute inset-0 pt-7">
-                        {sellSteps.map((step, i) => {
-                          const Screen = SCREENS[step.screen]
-                          return (
-                            <div
-                              key={step.id}
-                              data-screen={i}
-                              data-on={i === 0 ? '' : undefined}
-                              className="es-screen absolute inset-0"
-                            >
-                              <Screen />
-                            </div>
-                          )
-                        })}
-                      </div>
-                    </div>
-                  </div>
-                </div>
+              <span className="absolute top-4 right-4 z-20 rounded-full bg-white px-2.5 py-1 text-[11px] font-bold text-brown tabular-nums">
+                {String(active + 1).padStart(2, '0')} / {String(N).padStart(2, '0')}
+              </span>
 
-                {/* Registration-day calendar, with the last step only */}
-                <div
-                  data-screen={last}
-                  aria-hidden="true"
-                  className="es-screen absolute bottom-6 left-5 w-36 -rotate-6 rounded-2xl bg-white p-3 md:bottom-10 md:left-8"
-                >
-                  <div className="mb-2 grid grid-cols-7 gap-1">
-                    {Array.from({ length: 21 }, (_, i) => (
-                      <span key={i} className={cn('h-2.5 w-2.5 rounded-[3px]', i === 16 ? 'bg-olive' : 'bg-hairline')} />
-                    ))}
-                  </div>
-                  <p className="font-heading text-sm text-brown italic">Registration day</p>
-                </div>
-              </div>
+              {/* handwritten caption card, bottom-left (echoes the reference) */}
+              <figure className="absolute bottom-4 left-4 z-20 max-w-[62%] -rotate-2 rounded-xl bg-white px-3.5 py-2 shadow-lifted">
+                <figcaption className="font-heading text-[15px] leading-snug text-brown italic">{sellStepMedia[active].caption}</figcaption>
+              </figure>
             </div>
           </div>
 
-          {/* Steps */}
-          <div className="relative mt-6 md:order-1 md:mt-0">
-            {/* Olive progress line — desktop */}
-            <div aria-hidden="true" className="absolute top-[25vh] bottom-[25vh] left-[23px] hidden w-0.5 bg-hairline md:block">
-              <span
-                data-progress-fill
-                className="block h-full w-full origin-top bg-olive transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
-                style={{ transform: `scaleY(${1 / sellSteps.length})` }}
-              />
-            </div>
+          {/* ---------------- RIGHT: the step list ---------------- */}
+          <div className="order-1 lg:order-2" data-reveal data-reveal-delay="0.1">
+            <p className="text-[12px] font-semibold tracking-[0.14em] text-olive uppercase">{sellSectionEyebrow}</p>
+            <h2 id={`${ROOT_ID}-title`} className="font-heading mt-3 text-[clamp(1.9rem,3.8vw,2.75rem)] leading-[1.04] font-bold text-brown">
+              {sellSectionTitle}
+            </h2>
+            <p className="mt-3 max-w-[52ch] text-[15px] leading-relaxed text-ink-muted md:text-base">{sellSectionIntro}</p>
 
-            <ol
-              data-step-scroller
-              className="-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 [scrollbar-width:none] md:mx-0 md:block md:overflow-visible md:px-0 md:pb-0 [&::-webkit-scrollbar]:hidden"
-            >
+            <ol className="mt-5">
               {sellSteps.map((step, i) => {
                 const Icon = stepIcons[step.icon] ?? Calculator
+                const on = i === active
                 return (
-                  <li
-                    key={step.id}
-                    data-step={i}
-                    data-on={i === 0 ? '' : undefined}
-                    aria-current={i === 0 ? 'step' : undefined}
-                    className="group w-[84%] shrink-0 snap-center md:flex md:min-h-[50vh] md:w-auto md:items-center"
-                  >
-                    <div className="flex h-full gap-4 rounded-[24px] border border-hairline bg-white p-5 md:border-0 md:bg-transparent md:p-0">
-                      <span className="relative z-10 flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-hairline bg-white text-ink-muted transition-colors duration-500 group-data-[on]:border-transparent group-data-[on]:bg-olive group-data-[on]:text-white">
+                  <li key={step.id} className="border-b border-hairline last:border-b-0">
+                    <button
+                      type="button"
+                      onClick={() => go(i)}
+                      aria-current={on ? 'step' : undefined}
+                      aria-expanded={on}
+                      className="group flex w-full items-start gap-3.5 py-2.5 text-left md:py-3"
+                    >
+                      <span
+                        className={cn(
+                          'mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border transition-colors duration-300 motion-reduce:transition-none',
+                          on ? 'border-transparent bg-olive text-white' : 'border-hairline bg-white text-ink-muted group-hover:text-brown'
+                        )}
+                      >
                         <Icon className="h-5 w-5" strokeWidth={1.5} aria-hidden="true" />
                       </span>
-                      <div className="min-w-0">
-                        <p className="text-[12px] font-semibold tracking-[0.14em] text-ink-muted uppercase tabular-nums">
-                          Step {String(i + 1).padStart(2, '0')}
-                        </p>
-                        <h3 className="font-heading mt-1 text-[22px] leading-snug font-bold text-ink-muted transition-colors duration-500 group-data-[on]:text-brown md:text-[32px]">
-                          {step.title}
-                        </h3>
-                        <p className="mt-2 max-w-md text-[15px] leading-relaxed text-ink-muted md:text-base">
-                          {step.description}
-                        </p>
-                      </div>
-                    </div>
+
+                      <span className="min-w-0 flex-1">
+                        <span className="flex items-baseline gap-2">
+                          <span className="text-[11px] font-semibold text-ink-muted tabular-nums">{String(i + 1).padStart(2, '0')}</span>
+                          <span
+                            className={cn(
+                              'font-heading text-[19px] leading-snug font-bold transition-colors duration-300 motion-reduce:transition-none md:text-[22px]',
+                              on ? 'text-brown' : 'text-ink-muted group-hover:text-brown'
+                            )}
+                          >
+                            {step.title}
+                          </span>
+                        </span>
+
+                        {/* description + timer bar — only the active step expands */}
+                        <span
+                          className={cn(
+                            'grid transition-[grid-template-rows] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none',
+                            on ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'
+                          )}
+                        >
+                          <span className="overflow-hidden">
+                            <span className="mt-1.5 block max-w-md text-[14px] leading-relaxed text-ink-muted">{step.description}</span>
+                            <span aria-hidden="true" className="mt-2.5 block h-[3px] w-full overflow-hidden rounded-full bg-hairline">
+                              <span ref={on ? barRef : undefined} className="block h-full w-full origin-left rounded-full bg-olive" style={{ transform: 'scaleX(0)' }} />
+                            </span>
+                          </span>
+                        </span>
+                      </span>
+                    </button>
                   </li>
                 )
               })}
             </ol>
 
-            {/* Mobile position dots */}
-            <div className="mt-4 flex justify-center gap-1.5 md:hidden" aria-hidden="true">
-              {sellSteps.map((step, i) => (
-                <span
-                  key={step.id}
-                  data-dot={i}
-                  data-on={i === 0 ? '' : undefined}
-                  className="h-1.5 w-1.5 rounded-full bg-hairline transition-all duration-300 data-[on]:w-5 data-[on]:bg-olive"
-                />
-              ))}
+            <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
+              <TextRollButton variant="solid" href="/sell">
+                Get an offer today
+              </TextRollButton>
+              <TextRollButton variant="link" href={sellStepsCta.href} arrow>
+                {sellStepsCta.label}
+              </TextRollButton>
+              <SampleTag label="Clips to come" />
             </div>
           </div>
         </div>
-
-        <div className="mt-10 md:mt-4">
-          <TextRollButton href={sellStepsCta.href} variant="outline-brown" arrow>
-            {sellStepsCta.label}
-          </TextRollButton>
-        </div>
       </div>
-
-      <StepSync rootId={ROOT_ID} />
     </section>
   )
 }
