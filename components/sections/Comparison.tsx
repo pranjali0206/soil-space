@@ -280,13 +280,15 @@ export default function Comparison() {
               data-reveal-delay="0.15"
               className="relative mt-14 max-w-xs -rotate-3 rounded-lg bg-white p-3 pb-10 shadow-lifted"
             >
-              <div
-                className="flex h-56 items-center justify-center rounded-sm bg-ivory"
-                role="img"
-                aria-label="Placeholder: family in their new home"
-              >
-                <SampleTag label="Photo to come" />
-              </div>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/images/polaroid-family.jpg"
+                alt="A family together outdoors, moving on to their next home"
+                width={288}
+                height={224}
+                loading="lazy"
+                className="h-56 w-full rounded-sm object-cover"
+              />
               <figcaption className="font-heading mt-3 text-center text-lg text-brown italic">
                 {comparisonIntro.polaroidCaption}
               </figcaption>

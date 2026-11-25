@@ -130,7 +130,14 @@ export const hero = {
    * delivers it — until then the hero shows its white → ivory fallback rather than
    * requesting a file that does not exist.
    */
-  media: null as null | {
+  media: {
+    desktopWebm: '/media/video/hero/desktop.webm',
+    desktopMp4: '/media/video/hero/desktop.mp4',
+    mobileWebm: '/media/video/hero/mobile.webm',
+    mobileMp4: '/media/video/hero/mobile.mp4',
+    posterAvif: '/media/video/hero/poster.avif',
+    posterWebp: '/media/video/hero/poster.webp',
+  } as null | {
     desktopWebm: string
     desktopMp4: string
     mobileWebm: string

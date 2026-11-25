@@ -155,6 +155,7 @@ export default function CinematicVideo({
             objectFit,
             playing && !paused ? 'opacity-100' : 'opacity-0'
           )}
+          autoPlay
           muted
           playsInline
           loop
