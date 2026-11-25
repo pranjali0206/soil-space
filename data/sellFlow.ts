@@ -25,12 +25,12 @@ export interface StepMedia {
  * ~720×900, H.264 MP4, muted, seamless 4–6s loop, ≤1.5 MB each.
  */
 export const sellStepMedia: StepMedia[] = [
-  { caption: 'Your estimate, in minutes', poster: null, video: null /* /videos/sell/step-1-estimate.mp4 */ },
-  { caption: 'A guided photo tour', poster: null, video: null /* /videos/sell/step-2-tour.mp4 */ },
-  { caption: 'Papers, checked for you', poster: null, video: null /* /videos/sell/step-3-legal.mp4 */ },
-  { caption: 'Your final, verified offer', poster: null, video: null /* /videos/sell/step-4-offer.mp4 */ },
-  { caption: 'Token money, safe in escrow', poster: null, video: null /* /videos/sell/step-5-token.mp4 */ },
-  { caption: 'First day in the new home!', poster: '/images/polaroid-family.jpg', video: null /* /videos/sell/step-6-registration.mp4 */ },
+  { caption: 'Your estimate, in minutes', poster: null, video: '/videos/sell/step-1-estimate.mp4' },
+  { caption: 'A guided photo tour', poster: null, video: '/videos/sell/step-2-tour.mp4' },
+  { caption: 'Papers, checked for you', poster: null, video: '/videos/sell/step-3-legal.mp4' },
+  { caption: 'Your final, verified offer', poster: null, video: '/videos/sell/step-4-offer.mp4' },
+  { caption: 'Token money, safe in escrow', poster: null, video: null /* /videos/sell/step-5-token.mp4 — placeholder until a clip exists */ },
+  { caption: 'First day in the new home!', poster: '/images/polaroid-family.jpg', video: null /* real move-in photo; swap for a clip at /videos/sell/step-6-registration.mp4 */ },
 ]
 
 /** Milliseconds each step stays active before auto-advancing. */

@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from 'react'
 import { Calculator, Camera, FileText, Play, ShieldCheck, Stamp, Wallet, type LucideIcon } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import TextRollButton from '@/components/motion/TextRollButton'
-import SampleTag from '@/components/ui/SampleTag'
 import { sellSteps, sellSectionEyebrow, sellSectionTitle, sellSectionIntro, sellStepsCta } from '@/data/steps'
 import { sellStepMedia, stepAdvanceMs } from '@/data/sellFlow'
 
@@ -18,6 +17,23 @@ function MediaSlide({ index, active }: { index: number; active: boolean }) {
   const step = sellSteps[index]
   const media = sellStepMedia[index]
   const Icon = stepIcons[step.icon] ?? Calculator
+  const videoRef = useRef<HTMLVideoElement | null>(null)
+
+  // Only the active clip plays; the rest pause and rewind. autoPlay alone fires
+  // only on mount, so switching steps needs an imperative play()/pause().
+  useEffect(() => {
+    const v = videoRef.current
+    if (!v) return
+    if (active) {
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      v.play().then(() => reduced && v.pause()).catch(() => {})
+    } else {
+      v.pause()
+      try {
+        v.currentTime = 0
+      } catch {}
+    }
+  }, [active])
 
   return (
     <div
@@ -28,8 +44,17 @@ function MediaSlide({ index, active }: { index: number; active: boolean }) {
       )}
     >
       {media.video ? (
-        // A real clip plays once uploaded (see data/sellFlow.ts).
-        <video className="h-full w-full object-cover" src={media.video} poster={media.poster ?? undefined} muted loop playsInline autoPlay={active} aria-hidden="true" />
+        <video
+          ref={videoRef}
+          className="h-full w-full object-cover"
+          src={media.video}
+          poster={media.poster ?? undefined}
+          muted
+          loop
+          playsInline
+          preload={active ? 'auto' : 'metadata'}
+          aria-hidden="true"
+        />
       ) : media.poster ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img src={media.poster} alt="" className="h-full w-full object-cover" />
@@ -206,7 +231,6 @@ export default function SellEasyWay() {
               <TextRollButton variant="link" href={sellStepsCta.href} arrow>
                 {sellStepsCta.label}
               </TextRollButton>
-              <SampleTag label="Clips to come" />
             </div>
           </div>
         </div>
