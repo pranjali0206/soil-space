@@ -1,57 +1,18 @@
-import { Check, Clock3, Files, Landmark, RefreshCw, ShieldCheck, Stamp, UserSearch, type LucideIcon } from 'lucide-react'
+import { Check } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import TextRollButton from '@/components/motion/TextRollButton'
-import SampleTag from '@/components/ui/SampleTag'
-import RaceClock from './RaceClock'
 import {
-  RACE_END_DAY,
   comparisonIntro,
   earthColumnHeader,
   traditionalColumnHeader,
   earthRaceCards,
-  earthTokenMilestone,
-  earthDividerLabel,
-  earthPayoutMilestone,
-  freeTimeZone,
   traditionalRaceCards,
-  traditionalPayoutMilestone,
-  raceStatusLines,
   raceBadges,
   comparisonFooter,
-  comparisonClosingLine,
-  handledTitle,
-  handledSub,
   handledCards,
-  feesCard,
-  type RaceCard,
-  type Milestone,
 } from '@/data/comparison'
 
-const RACE_ID = 'comparison-race'
-const handledIcons: Record<string, LucideIcon> = { UserSearch, ShieldCheck, Files, Landmark, Stamp, RefreshCw }
-
-/* ---------- original sticker line art ---------- */
-
-function KeySticker({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 40 40" className={className} aria-hidden="true" fill="none" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <circle cx="14" cy="14" r="7" className="stroke-brown" />
-      <circle cx="14" cy="14" r="2.5" className="stroke-brown" />
-      <path d="M19 19 L31 31 M27 27 L31 23 M23 23 L27 19" className="stroke-olive" />
-    </svg>
-  )
-}
-
-function RupeeSticker({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 44 32" className={className} aria-hidden="true" fill="none" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <rect x="3" y="5" width="38" height="22" rx="4" className="stroke-brown" />
-      <circle cx="22" cy="16" r="6.5" className="stroke-olive" />
-      <path d="M19.5 13h5M19.5 15.5h5M19.5 13c3 0 3 4 0 4l5 4" className="stroke-olive" strokeWidth="1.6" />
-    </svg>
-  )
-}
-
+/* keys line-art on the polaroid corner */
 function KeysOverlay({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 64 64" className={className} aria-hidden="true" fill="none" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
@@ -64,208 +25,55 @@ function KeysOverlay({ className }: { className?: string }) {
   )
 }
 
-const stickerMap: Record<string, typeof KeySticker> = { Key: KeySticker, Banknote: RupeeSticker }
-
-/* ---------- race pieces ----------
-   Every timed element carries data-at="<day>" and is rendered "on" (finished).
-   RaceClock rewinds and replays them on scroll. */
-
-const PX_PER_DAY = 3.4
-const MIN_TRAD_PX = 92
-const reveal =
-  'transition-[opacity,translate] duration-500 opacity-0 translate-y-1.5 group-data-[on]:opacity-100 group-data-[on]:translate-y-0 motion-reduce:transition-none'
-
-function RaceCardView({ card, variant, flexible }: { card: RaceCard; variant: 'earth' | 'traditional'; flexible?: boolean }) {
-  const isTrad = variant === 'traditional'
-  const Sticker = card.sticker ? stickerMap[card.sticker] : undefined
-
+/* one compact comparison row: title + time pill */
+function Row({ title, pill, variant }: { title: string; pill?: string; variant: 'earth' | 'trad' }) {
+  const isEarth = variant === 'earth'
   return (
-    <div
-      data-at={card.startDay}
-      data-on=""
-      style={isTrad ? { minHeight: Math.max(MIN_TRAD_PX, (card.endDay - card.startDay) * PX_PER_DAY) } : undefined}
-      // Text stays full-contrast whatever the state; the live state is carried by the surface.
-      className={cn(
-        'group relative flex flex-col overflow-visible rounded-2xl border bg-white p-4 transition-colors duration-500 motion-reduce:transition-none',
-        flexible && 'flex-1',
-        // Waiting stages are dashed; Earth Spaces stages turn ivory with an olive edge
-        card.hatched ? 'border-dashed border-input-border' : 'border-hairline',
-        isTrad ? 'data-[on]:bg-bg-warm' : 'data-[on]:border-olive data-[on]:bg-ivory'
-      )}
-    >
-      <p className="relative text-sm leading-snug font-bold text-brown">{card.title}</p>
-      {card.pill && (
-        <span
-          className={cn(
-            'relative mt-2 inline-flex w-fit items-center rounded-full bg-white px-2.5 py-0.5 text-xs font-semibold tabular-nums',
-            isTrad ? 'text-brown' : 'text-olive'
-          )}
-        >
-          {card.pill}
+    <li className={cn('flex items-center gap-2 rounded-xl border border-hairline px-3 py-2.5', isEarth ? 'bg-white' : 'bg-bg-warm')}>
+      <span className={cn('min-w-0 flex-1 truncate text-[13.5px] font-semibold', isEarth ? 'text-brown' : 'text-ink-muted')}>{title}</span>
+      {pill && (
+        <span className={cn('shrink-0 rounded-full px-2.5 py-0.5 text-[11px] font-semibold tabular-nums', isEarth ? 'bg-ivory text-olive' : 'bg-white text-ink-muted')}>
+          {pill}
         </span>
       )}
-      <p className={cn('relative mt-2.5 text-[14px] leading-[1.5] text-ink-muted', reveal, isTrad && 'hidden sm:block')}>
-        {card.description}
-      </p>
-      {card.checklist && (
-        <ul className={cn('relative mt-3 flex flex-col gap-1.5 delay-100', reveal)}>
-          {card.checklist.map((item) => (
-            <li key={item} className="flex items-start gap-1.5 text-[13px] leading-[1.45] text-brown">
-              <Check className="mt-[3px] h-3 w-3 shrink-0 text-olive" aria-hidden="true" />
-              <span>{item}</span>
-            </li>
-          ))}
-        </ul>
-      )}
-      {Sticker && <Sticker className="absolute -top-3 -right-3 h-9 w-9 rotate-12" />}
-    </div>
-  )
-}
-
-function MilestoneCard({ milestone, overlap }: { milestone: Milestone; overlap?: boolean }) {
-  return (
-    <div
-      data-at={milestone.day}
-      data-on=""
-      className={cn(
-        'relative z-10 rounded-2xl border border-hairline bg-white p-4 shadow-card transition-[opacity,translate] duration-500 motion-reduce:transition-none',
-        'translate-y-2.5 opacity-0 data-[on]:translate-y-0 data-[on]:opacity-100',
-        overlap && '-mt-4'
-      )}
-    >
-      <p className="text-sm leading-snug font-bold text-brown">{milestone.title}</p>
-      <p className="mt-2 text-[14px] leading-[1.5] text-ink-muted">{milestone.description}</p>
-    </div>
-  )
-}
-
-function Badge({ at, label, tone }: { at: number; label: string; tone: 'earth' | 'trad' }) {
-  return (
-    <span
-      data-at={at}
-      data-on=""
-      className={cn(
-        'rounded-full px-2.5 py-1 text-[11px] font-bold text-white transition-[opacity,scale] duration-300 motion-reduce:transition-none',
-        'scale-75 opacity-0 data-[on]:scale-100 data-[on]:opacity-100',
-        tone === 'earth' ? 'bg-olive' : 'bg-brown'
-      )}
-    >
-      {label}
-    </span>
-  )
-}
-
-function ComparisonRace() {
-  const finalStatus = raceStatusLines[raceStatusLines.length - 1].text
-
-  return (
-    <div id={RACE_ID}>
-      {/* Race clock status bar */}
-      <div
-        className="mb-5 flex flex-wrap items-center gap-x-3 gap-y-2 rounded-2xl border border-hairline bg-bg-warm px-4 py-3"
-        aria-live="polite"
-      >
-        <span className="flex shrink-0 items-center gap-1.5 text-xs font-bold tracking-wide text-olive uppercase">
-          <Clock3 className="h-3.5 w-3.5" aria-hidden="true" />
-          Day{' '}
-          <span data-race-day className="tabular-nums">
-            {RACE_END_DAY}
-          </span>
-        </span>
-        <span aria-hidden="true" className="hidden h-4 w-px bg-hairline sm:block" />
-        <p data-race-status className="min-w-0 flex-1 text-[13px] leading-snug text-brown sm:text-sm">
-          {finalStatus}
-        </p>
-      </div>
-
-      <div className="grid grid-cols-2 items-stretch gap-4 sm:gap-6">
-        {/* Earth Spaces */}
-        <div className="flex flex-col gap-3">
-          <div className="flex flex-wrap items-center gap-2">
-            <h3 className="font-heading text-xl font-bold text-olive sm:text-2xl">{earthColumnHeader}</h3>
-            <Badge at={raceBadges.earth.atDay} label={raceBadges.earth.label} tone="earth" />
-          </div>
-
-          <RaceCardView card={earthRaceCards[0]} variant="earth" />
-          <MilestoneCard milestone={earthTokenMilestone} overlap />
-
-          <p className="flex items-center gap-2 py-1 text-center text-[11px] font-medium text-ink-muted">
-            <span aria-hidden="true" className="h-px flex-1 bg-hairline" />
-            <span className="shrink leading-tight">{earthDividerLabel}</span>
-            <span aria-hidden="true" className="h-px flex-1 bg-hairline" />
-          </p>
-
-          <RaceCardView card={earthRaceCards[1]} variant="earth" />
-          <RaceCardView card={earthRaceCards[2]} variant="earth" />
-          <MilestoneCard milestone={earthPayoutMilestone} />
-
-          {/* Free time — grows from day 15 to the end of the clock */}
-          <div className="relative flex min-h-[150px] flex-1 flex-col justify-center overflow-hidden rounded-2xl border-2 border-dashed border-olive bg-white p-4 text-center">
-            <div
-              data-race-free
-              aria-hidden="true"
-              className="absolute inset-0 origin-bottom bg-ivory"
-              style={{ transform: 'scaleY(1)' }}
-            />
-            <p className="font-heading relative text-2xl font-bold text-olive sm:text-3xl">{freeTimeZone.big}</p>
-            <p className="relative mt-2 text-[14px] leading-[1.5] text-ink-muted">{freeTimeZone.small}</p>
-          </div>
-        </div>
-
-        {/* Traditional */}
-        <div className="flex flex-col gap-3">
-          <div className="flex flex-wrap items-center gap-2">
-            <h3 className="font-heading text-xl font-bold text-ink-muted sm:text-2xl">{traditionalColumnHeader}</h3>
-            <Badge at={raceBadges.traditional.atDay} label={raceBadges.traditional.label} tone="trad" />
-          </div>
-          {traditionalRaceCards.map((card, i) => (
-            <RaceCardView key={card.id} card={card} variant="traditional" flexible={i === traditionalRaceCards.length - 1} />
-          ))}
-          <MilestoneCard milestone={traditionalPayoutMilestone} />
-        </div>
-      </div>
-
-      <div className="mt-4 flex flex-wrap items-start justify-between gap-x-6 gap-y-2">
-        <p className="max-w-md text-xs leading-relaxed text-ink-muted">{comparisonFooter.left}</p>
-        <p className="shrink-0 text-xs font-bold text-olive">{comparisonFooter.right}</p>
-      </div>
-    </div>
+    </li>
   )
 }
 
 /**
- * Brief §7.6 — Earth Spaces vs traditional, then "We handle the hard parts".
- * Server component; the only client code is the RaceClock enhancer.
- * The copy is yours, unchanged.
+ * Brief §7.6 — Earth Spaces vs traditional, condensed to one screen.
+ * The pitch and family polaroid on the left; a compact offer-today / months-later
+ * comparison on the right. Server component — no scroll choreography.
  */
+/* short labels so rows read cleanly in the narrow columns (no truncation) */
+const earthShort: Record<string, string> = { offer: 'Offer + token', legal: 'Legal check', registration: 'Registration' }
+const tradShort: Record<string, string> = { broker: 'Find a broker', papers: 'Fix papers', visits: 'Buyer visits', agreement: 'Agreement' }
+
 export default function Comparison() {
+  const handled = handledCards.map((c) => c.title).join('  ·  ')
+
   return (
-    <section className="overflow-x-clip bg-white py-[72px] md:py-32" aria-labelledby="comparison-heading">
-      <div className="mx-auto max-w-[1320px] px-4 md:px-8">
-        <div className="grid grid-cols-1 items-start gap-14 lg:grid-cols-2 lg:gap-20">
-          <div>
-            <div data-reveal>
-              <p className="mb-3 max-w-[32ch] text-lg text-ink-muted md:text-[22px]">{comparisonIntro.eyebrow}</p>
-              <h2
-                id="comparison-heading"
-                className="font-heading max-w-[18ch] text-4xl leading-tight font-bold text-brown sm:text-5xl lg:text-[64px] lg:leading-[1.04]"
-              >
-                {comparisonIntro.heading}
-              </h2>
-              <div className="mt-5 flex flex-col gap-4">
-                {comparisonIntro.paragraphs.map((para) => (
-                  <p key={para} className="max-w-[56ch] text-base leading-relaxed text-ink-muted md:text-lg">
-                    {para}
-                  </p>
-                ))}
-              </div>
-              <div className="mt-7">
-                {/* Secondary: primary CTAs are kept for the four decision points (brief §6) */}
-                <TextRollButton variant="outline-brown" href={comparisonIntro.cta.href} arrow>
-                  {comparisonIntro.cta.label}
-                </TextRollButton>
-              </div>
-              <ul className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1.5">
+    <section className="flex min-h-screen items-center overflow-x-clip bg-white py-16 md:py-20" aria-labelledby="comparison-heading">
+      <div className="mx-auto w-full max-w-[1320px] px-4 md:px-8">
+        <div className="grid items-center gap-12 lg:grid-cols-[1.02fr_1fr] lg:gap-16">
+          {/* LEFT — pitch + polaroid */}
+          <div data-reveal>
+            <p className="text-[12px] font-semibold tracking-[0.14em] text-ink-muted uppercase">{comparisonIntro.eyebrow}</p>
+            <h2
+              id="comparison-heading"
+              className="font-heading mt-3 text-[clamp(2rem,4.2vw,3rem)] leading-[1.04] font-bold text-brown"
+            >
+              {comparisonIntro.heading}
+            </h2>
+            <p className="mt-4 max-w-[46ch] text-[15px] leading-relaxed text-ink-muted md:text-base">
+              A verified offer and token money within 24 hours — then one team handles every document, check and signature while you plan your move.
+            </p>
+
+            <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
+              <TextRollButton variant="solid" href={comparisonIntro.cta.href}>
+                {comparisonIntro.cta.label}
+              </TextRollButton>
+              <ul className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
                 {comparisonIntro.trustLine.map((item) => (
                   <li key={item} className="flex items-center gap-1.5 text-[13px] text-ink-muted">
                     <Check className="h-3.5 w-3.5 shrink-0 text-olive" aria-hidden="true" />
@@ -275,109 +83,64 @@ export default function Comparison() {
               </ul>
             </div>
 
-            <figure
-              data-reveal
-              data-reveal-delay="0.15"
-              className="relative mt-14 max-w-xs -rotate-3 rounded-lg bg-white p-3 pb-10 shadow-lifted"
-            >
+            <figure className="relative mt-9 w-[220px] -rotate-3 rounded-lg bg-white p-2.5 pb-8 shadow-lifted sm:w-[240px]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/images/polaroid-family.jpg"
                 alt="A family together outdoors, moving on to their next home"
-                width={288}
-                height={224}
+                width={240}
+                height={200}
                 loading="lazy"
-                className="h-56 w-full rounded-sm object-cover"
+                className="h-48 w-full rounded-sm object-cover"
               />
-              <figcaption className="font-heading mt-3 text-center text-lg text-brown italic">
-                {comparisonIntro.polaroidCaption}
-              </figcaption>
+              <figcaption className="font-heading mt-2.5 text-center text-[17px] text-brown italic">{comparisonIntro.polaroidCaption}</figcaption>
               <KeysOverlay className="absolute -top-5 -right-6 h-14 w-14 rotate-12" />
             </figure>
           </div>
 
-          <ComparisonRace />
-        </div>
-
-        {/* WE HANDLE THE HARD PARTS — bento */}
-        <div className="mt-20 md:mt-28">
-          <div data-reveal className="max-w-2xl">
-            <h3 className="font-heading text-[28px] leading-tight font-bold text-brown md:text-4xl">{handledTitle}</h3>
-            <p className="mt-3 text-base text-ink-muted md:text-lg">{handledSub}</p>
-          </div>
-
-          <ul className="mt-8 grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-4">
-            {handledCards.map((card, i) => {
-              const Icon = handledIcons[card.icon] ?? ShieldCheck
-              return (
-                <li
-                  key={card.title}
-                  data-reveal
-                  data-reveal-delay={String(i * 0.07)}
-                  className={cn(
-                    'flex flex-col gap-3 rounded-[24px] border border-hairline p-5 shadow-card md:p-6',
-                    card.wide ? 'col-span-2 bg-bg-warm md:flex-row md:items-start md:gap-5' : 'bg-white'
-                  )}
-                >
-                  <span
-                    data-draw
-                    className={cn(
-                      'flex shrink-0 items-center justify-center rounded-2xl bg-olive',
-                      card.wide ? 'h-14 w-14' : 'h-11 w-11'
-                    )}
-                  >
-                    <Icon
-                      className={card.wide ? 'h-7 w-7 text-white' : 'h-5 w-5 text-white'}
-                      strokeWidth={1.5}
-                      aria-hidden="true"
-                    />
-                  </span>
-                  <div>
-                    <p className={card.wide ? 'font-heading text-xl font-bold text-brown' : 'text-[15px] font-semibold text-ink'}>
-                      {card.title}
-                    </p>
-                    <p className="mt-1 text-sm leading-relaxed text-ink-muted">{card.description}</p>
-                  </div>
-                </li>
-              )
-            })}
-          </ul>
-
-          {/* Open fee card */}
-          <div data-reveal className="mt-4 rounded-[28px] border border-hairline bg-white p-6 shadow-card md:p-8">
-            <div className="flex flex-wrap items-center gap-3">
-              <h4 className="font-heading text-xl font-bold text-brown md:text-2xl">{feesCard.title}</h4>
-              <SampleTag />
-            </div>
-            <p className="mt-1 text-sm text-ink-muted">{feesCard.sub}</p>
-            <div className="mt-6 grid gap-8 md:grid-cols-2">
-              {feesCard.groups.map((g) => (
-                <div key={g.heading}>
-                  <p className="mb-2 text-[12px] font-semibold tracking-[0.14em] text-ink-muted uppercase">{g.heading}</p>
-                  <dl>
-                    {g.lines.map((line) => (
-                      <div key={line.label} className="flex items-baseline justify-between gap-4 border-b border-hairline py-2.5">
-                        <dt className="text-sm text-ink-muted">{line.label}</dt>
-                        <dd className="text-right text-sm font-semibold text-ink tabular-nums">{line.value}</dd>
-                      </div>
-                    ))}
-                  </dl>
+          {/* RIGHT — compact comparison */}
+          <div data-reveal data-reveal-delay="0.12" className="rounded-[28px] border border-hairline bg-white p-3 shadow-lifted sm:p-5">
+            <div className="grid grid-cols-2 gap-3 sm:gap-4">
+              {/* Earth Spaces */}
+              <div className="flex flex-col rounded-[22px] bg-ivory p-3 sm:p-4">
+                <div className="mb-3 flex flex-wrap items-center gap-2">
+                  <h3 className="font-heading text-lg font-bold text-olive sm:text-xl">{earthColumnHeader}</h3>
+                  <span className="rounded-full bg-olive px-2.5 py-0.5 text-[11px] font-bold text-white">{raceBadges.earth.label}</span>
                 </div>
-              ))}
+                <ol className="flex flex-col gap-2">
+                  {earthRaceCards.map((c) => (
+                    <Row key={c.id} title={earthShort[c.id] ?? c.title} pill={c.pill} variant="earth" />
+                  ))}
+                </ol>
+              </div>
+
+              {/* Traditional */}
+              <div className="flex flex-col rounded-[22px] border border-hairline bg-bg-warm p-3 sm:p-4">
+                <div className="mb-3 flex flex-wrap items-center gap-2">
+                  <h3 className="font-heading text-lg font-bold text-ink-muted sm:text-xl">{traditionalColumnHeader}</h3>
+                  <span className="rounded-full bg-white px-2.5 py-0.5 text-[11px] font-bold text-ink-muted">~4–5 months</span>
+                </div>
+                <ol className="flex flex-col gap-2">
+                  {traditionalRaceCards.map((c) => (
+                    <Row key={c.id} title={tradShort[c.id] ?? c.title} pill={c.pill} variant="trad" />
+                  ))}
+                </ol>
+              </div>
             </div>
-            <p className="mt-4 text-sm font-semibold text-olive">{feesCard.footnote}</p>
+
+            {/* faster + what one team handles */}
+            <div className="mt-4 flex flex-col gap-2 border-t border-hairline pt-4">
+              <p className="flex items-center gap-2 text-sm font-bold text-olive">
+                <Check className="h-4 w-4 shrink-0" aria-hidden="true" />
+                {comparisonFooter.right}
+              </p>
+              <p className="text-[12px] leading-relaxed text-ink-muted">
+                <span className="font-semibold text-brown">One team handles:</span> {handled}
+              </p>
+            </div>
           </div>
         </div>
-
-        <p
-          data-reveal
-          className="font-heading mx-auto mt-16 max-w-2xl text-center text-xl leading-snug text-brown italic md:mt-20 md:text-2xl"
-        >
-          {comparisonClosingLine}
-        </p>
       </div>
-
-      <RaceClock raceId={RACE_ID} />
     </section>
   )
 }
