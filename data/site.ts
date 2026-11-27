@@ -6,7 +6,7 @@ export interface FooterColumn {
 export interface CardRowCard {
   title: string
   pill?: string
-  /** clay cut-out render — null until the Higgsfield 3×2 render sheet exists */
+  /** clay cut-out render (public/images/explore/*.webp, transparent) — null shows the line icon */
   image: string | null
   /** line icon drawn as placeholder art while `image` is null */
   icon: string
@@ -227,7 +227,7 @@ export const cardRows: CardRow[] = [
     pill: 'Every listing verified',
     tone: 'olive',
     cards: [
-      { title: 'Homes under ₹1 Cr', image: null, icon: 'Home', href: '/buy#under-1cr' },
+      { title: 'Homes under ₹1 Cr', image: '/images/explore/homes-under-1cr.webp', icon: 'Home', href: '/buy#under-1cr' },
       { title: 'Premium homes', image: null, icon: 'Building2', href: '/buy#premium' },
       { title: 'Luxury & Platinum', pill: 'Private', image: null, icon: 'Gem', href: '/platinum' },
       { title: 'New projects', pill: 'New', image: null, icon: 'Sparkles', href: '/buy#new-projects' },
@@ -252,7 +252,7 @@ export const cardRows: CardRow[] = [
       { title: 'Home loan', image: null, icon: 'Home', href: '/loans' },
       { title: 'Loan against property', image: null, icon: 'Landmark', href: '/loans#lap' },
       { title: 'Balance transfer', image: null, icon: 'ArrowLeftRight', href: '/loans#balance-transfer' },
-      { title: 'Credit score', image: null, icon: 'Gauge', href: '/loans#credit-score' },
+      { title: 'Credit score', image: '/images/explore/credit-score.webp', icon: 'Gauge', href: '/loans#credit-score' },
       { title: 'Home insurance', image: null, icon: 'Shield', href: '/loans#insurance' },
     ],
   },

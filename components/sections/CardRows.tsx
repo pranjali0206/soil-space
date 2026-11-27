@@ -65,10 +65,10 @@ function ExploreCard({ card, tone }: { card: CardRowCard; tone: CardRow['tone'] 
         </span>
       )}
 
-      {/* Clay render once it exists; a large drawn line icon until then */}
+      {/* Clay cut-out render (Cars24-style, bottom-right); a drawn line icon until one exists */}
       <div className="absolute right-4 bottom-4 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.06]">
         {card.image ? (
-          <Image src={card.image} alt="" width={150} height={130} className="h-[130px] w-auto object-contain" />
+          <Image src={card.image} alt="" width={132} height={136} sizes="(min-width: 768px) 132px, 120px" className="h-[124px] w-[120px] object-contain object-right-bottom md:h-[136px] md:w-[132px]" />
         ) : (
           <span
             data-draw
