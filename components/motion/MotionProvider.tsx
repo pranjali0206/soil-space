@@ -2,6 +2,7 @@
 
 import { useEffect } from 'react'
 import { loadGsap } from '@/lib/gsap'
+import { DUR, EASE, STAGGER } from '@/lib/motion'
 
 /**
  * Brief §5 — Lenis + GSAP ScrollTrigger, loaded *after* the hero has appeared.
@@ -71,8 +72,8 @@ export default function MotionProvider() {
               gsap.to(el, {
                 opacity: 1,
                 y: 0,
-                duration: desktop ? 0.8 : 0.6,
-                ease: 'power3.out',
+                duration: desktop ? DUR.reveal : DUR.revealMobile,
+                ease: EASE,
                 delay: desktop ? Number(el.dataset.revealDelay ?? 0) : 0,
                 clearProps: 'transform',
               })
@@ -82,6 +83,36 @@ export default function MotionProvider() {
         { rootMargin: '0px 0px -12% 0px' }
       )
       pending.forEach((el) => revealIO.observe(el))
+
+      /*
+       * Stagger groups: when a [data-stagger] element enters, its direct
+       * children rise one after another (STAGGER.base apart). Groups already
+       * on screen at boot are left as they are. Rows that scroll sideways are
+       * revealed as a whole, so cards off to the side still arrive.
+       */
+      const staggerGroups = gsap.utils.toArray<HTMLElement>('[data-stagger]').filter((g) => !onScreen(g))
+      const staggerKids = (g: HTMLElement) => Array.from(g.children).filter((c): c is HTMLElement => c instanceof HTMLElement && !c.hasAttribute('data-reveal'))
+      staggerGroups.forEach((g) => gsap.set(staggerKids(g), { opacity: 0, y: desktop ? 24 : 18 }))
+      const staggerIO = new IntersectionObserver(
+        (entries) => {
+          for (const e of entries) {
+            if (!e.isIntersecting) continue
+            staggerIO.unobserve(e.target)
+            tweens.push(
+              gsap.to(staggerKids(e.target as HTMLElement), {
+                opacity: 1,
+                y: 0,
+                duration: desktop ? DUR.reveal : DUR.revealMobile,
+                ease: EASE,
+                stagger: STAGGER.base,
+                clearProps: 'opacity,transform',
+              })
+            )
+          }
+        },
+        { rootMargin: '0px 0px -10% 0px' }
+      )
+      staggerGroups.forEach((g) => staggerIO.observe(g))
 
       /*
        * Section headings rise word by word out of a mask. Only plain-text <h2>s
@@ -96,7 +127,7 @@ export default function MotionProvider() {
         if (cancelled) return
       }
       const splitHeads = gsap.utils
-        .toArray<HTMLElement>('main h2:not(.sr-only):not([data-nosplit])')
+        .toArray<HTMLElement>('main h2:not(.sr-only):not([data-nosplit]), main [data-words]')
         .filter((h) => h.children.length === 0 && (h.textContent ?? '').trim().length > 0 && !onScreen(h))
       splitHeads.forEach((h) => {
         const text = h.textContent ?? ''
@@ -127,9 +158,9 @@ export default function MotionProvider() {
             tweens.push(
               gsap.to(e.target.querySelectorAll('.es-w'), {
                 yPercent: 0,
-                duration: desktop ? 0.95 : 0.7,
-                ease: 'power4.out',
-                stagger: 0.06,
+                duration: desktop ? DUR.revealLong : DUR.revealMobile,
+                ease: EASE,
+                stagger: STAGGER.tight,
                 clearProps: 'transform',
               })
             )
@@ -148,11 +179,11 @@ export default function MotionProvider() {
       const clipFrom = { clipPath: 'inset(100% 0% 0% 0%)' }
       const clips = gsap.utils.toArray<HTMLElement>('[data-clip]').filter((el) => !onScreen(el))
       gsap.set(clips, clipFrom)
-      gsap.set(clips.map((c) => c.querySelector('img')).filter(Boolean), { scale: 1.14 })
+      gsap.set(clips.map((c) => c.querySelector('img')).filter(Boolean), { scale: 1.1 })
       const openClips = (els: HTMLElement[]) => {
         tweens.push(
-          gsap.to(els, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.1, ease: 'power3.inOut', stagger: 0.08, clearProps: 'clipPath' }),
-          gsap.to(els.map((c) => c.querySelector('img')).filter(Boolean), { scale: 1, duration: 1.5, ease: 'power3.out', stagger: 0.08, clearProps: 'transform' })
+          gsap.to(els, { clipPath: 'inset(0% 0% 0% 0%)', duration: DUR.revealLong, ease: EASE, stagger: STAGGER.loose, clearProps: 'clipPath' }),
+          gsap.to(els.map((c) => c.querySelector('img')).filter(Boolean), { scale: 1, duration: DUR.revealLong, ease: EASE, stagger: STAGGER.loose, clearProps: 'transform' })
         )
       }
       const clipIO = new IntersectionObserver(
@@ -246,6 +277,7 @@ export default function MotionProvider() {
       cleanup = () => {
         mm.revert()
         revealIO.disconnect()
+        staggerIO.disconnect()
         headIO.disconnect()
         clipIO.disconnect()
         drawIO.disconnect()

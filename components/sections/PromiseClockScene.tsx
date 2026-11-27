@@ -38,7 +38,8 @@ export default function PromiseClockScene({ rootId }: { rootId: string }) {
     }
 
     const build = (distance: string) => {
-      gsap.set(words, { opacity: 0.14 })
+      // 0.55 keeps the dimmed headline at 3.5:1 on white (large-text AA)
+      gsap.set(words, { opacity: 0.55 })
       const len = Number(ring.dataset.len)
       gsap.set(ring, { attr: { 'stroke-dashoffset': len } })
       gsap.set(hand, { rotation: 0, svgOrigin: '200 200' })

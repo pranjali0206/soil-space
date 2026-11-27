@@ -114,6 +114,9 @@
   /* Motion tokens — brief §4 */
   --ease-earth: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-reveal: cubic-bezier(0.22, 1, 0.36, 1); /* legacy alias */
+  /* one timing system — mirrors lib/motion.ts */
+  --dur-micro: 200ms;
+  --dur-reveal: 800ms;
 
   /* Crisp lines instead of blurred shadows */
   --shadow-soft: none;

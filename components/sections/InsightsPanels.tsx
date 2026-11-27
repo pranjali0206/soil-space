@@ -5,47 +5,11 @@ import Link from 'next/link'
 import { useEffect, useId, useRef, useState } from 'react'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import CountUp from '@/components/motion/CountUp'
 import { insightSources, insightsSection, type CityInsights, type UnitStat } from '@/data/insights'
 
 const BROWN = '#3B2417' // the one colour of this section
 const inr = (n: number) => n.toLocaleString('en-IN')
-
-/* Counts up to its value once, when it scrolls into view. SSR renders the final
-   number (no-JS and reduced motion keep it); the effect only rewrites the text. */
-function CountUp({ value, prefix = '' }: { value: number; prefix?: string }) {
-  const ref = useRef<HTMLSpanElement>(null)
-  useEffect(() => {
-    const el = ref.current
-    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    let raf = 0
-    const io = new IntersectionObserver(
-      ([e]) => {
-        if (!e.isIntersecting) return
-        io.disconnect()
-        const t0 = performance.now()
-        const tick = (now: number) => {
-          const p = Math.min((now - t0) / 1100, 1)
-          const eased = 1 - Math.pow(1 - p, 3)
-          el.textContent = prefix + inr(Math.round(value * eased))
-          if (p < 1) raf = requestAnimationFrame(tick)
-        }
-        raf = requestAnimationFrame(tick)
-      },
-      { threshold: 0.4 }
-    )
-    io.observe(el)
-    return () => {
-      io.disconnect()
-      cancelAnimationFrame(raf)
-    }
-  }, [value, prefix])
-  return (
-    <span ref={ref} className="tabular-nums">
-      {prefix}
-      {inr(value)}
-    </span>
-  )
-}
 
 const Change = ({ yoy }: { yoy: number }) => (
   <span className="text-[13px] font-semibold whitespace-nowrap">

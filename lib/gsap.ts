@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, type RefObject } from 'react'
+import { EASE_BEZIER } from './motion'
 
 type Gsap = typeof import('gsap').gsap
 type ST = typeof import('gsap/ScrollTrigger').ScrollTrigger
@@ -14,8 +15,10 @@ let loading: Promise<{ gsap: Gsap; ScrollTrigger: ST }> | null = null
  */
 export function loadGsap() {
   if (!loading) {
-    loading = Promise.all([import('gsap'), import('gsap/ScrollTrigger')]).then(([g, s]) => {
-      g.gsap.registerPlugin(s.ScrollTrigger)
+    loading = Promise.all([import('gsap'), import('gsap/ScrollTrigger'), import('gsap/CustomEase')]).then(([g, s, c]) => {
+      g.gsap.registerPlugin(s.ScrollTrigger, c.CustomEase)
+      // the site's one ease (lib/motion.ts), usable as ease: 'earth'
+      c.CustomEase.create('earth', `M0,0 C${EASE_BEZIER.join(',')} 1,1`)
       return { gsap: g.gsap, ScrollTrigger: s.ScrollTrigger }
     })
   }
