@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "postbuild": "node scripts/cf-postbuild.mjs",
     "start": "next start",
     "lint": "eslint .",
     "shots": "node scripts/screenshots.mjs",
