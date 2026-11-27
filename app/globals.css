@@ -503,6 +503,8 @@ dialog.es-sheet[open] {
   transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
   transition:
     transform 0.35s var(--ease-earth),
+    translate 0.25s var(--ease-earth),
+    scale 0.15s var(--ease-earth),
     box-shadow 0.35s var(--ease-earth);
 }
 /* Bars that grow once in view (inside a [data-draw] block) */
@@ -703,6 +705,8 @@ dialog.es-sheet[open] {
   [data-tilt] {
     transition: none;
     transform: none;
+    translate: none;
+    scale: none;
   }
   .es-marquee {
     animation: none;

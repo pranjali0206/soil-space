@@ -56,7 +56,7 @@ function ExploreCard({ card, tone }: { card: CardRowCard; tone: CardRow['tone'] 
       data-cursor="view"
       data-tilt
       data-ripple
-      className="group relative block h-[232px] w-[248px] shrink-0 snap-start overflow-hidden rounded-[28px] border border-hairline bg-bg-warm p-6 hover:shadow-lifted md:w-[264px]"
+      className="group relative block h-[232px] w-[248px] shrink-0 snap-start overflow-hidden rounded-[28px] border border-hairline bg-bg-warm p-6 hover:-translate-y-1.5 hover:shadow-lifted active:scale-[0.97] md:w-[264px]"
     >
       <h3 className="font-heading relative max-w-[170px] text-[21px] leading-snug font-bold text-brown">{card.title}</h3>
       {card.pill && (
@@ -66,7 +66,7 @@ function ExploreCard({ card, tone }: { card: CardRowCard; tone: CardRow['tone'] 
       )}
 
       {/* Clay cut-out render (Cars24-style, bottom-right); a drawn line icon until one exists */}
-      <div className="absolute right-4 bottom-4 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.06]">
+      <div className="absolute right-4 bottom-4 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03] motion-reduce:transition-none">
         {card.image ? (
           card.photo ? (
           <Image src={card.image} alt="" width={140} height={112} sizes="(min-width: 768px) 140px, 120px" className="h-[96px] w-[120px] rounded-2xl border border-hairline object-cover md:h-[112px] md:w-[140px]" />
@@ -86,7 +86,7 @@ function ExploreCard({ card, tone }: { card: CardRowCard; tone: CardRow['tone'] 
 
       <span className="absolute bottom-6 left-6 inline-flex items-center gap-1 text-sm font-semibold text-burgundy">
         Explore
-        <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
+        <ArrowRight className="h-4 w-4 transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1 motion-reduce:transition-none" aria-hidden="true" />
       </span>
     </Link>
   )
@@ -145,8 +145,8 @@ export default function CardRows() {
 
         <div className="mt-12 space-y-12 md:mt-16 md:space-y-16">
           {cardRows.map((row) => (
-            <div key={row.id} data-reveal data-clip-group>
-              <div className="mb-4 flex flex-wrap items-center gap-3">
+            <div key={row.id} data-clip-group>
+              <div className="mb-4 flex flex-wrap items-center gap-3" data-reveal>
                 <h3 className="font-heading text-[24px] font-bold text-brown md:text-[30px]">{row.title}</h3>
                 {row.pill && (
                   <span className="rounded-full border border-olive bg-ivory px-2.5 py-0.5 text-xs font-semibold text-olive">
@@ -154,7 +154,7 @@ export default function CardRows() {
                   </span>
                 )}
               </div>
-              <ScrollRow label={row.title}>
+              <ScrollRow label={row.title} stagger>
                 {row.cards.map((card) =>
                   row.layout === 'photo' && card.image ? (
                     <PhotoCard key={card.title} card={card} />
@@ -167,7 +167,7 @@ export default function CardRows() {
           ))}
         </div>
       </div>
-      <TiltCards rootId={ROOT_ID} />
+      <TiltCards rootId={ROOT_ID} max={5} />
     </section>
   )
 }

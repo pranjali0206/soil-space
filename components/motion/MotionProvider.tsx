@@ -92,7 +92,8 @@ export default function MotionProvider() {
        */
       const staggerGroups = gsap.utils.toArray<HTMLElement>('[data-stagger]').filter((g) => !onScreen(g))
       const staggerKids = (g: HTMLElement) => Array.from(g.children).filter((c): c is HTMLElement => c instanceof HTMLElement && !c.hasAttribute('data-reveal'))
-      staggerGroups.forEach((g) => gsap.set(staggerKids(g), { opacity: 0, y: desktop ? 24 : 18 }))
+      // transition:none while it runs, so a card's own CSS transform transition can't smear the tween
+      staggerGroups.forEach((g) => gsap.set(staggerKids(g), { opacity: 0, y: desktop ? 24 : 18, transition: 'none' }))
       const staggerIO = new IntersectionObserver(
         (entries) => {
           for (const e of entries) {
@@ -105,7 +106,7 @@ export default function MotionProvider() {
                 duration: desktop ? DUR.reveal : DUR.revealMobile,
                 ease: EASE,
                 stagger: STAGGER.base,
-                clearProps: 'opacity,transform',
+                clearProps: 'opacity,transform,transition',
               })
             )
           }
