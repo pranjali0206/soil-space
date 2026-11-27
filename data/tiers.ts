@@ -31,7 +31,7 @@ export const tiers: Tier[] = [
     range: 'Up to ₹1 Cr',
     types: 'Flats, independent houses, small plots',
     service: 'Self-serve + dedicated expert',
-    image: '/images/tiers/silver-family.webp',
+    image: '/images/tiers/silver-family-clean.webp',
     imageAlt: 'A family picking guavas in the garden of an apartment community',
     imageNote: 'AI-generated image',
   },

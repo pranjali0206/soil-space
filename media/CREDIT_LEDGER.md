@@ -24,3 +24,11 @@ Shared style prompt: *"Soft matte clay 3D render, cute rounded chunky forms, iso
 | 13 | Home insurance | house behind an olive shield | 0.75 | `public/images/explore/home-insurance.webp` | yes | 9.75 |
 
 All 13 kept, none failed or re-rolled. **Total spent: 9.75 credits** (36.49 → 26.74). Raw PNGs are in `media/raw/explore/` (gitignored).
+
+## Tier card photo cleanup (approved by you 2026-11-27)
+
+| # | Item | What | Settings | Credits | File | Kept | Running total |
+|---|---|---|---|---|---|---|---|
+| 14 | Silver tier photo | removed the baked-in "This image was generated using AI." caption and re-rendered sharper from your image (uploaded as reference) | `gpt_image_2_6`, 16:9, medium, 2K | 1.75 | `public/images/tiers/silver-family-clean.webp` | yes | 11.50 |
+
+The card keeps a visible "AI-generated image" note, so the disclosure stays. **Total spent: 11.50 credits** (36.49 → 24.99).
