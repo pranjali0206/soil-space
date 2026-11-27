@@ -37,3 +37,16 @@ Pexels License (free commercial use, no attribution required — credited on the
 | Hyderabad | https://www.pexels.com/photo/16573687/ (Durgam Cheruvu bridge) | Jansher Chakkittammal |
 | Chennai | https://www.pexels.com/photo/8572308/ (aerial near Marina Beach) | MARI PANDY |
 | Kolkata | https://www.pexels.com/photo/28737040/ (Howrah Bridge at night) | Kuntal Biswas |
+
+## NRI desk (added 2026-11-27)
+
+Pexels License (free commercial use, no attribution required; don't imply the people shown endorse Earth Spaces). `public/images/nri/*.webp`; originals in `media/raw/nri/` (gitignored).
+
+| Use | File | Source |
+|---|---|---|
+| You · abroad (clock card) | `abroad.webp` (4:5) | https://www.pexels.com/photo/9159663/ |
+| Our desk · India (clock card) | `india-desk.webp` (4:5) | https://www.pexels.com/photo/10209711/ (Ahmedabad) |
+| Power of attorney help | `poa.webp` (4:3) | https://www.pexels.com/photo/8815849/ |
+| Video inspection | `video-inspection.webp` (4:3) | https://www.pexels.com/photo/29813939/ |
+| TDS & repatriation guidance | `tds.webp` (4:3) | https://www.pexels.com/photo/8566288/ |
+| Calls in your time zone | `time-zone.webp` (4:3) | https://www.pexels.com/photo/7653458/ |

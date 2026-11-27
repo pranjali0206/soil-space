@@ -111,19 +111,53 @@ export const footerColumns: FooterColumn[] = [
   },
 ]
 
-/** Brief §7.13 — NRI desk (ivory band) */
+/**
+ * Brief §7.13 — NRI desk: "two clocks, one team". Your side (abroad) and our
+ * desk (India) as two live-time photo cards, then four photo service cards.
+ * Photos: Pexels License, see media/IMAGE_SOURCES.md.
+ */
 export const nriDesk = {
   eyebrow: 'NRI desk',
   heading: 'Selling from abroad? We handle it here.',
   sub: 'One team in India does the running around, on your hours.',
   items: [
-    { icon: 'FileSignature', label: 'Power of attorney help' },
-    { icon: 'Video', label: 'Video inspection' },
-    { icon: 'Percent', label: 'TDS & repatriation guidance' },
-    { icon: 'Clock', label: 'Calls in your time zone' },
+    {
+      icon: 'FileSignature',
+      label: 'Power of attorney help',
+      text: 'We help you set up a power of attorney for someone you trust, and guide its attestation abroad and registration in India.',
+      photo: '/images/nri/poa.webp',
+      alt: 'A person signing a document in a folder',
+    },
+    {
+      icon: 'Video',
+      label: 'Video inspection',
+      text: 'Our team walks your property on a live video call, so you see it as it stands today.',
+      photo: '/images/nri/video-inspection.webp',
+      alt: 'A phone filming a living room during a video walk-through',
+    },
+    {
+      icon: 'Percent',
+      label: 'TDS & repatriation guidance',
+      text: 'Buyers must deduct TDS when buying from an NRI. We explain what applies to you and the steps to move the money abroad.',
+      photo: '/images/nri/tds.webp',
+      alt: 'Indian 500-rupee notes with a stack of coins',
+      legalReview: true,
+    },
+    {
+      icon: 'Clock',
+      label: 'Calls in your time zone',
+      text: 'We set calls for hours that suit you, wherever you live.',
+      photo: '/images/nri/time-zone.webp',
+      alt: 'A man on a phone call checking his watch by an office window',
+    },
   ],
   cta: { label: 'Talk to the NRI desk', href: '/nri' },
-  clock: { indiaLabel: 'Our desk · India', localLabel: 'Your time', indiaZone: 'Asia/Kolkata' },
+  clock: { indiaLabel: 'Our desk · India', localLabel: 'You · abroad', indiaZone: 'Asia/Kolkata' },
+  pair: {
+    you: { photo: '/images/nri/abroad.webp', alt: 'A woman on a video call from her laptop at home' },
+    india: { photo: '/images/nri/india-desk.webp', alt: 'Apartment towers with green balconies in Ahmedabad, India' },
+    bridge: 'One team',
+  },
 }
 
 /** §5.14 — conscious commitment */

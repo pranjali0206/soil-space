@@ -1035,3 +1035,25 @@ dialog.es-sheet[open] {
     animation: none;
   }
 }
+
+/* NRI desk: each new minute rolls in; the "One team" arrow drifts gently */
+.es-time-in {
+  display: inline-block;
+  animation: es-time-in 0.35s var(--ease-earth) both;
+}
+@keyframes es-time-in {
+  from { opacity: 0; translate: 0 35%; }
+}
+.es-bridge {
+  animation: es-bridge 2.8s var(--ease-earth) infinite alternate;
+}
+@keyframes es-bridge {
+  from { translate: -2px 0; }
+  to { translate: 2px 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .es-time-in,
+  .es-bridge {
+    animation: none;
+  }
+}
