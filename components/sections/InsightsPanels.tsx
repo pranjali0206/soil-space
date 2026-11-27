@@ -166,7 +166,7 @@ export default function InsightsPanels({ cities }: { cities: CityInsights[] }) {
             <PriceTrend data={c.price} city={c.city} />
           </div>
 
-          <div className="mt-4 grid grid-cols-3 gap-2 md:gap-3">
+          <div data-stagger className="mt-4 grid grid-cols-3 gap-2 md:gap-3">
             <Stat label="Homes sold" stat={c.sold} />
             <Stat label="New launches" stat={c.launched} />
             <Stat label="Unsold homes" stat={c.unsold} />
@@ -175,7 +175,7 @@ export default function InsightsPanels({ cities }: { cities: CityInsights[] }) {
 
           <div className="mt-6">
             <p className="text-[13px] font-semibold tracking-[0.12em] uppercase">What’s changing nearby</p>
-            <ul className="mt-3 flex flex-col">
+            <ul data-stagger className="mt-3 flex flex-col">
               {c.drivers.map((d) => (
                 <li key={d.name} className="flex flex-wrap items-start justify-between gap-x-4 gap-y-1 border-t border-brown py-3 first:border-t-0 first:pt-0">
                   <div className="min-w-0 flex-1">
