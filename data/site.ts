@@ -265,11 +265,11 @@ export const cardRows: CardRow[] = [
     pill: 'Every listing verified',
     tone: 'olive',
     cards: [
-      { title: 'Homes under ₹1 Cr', image: '/images/explore/homes-under-1cr.webp', icon: 'Home', href: '/buy#under-1cr' },
-      { title: 'Premium homes', image: '/images/explore/premium-homes.webp', icon: 'Building2', href: '/buy#premium' },
-      { title: 'Luxury & Platinum', pill: 'Private', image: '/images/explore/luxury-platinum.webp', icon: 'Gem', href: '/platinum' },
-      { title: 'New projects', pill: 'New', image: '/images/explore/new-projects.webp', icon: 'Sparkles', href: '/buy#new-projects' },
-      { title: 'Bank auction properties', image: '/images/explore/bank-auction.webp', icon: 'Landmark', href: '/invest#auctions' },
+      { title: 'Homes under ₹1 Cr', image: '/images/explore/buy-under-1cr.webp', photo: true, icon: 'Home', href: '/buy#under-1cr' },
+      { title: 'Premium homes', image: '/images/explore/buy-premium.webp', photo: true, icon: 'Building2', href: '/buy#premium' },
+      { title: 'Luxury & Platinum', pill: 'Private', image: '/images/explore/buy-luxury.webp', photo: true, icon: 'Gem', href: '/platinum' },
+      { title: 'New projects', pill: 'New', image: '/images/explore/buy-new-projects.webp', photo: true, icon: 'Sparkles', href: '/buy#new-projects' },
+      { title: 'Bank auction properties', image: '/images/explore/buy-auction.webp', photo: true, icon: 'Landmark', href: '/invest#auctions' },
     ],
   },
   {
@@ -277,9 +277,9 @@ export const cardRows: CardRow[] = [
     title: 'Sell',
     tone: 'burgundy',
     cards: [
-      { title: 'Check value', image: '/images/explore/check-value.webp', icon: 'Calculator', href: '/sell#check-value' },
-      { title: 'Fix my papers', pill: 'Popular', image: '/images/explore/fix-papers.webp', icon: 'FileCheck', href: '/property-check#fix-papers' },
-      { title: 'Sell & upgrade', image: '/images/explore/sell-upgrade.webp', icon: 'ArrowUpRight', href: '/sell#upgrade' },
+      { title: 'Check value', image: '/images/explore/sell-check-value.webp', photo: true, icon: 'Calculator', href: '/sell#check-value' },
+      { title: 'Fix my papers', pill: 'Popular', image: '/images/explore/sell-fix-papers.webp', photo: true, icon: 'FileCheck', href: '/property-check#fix-papers' },
+      { title: 'Sell & upgrade', image: '/images/explore/sell-upgrade-photo.webp', photo: true, icon: 'ArrowUpRight', href: '/sell#upgrade' },
     ],
   },
   {
@@ -287,11 +287,11 @@ export const cardRows: CardRow[] = [
     title: 'Loans',
     tone: 'brown',
     cards: [
-      { title: 'Home loan', image: '/images/explore/home-loan.webp', icon: 'Home', href: '/loans' },
-      { title: 'Loan against property', image: '/images/explore/loan-against-property.webp', icon: 'Landmark', href: '/loans#lap' },
-      { title: 'Balance transfer', image: '/images/explore/balance-transfer.webp', icon: 'ArrowLeftRight', href: '/loans#balance-transfer' },
-      { title: 'Credit score', image: '/images/explore/credit-score.webp', icon: 'Gauge', href: '/loans#credit-score' },
-      { title: 'Home insurance', image: '/images/explore/home-insurance.webp', icon: 'Shield', href: '/loans#insurance' },
+      { title: 'Home loan', image: '/images/explore/loan-home.webp', photo: true, icon: 'Home', href: '/loans' },
+      { title: 'Loan against property', image: '/images/explore/loan-lap.webp', photo: true, icon: 'Landmark', href: '/loans#lap' },
+      { title: 'Balance transfer', image: '/images/explore/loan-balance.webp', photo: true, icon: 'ArrowLeftRight', href: '/loans#balance-transfer' },
+      { title: 'Credit score', image: '/images/explore/loan-credit.webp', photo: true, icon: 'Gauge', href: '/loans#credit-score' },
+      { title: 'Home insurance', image: '/images/explore/loan-insurance.webp', photo: true, icon: 'Shield', href: '/loans#insurance' },
     ],
   },
   {

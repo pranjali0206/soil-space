@@ -50,3 +50,23 @@ Pexels License (free commercial use, no attribution required; don't imply the pe
 | Video inspection | `video-inspection.webp` (4:3) | https://www.pexels.com/photo/29813939/ |
 | TDS & repatriation guidance | `tds.webp` (4:3) | https://www.pexels.com/photo/8566288/ |
 | Calls in your time zone | `time-zone.webp` (4:3) | https://www.pexels.com/photo/7653458/ |
+
+## Explore → Buy, Sell, Loans rows: real Indian homes (added 2026-11-27)
+
+Replaces the Higgsfield clay renders on these three rows, at your request (the renders stay in `public/images/explore/` if you want them back). Pexels License, same terms as above. 600×480 WebP crops in `public/images/explore/`; originals in `media/raw/homes/` (gitignored).
+
+| Row | Card | File | Pexels photo |
+|---|---|---|---|
+| Buy | Homes under ₹1 Cr | `buy-under-1cr.webp` | https://www.pexels.com/photo/7672059/ (mid-rise apartments) |
+| Buy | Premium homes | `buy-premium.webp` | https://www.pexels.com/photo/16583796/ (residential tower) |
+| Buy | Luxury & Platinum | `buy-luxury.webp` | https://www.pexels.com/photo/4497544/ (villa with pool, Arpora, Goa) |
+| Buy | New projects | `buy-new-projects.webp` | https://www.pexels.com/photo/15063590/ (construction site) |
+| Buy | Bank auction properties | `buy-auction.webp` | https://www.pexels.com/photo/20155578/ (older high-rise) |
+| Sell | Check value | `sell-check-value.webp` | https://www.pexels.com/photo/21069093/ (laterite bungalow, Sahyadri) |
+| Sell | Fix my papers | `sell-fix-papers.webp` | https://www.pexels.com/photo/28242879/ (bungalow in greenery, Karnataka) |
+| Sell | Sell & upgrade | `sell-upgrade-photo.webp` | https://www.pexels.com/photo/31737860/ (modern house at night) |
+| Loans | Home loan | `loan-home.webp` | https://www.pexels.com/photo/29120121/ (traditional Kerala house) |
+| Loans | Loan against property | `loan-lap.webp` | https://www.pexels.com/photo/30778230/ (Kerala riverside homes) |
+| Loans | Balance transfer | `loan-balance.webp` | https://www.pexels.com/photo/4890695/ (apartment block) |
+| Loans | Credit score | `loan-credit.webp` | https://www.pexels.com/photo/11363688/ (flat balconies) |
+| Loans | Home insurance | `loan-insurance.webp` | https://www.pexels.com/photo/16796326/ (house before a storm, Srinagar) |
