@@ -263,8 +263,9 @@ export default function SellEasyWay() {
                       className="group relative flex w-full items-start gap-3.5 rounded-xl py-2.5 text-left md:py-3"
                     >
                       <span
+                        data-on={on ? '' : undefined}
                         className={cn(
-                          'mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border transition-colors duration-300 motion-reduce:transition-none',
+                          'es-pulse mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border transition-colors duration-300 motion-reduce:transition-none',
                           on ? 'border-transparent bg-olive text-white' : 'border-hairline bg-white text-ink-muted group-hover:text-brown'
                         )}
                       >

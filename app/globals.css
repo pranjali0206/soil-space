@@ -928,6 +928,42 @@ dialog.es-sheet[open] {
   will-change: transform;
 }
 
+/* Step pulse: when a step switches on, its badge pops once and a thin olive
+   ring spreads and fades. Flat, transform/opacity only; ends at rest. */
+.es-pulse {
+  position: relative;
+}
+.es-pulse::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  border: 2px solid var(--olive);
+  opacity: 0;
+  pointer-events: none;
+}
+[data-on] > .es-pulse,
+.es-pulse[data-on] {
+  animation: es-pop 0.45s var(--ease-earth);
+}
+[data-on] > .es-pulse::after,
+.es-pulse[data-on]::after {
+  animation: es-ring 0.8s var(--ease-earth);
+}
+@keyframes es-pop {
+  40% { scale: 1.14; }
+}
+@keyframes es-ring {
+  from { opacity: 0.7; transform: scale(1); }
+  to { opacity: 0; transform: scale(1.6); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .es-pulse,
+  .es-pulse::after {
+    animation: none !important;
+  }
+}
+
 /* 24-hour dial ticks: pale until their hour has passed */
 .es-tick {
   stroke: var(--hairline);

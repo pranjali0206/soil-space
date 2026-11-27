@@ -75,7 +75,7 @@ export default function PromiseClock() {
                 data-on=""
                 className="group flex items-center gap-2.5 rounded-xl border border-hairline px-2.5 py-2 lg:items-start lg:gap-4 lg:rounded-none lg:border-x-0 lg:border-t-0 lg:px-0 lg:py-3 lg:last:border-b-0"
               >
-                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border-2 border-hairline text-[12px] font-bold text-ink-muted tabular-nums transition-colors duration-300 group-data-[on]:border-olive group-data-[on]:bg-olive group-data-[on]:text-white motion-reduce:transition-none lg:mt-0.5 lg:h-8 lg:w-8 lg:text-[13px]">
+                <span className="es-pulse flex h-7 w-7 shrink-0 items-center justify-center rounded-full border-2 border-hairline text-[12px] font-bold text-ink-muted tabular-nums transition-colors duration-300 group-data-[on]:border-olive group-data-[on]:bg-olive group-data-[on]:text-white motion-reduce:transition-none lg:mt-0.5 lg:h-8 lg:w-8 lg:text-[13px]">
                   {i + 1}
                 </span>
                 <div className="min-w-0">
