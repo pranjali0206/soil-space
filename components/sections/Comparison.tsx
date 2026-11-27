@@ -29,8 +29,15 @@ function KeysOverlay({ className }: { className?: string }) {
 function Row({ title, pill, variant }: { title: string; pill?: string; variant: 'earth' | 'trad' }) {
   const isEarth = variant === 'earth'
   return (
-    <li className={cn('flex items-center gap-2 rounded-xl border border-hairline px-3 py-2.5', isEarth ? 'bg-white' : 'bg-bg-warm')}>
-      <span className={cn('min-w-0 flex-1 truncate text-[13.5px] font-semibold', isEarth ? 'text-brown' : 'text-ink-muted')}>{title}</span>
+    // Phones: the pill drops under the title so the full step name always shows.
+    // From sm the columns are wide enough for one line.
+    <li
+      className={cn(
+        'flex flex-col items-start gap-1.5 rounded-xl border border-hairline px-3 py-2.5 sm:flex-row sm:items-center sm:gap-2',
+        isEarth ? 'bg-white' : 'bg-bg-warm'
+      )}
+    >
+      <span className={cn('min-w-0 text-[13.5px] leading-snug font-semibold sm:flex-1 sm:truncate', isEarth ? 'text-brown' : 'text-ink-muted')}>{title}</span>
       {pill && (
         <span className={cn('shrink-0 rounded-full px-2.5 py-0.5 text-[11px] font-semibold tabular-nums', isEarth ? 'bg-ivory text-olive' : 'bg-white text-ink-muted')}>
           {pill}
