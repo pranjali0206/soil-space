@@ -19,3 +19,9 @@ Each was cropped to 5:4 and exported as WebP; originals are in `media/raw/proper
 ## Other images
 - `public/images/explore/*` (Buy/Sell/Loans clay renders) and the Silver tier cleanup: generated with Higgsfield, see `media/CREDIT_LEDGER.md`.
 - `public/images/tiers/*`, `public/images/polaroid-family.jpg`, the hero film and the step clips: supplied by you. Confirm you hold the rights / model releases before launch.
+
+## Explore → Buy row (added 2026-11-27)
+
+Supplied by you as one 2×3 grid (source kept in `media/raw/cards/buy-grid.png`, gitignored) and split with `node scripts/split-grid.mjs` (gutters detected automatically, white edges trimmed, WebP q82): `public/images/cards/buy-under-1cr.webp`, `buy-premium.webp`, `buy-luxury.webp`, `buy-new-projects.webp`, `buy-bank-auction.webp`, `buy-commercial.webp`. They show the same man (and a boy) in every frame. Confirm you hold the rights and a model release (or that they are AI-generated, in which case they must never be presented as a real customer or team member — brief §9.5) before launch.
+
+The Buy row's earlier clay renders (`public/images/explore/homes-under-1cr.webp`, `premium-homes`, `luxury-platinum`, `new-projects`, `bank-auction`) are now unused but kept.

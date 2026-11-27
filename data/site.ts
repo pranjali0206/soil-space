@@ -20,6 +20,8 @@ export interface CardRow {
   title: string
   pill?: string
   tone: 'burgundy' | 'olive' | 'brown'
+  /** 'photo': full-photo 16:10 cards (title label, pill, arrow button) instead of art + icon cards */
+  layout?: 'photo'
   cards: CardRowCard[]
 }
 
@@ -227,13 +229,15 @@ export const cardRows: CardRow[] = [
     id: 'buy',
     title: 'Buy',
     pill: 'Every listing verified',
+    layout: 'photo',
     tone: 'olive',
     cards: [
-      { title: 'Homes under ₹1 Cr', image: '/images/explore/homes-under-1cr.webp', icon: 'Home', href: '/buy#under-1cr' },
-      { title: 'Premium homes', image: '/images/explore/premium-homes.webp', icon: 'Building2', href: '/buy#premium' },
-      { title: 'Luxury & Platinum', pill: 'Private', image: '/images/explore/luxury-platinum.webp', icon: 'Gem', href: '/platinum' },
-      { title: 'New projects', pill: 'New', image: '/images/explore/new-projects.webp', icon: 'Sparkles', href: '/buy#new-projects' },
-      { title: 'Bank auction properties', image: '/images/explore/bank-auction.webp', icon: 'Landmark', href: '/invest#auctions' },
+      { title: 'Homes under ₹1 Cr', image: '/images/cards/buy-under-1cr.webp', icon: 'Home', href: '/buy#under-1cr' },
+      { title: 'Premium homes', image: '/images/cards/buy-premium.webp', icon: 'Building2', href: '/buy#premium' },
+      { title: 'Luxury & Platinum', pill: 'Private', image: '/images/cards/buy-luxury.webp', icon: 'Gem', href: '/platinum' },
+      { title: 'New projects', pill: 'New', image: '/images/cards/buy-new-projects.webp', icon: 'Sparkles', href: '/buy#new-projects' },
+      { title: 'Bank auction properties', image: '/images/cards/buy-bank-auction.webp', icon: 'Landmark', href: '/invest#auctions' },
+      { title: 'Commercial spaces', image: '/images/cards/buy-commercial.webp', icon: 'Building2', href: '/commercial' },
     ],
   },
   {

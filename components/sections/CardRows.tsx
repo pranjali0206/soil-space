@@ -92,6 +92,40 @@ function ExploreCard({ card, tone }: { card: CardRowCard; tone: CardRow['tone'] 
   )
 }
 
+/** Full-photo card (Buy row): 16:10 photo, title label top-left, pill top-right, olive arrow bottom-right. */
+function PhotoCard({ card }: { card: CardRowCard }) {
+  return (
+    <Link
+      href={card.href}
+      data-cursor="view"
+      data-tilt
+      data-ripple
+      className="group relative block aspect-[16/10] w-[300px] shrink-0 snap-start overflow-hidden rounded-[20px] border border-hairline bg-bg-warm hover:shadow-lifted md:w-[352px]"
+    >
+      <Image
+        src={card.image as string}
+        alt=""
+        fill
+        sizes="(min-width: 768px) 352px, 300px"
+        className="object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04] motion-reduce:transition-none"
+      />
+      {/* solid label so the title stays legible over any part of the photo */}
+      <h3 className="font-heading absolute top-3 left-3 max-w-[70%] rounded-full bg-white px-3.5 py-1.5 text-[15px] leading-tight font-bold text-brown md:text-[16px]">
+        {card.title}
+      </h3>
+      {card.pill && (
+        <span className="absolute top-3 right-3 rounded-full bg-burgundy px-2.5 py-1 text-[11px] font-bold text-white">{card.pill}</span>
+      )}
+      <span
+        aria-hidden="true"
+        className="absolute right-3 bottom-3 flex h-10 w-10 items-center justify-center rounded-full bg-olive text-white transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none"
+      >
+        <ArrowUpRight className="h-5 w-5" strokeWidth={2} />
+      </span>
+    </Link>
+  )
+}
+
 /**
  * Brief §7.9 — Explore. Swipeable rows of sub-products with 3D tilt, image
  * zoom and the "View" cursor. Server component; the client parts are the
@@ -120,9 +154,13 @@ export default function CardRows() {
                 )}
               </div>
               <ScrollRow label={row.title}>
-                {row.cards.map((card) => (
-                  <ExploreCard key={card.title} card={card} tone={row.tone} />
-                ))}
+                {row.cards.map((card) =>
+                  row.layout === 'photo' && card.image ? (
+                    <PhotoCard key={card.title} card={card} />
+                  ) : (
+                    <ExploreCard key={card.title} card={card} tone={row.tone} />
+                  )
+                )}
               </ScrollRow>
             </div>
           ))}
