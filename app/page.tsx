@@ -13,20 +13,16 @@ import Hero from '@/components/sections/Hero'
 import CategoryStrip from '@/components/sections/CategoryStrip'
 
 // Below-the-fold sections ship as separate chunks (SSR kept) to spread hydration work
+const CardRows = dynamic(() => import('@/components/sections/CardRows'))
 const SellEasyWay = dynamic(() => import('@/components/sections/SellEasyWay'))
-const TrustWhy = dynamic(() => import('@/components/sections/TrustWhy'))
 const Comparison = dynamic(() => import('@/components/sections/Comparison'))
 const CheckValueBand = dynamic(() => import('@/components/sections/CheckValueBand'))
-const CardRows = dynamic(() => import('@/components/sections/CardRows'))
 const TierCards = dynamic(() => import('@/components/sections/TierCards'))
-const EarthInvest = dynamic(() => import('@/components/sections/EarthInvest'))
-const CalculatorSuite = dynamic(() => import('@/components/sections/CalculatorSuite'))
 const NRIBand = dynamic(() => import('@/components/sections/NRIBand'))
+const Stories = dynamic(() => import('@/components/sections/Stories'))
 const Experts = dynamic(() => import('@/components/sections/Experts'))
 const Insights = dynamic(() => import('@/components/sections/Insights'))
-const ConsciousCommitment = dynamic(() => import('@/components/sections/ConsciousCommitment'))
 const GuidesFaq = dynamic(() => import('@/components/sections/GuidesFaq'))
-const Stories = dynamic(() => import('@/components/sections/Stories'))
 const FinalCTA = dynamic(() => import('@/components/sections/FinalCTA'))
 
 /** FAQPage structured data, from the same static data the accordion renders. */
@@ -40,6 +36,22 @@ const faqJsonLd = {
   })),
 }
 
+/*
+ * Page flow (your order, 2026-11-27):
+ *   1 Hero (+ the sticker strip that overlaps its bottom edge)
+ *   2 Everything around your property, in one place   CardRows
+ *   3 Sell your property the easy way                  SellEasyWay
+ *   4 An offer today, not in months                    Comparison
+ *   5 Ready to sell? See what your property is worth   CheckValueBand
+ *   6 Every property has its place                     TierCards
+ *   7 Selling from abroad? We handle it here           NRIBand
+ *   8 Testimonials                                     Stories (Sample until real)
+ *   9 Research                                         Insights
+ *  10 FAQ                                              GuidesFaq
+ *  11 Footer                                           (Final CTA leads into it)
+ * Removed: TrustWhy ("…an explanation"), EarthInvest, CalculatorSuite,
+ * ConsciousCommitment. Their components stay in the repo, unused.
+ */
 export default function Home() {
   return (
     <>
@@ -50,19 +62,15 @@ export default function Home() {
         <main id="main" tabIndex={-1} className="outline-none">
           <Hero />
           <CategoryStrip />
+          <CardRows />
           <SellEasyWay />
           <Comparison />
-          <TrustWhy />
           <CheckValueBand />
-          <CardRows />
-          <EarthInvest />
           <TierCards />
-          <CalculatorSuite />
           <NRIBand />
+          <Stories />
           <Experts />
           <Insights />
-          <ConsciousCommitment />
-          <Stories />
           <GuidesFaq />
           <FinalCTA />
         </main>

@@ -430,3 +430,9 @@ Each item below was your explicit request; together they override parts of the b
 **Not re-run this iteration:** the full act 1–5 interaction suites (they live in a wiped scratchpad and assert the old hero, race clock and trust bar, so they'd need rewriting), Lighthouse, and the over-video contrast pass. Each change was checked with tsc, ESLint, a production build and targeted Playwright checks (0 console errors).
 
 **Superseded by this iteration:** the hero search card, `StepSync.tsx` (deleted), `RaceClock.tsx` (unused), `TrustBar.tsx` (unused), `HeroSearchCard.tsx` (unused).
+
+### New page flow · 2026-11-27 · committed
+Your order: Hero (+ sticker strip) → Everything around your property (`CardRows`) → Sell your property the easy way → An offer today, not in months → Ready to sell? (`CheckValueBand`) → Every property has its place (`TierCards`) → Selling from abroad (`NRIBand`) → Testimonials (`Stories`) → Research (`Insights`) → FAQ (`GuidesFaq`) → Footer.
+- **Removed from the page:** `TrustWhy` ("…deserves an explanation"), `EarthInvest`, `CalculatorSuite`, `ConsciousCommitment`. Components kept in the repo.
+- **Kept although not in your list (awaiting your call):** the sticker strip (overlaps the hero), "Meet our experts" (after testimonials), and the Final CTA (leads into the footer).
+- **LAUNCH BLOCKER — testimonials:** `SHOW_REVIEWS` is now `true` but `data/stories.ts` still holds 3 SAMPLE quotes. Every card and the section carry a visible Sample tag. Replace them with real, consented stories, or set the flag back to `false`, before launch.

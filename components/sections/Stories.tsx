@@ -1,5 +1,6 @@
-import { stories, storiesSectionTitle } from '@/data/stories'
+import { stories, storiesSectionTitle, storiesSampleNote } from '@/data/stories'
 import { SHOW_REVIEWS } from '@/lib/flags'
+import SampleTag from '@/components/ui/SampleTag'
 
 const tierStyles: Record<string, string> = {
   Silver: 'border border-hairline bg-white text-brown',
@@ -20,10 +21,15 @@ export default function Stories() {
         <h2
           id="stories-heading"
           data-reveal
-          className="es-sparkle es-sparkle-center font-heading mb-12 text-center text-[32px] leading-[1.08] font-bold text-brown md:text-[52px]"
+          className="es-sparkle es-sparkle-center font-heading text-center text-[32px] leading-[1.08] font-bold text-brown md:text-[52px]"
         >
           {storiesSectionTitle}
         </h2>
+        {/* Honesty: these are placeholders until real, consented stories arrive */}
+        <p className="mx-auto mt-4 mb-12 flex max-w-xl flex-wrap items-center justify-center gap-2 text-center text-sm text-ink-muted">
+          <SampleTag />
+          {storiesSampleNote}
+        </p>
 
         <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
           {stories.map((story, i) => (
@@ -33,6 +39,7 @@ export default function Stories() {
               data-reveal-delay={String(i * 0.08)}
               className="flex h-full flex-col gap-5 rounded-[28px] border border-hairline bg-bg-warm p-6 shadow-card"
             >
+                <SampleTag className="w-fit" />
                 <blockquote className="flex-1 text-[15px] leading-relaxed text-ink">
                   &ldquo;{story.quote}&rdquo;
                 </blockquote>

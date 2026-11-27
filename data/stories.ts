@@ -14,7 +14,11 @@ export interface Story {
 
 export const storiesSectionTitle = 'Families who moved forward with us'
 
+/** Shown under the heading while the entries below are still samples. */
+export const storiesSampleNote = 'Sample stories — real, consented customer stories replace these before launch.'
+
 // SAMPLE — replace before launch. These are illustrative stubs, not real customers.
+// TODO: REAL DATA — every card shows a visible Sample tag until this is replaced.
 export const stories: Story[] = [
   {
     initials: 'RK',
@@ -22,7 +26,7 @@ export const stories: Story[] = [
     city: 'Delhi NCR',
     tier: 'Silver',
     quote:
-      'The offer came the day after inspection, exactly as promised. [SAMPLE]',
+      'The offer came the day after inspection, exactly as promised.',
   },
   {
     initials: 'SM',
@@ -30,7 +34,7 @@ export const stories: Story[] = [
     city: 'Pune',
     tier: 'Gold',
     quote:
-      'One team handled everything from the legal check to namantaran. [SAMPLE]',
+      'One team handled everything from the legal check to namantaran.',
   },
   {
     initials: 'AV',
@@ -38,6 +42,6 @@ export const stories: Story[] = [
     city: 'Hyderabad',
     tier: 'Platinum',
     quote:
-      'Our land parcel was handled quietly and professionally. [SAMPLE]',
+      'Our land parcel was handled quietly and professionally.',
   },
 ]
