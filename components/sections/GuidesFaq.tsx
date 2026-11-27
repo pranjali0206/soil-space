@@ -3,6 +3,7 @@ import Image from 'next/image'
 import { ArrowRight, Plus } from 'lucide-react'
 import TextRollButton from '@/components/motion/TextRollButton'
 import SampleTag from '@/components/ui/SampleTag'
+import FaqMotion from '@/components/motion/FaqMotion'
 import { articles, articlesSection, guidesFaqSection } from '@/data/articles'
 import { faqs, faqSectionCta, faqSectionSub, faqSectionTitle } from '@/data/faqs'
 
@@ -78,7 +79,7 @@ export default function GuidesFaq() {
 
           {/* FAQ */}
           <div>
-            <div className="divide-y divide-hairline rounded-[28px] border border-hairline bg-white px-5 shadow-card md:px-8">
+            <div id="faq-list" className="divide-y divide-hairline rounded-[28px] border border-hairline bg-white px-5 shadow-card md:px-8">
               {faqs.map((f, i) => (
                 <details key={f.question} name="faq" open={i === 0} className="es-faq group">
                   <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-4 text-left [&::-webkit-details-marker]:hidden">
@@ -94,6 +95,7 @@ export default function GuidesFaq() {
                 </details>
               ))}
             </div>
+            <FaqMotion rootId="faq-list" />
             <div className="mt-6">
               <TextRollButton variant="outline-brown" href={faqSectionCta.href} arrow>
                 {faqSectionCta.label}
