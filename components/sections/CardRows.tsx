@@ -92,7 +92,7 @@ function ExploreCard({ card, tone }: { card: CardRowCard; tone: CardRow['tone'] 
   )
 }
 
-/** Full-photo card (Buy row): 16:10 photo, title label top-left, pill top-right, olive arrow bottom-right. */
+/** Full-photo card (every row): the photo fills the card; title label top-left, pill top-right, olive arrow bottom-right. */
 function PhotoCard({ card }: { card: CardRowCard }) {
   return (
     <Link
@@ -101,17 +101,17 @@ function PhotoCard({ card }: { card: CardRowCard }) {
       data-tilt
       data-ripple
       data-clip
-      className="group relative block aspect-[16/10] w-[300px] shrink-0 snap-start overflow-hidden rounded-[20px] border border-hairline bg-bg-warm hover:shadow-lifted md:w-[352px]"
+      className="group relative block aspect-[16/10] w-[300px] shrink-0 snap-start overflow-hidden rounded-[24px] border border-hairline bg-bg-warm hover:-translate-y-1.5 hover:shadow-lifted active:scale-[0.97] md:w-[352px]"
     >
       <Image
         src={card.image as string}
         alt=""
         fill
         sizes="(min-width: 768px) 352px, 300px"
-        className="object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04] motion-reduce:transition-none"
+        className="object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03] motion-reduce:transition-none"
       />
       {/* solid label so the title stays legible over any part of the photo */}
-      <h3 className="font-heading absolute top-3 left-3 max-w-[70%] rounded-full bg-white px-3.5 py-1.5 text-[15px] leading-tight font-bold text-brown md:text-[16px]">
+      <h3 className="font-heading absolute top-3 left-3 max-w-[68%] rounded-xl bg-white px-3 py-1.5 text-[15px] leading-tight font-bold text-brown md:text-[16px]">
         {card.title}
       </h3>
       {card.pill && (

@@ -14,7 +14,7 @@ Real stock photos from **Pexels**, under the [Pexels License](https://www.pexels
 | RERA project check | `public/images/explore/pc-rera.webp` | https://www.pexels.com/photo/high-rise-construction-site-with-tower-crane-34637957/ |
 | Property tax & dues | `public/images/explore/pc-property-tax.webp` | https://www.pexels.com/photo/two-people-doing-paperwork-and-computing-taxes-6963053/ |
 
-Each was cropped to 5:4 and exported as WebP; originals are in `media/raw/property-check/` (gitignored).
+Each is cropped to 16:10 (880×550) for the full-photo cards and exported as WebP; originals are in `media/raw/property-check/` (gitignored).
 
 ## Other images
 - `public/images/explore/*` (Buy/Sell/Loans clay renders) and the Silver tier cleanup: generated with Higgsfield, see `media/CREDIT_LEDGER.md`.
@@ -53,7 +53,7 @@ Pexels License (free commercial use, no attribution required; don't imply the pe
 
 ## Explore → Buy, Sell, Loans rows: real Indian homes (added 2026-11-27)
 
-Replaces the Higgsfield clay renders on these three rows, at your request (the renders stay in `public/images/explore/` if you want them back). Pexels License, same terms as above. 600×480 WebP crops in `public/images/explore/`; originals in `media/raw/homes/` (gitignored).
+Replaces the Higgsfield clay renders on these three rows, at your request (the renders stay in `public/images/explore/` if you want them back). Pexels License, same terms as above. 16:10 (880×550) WebP crops in `public/images/explore/`, shown as full-photo cards; originals in `media/raw/homes/` (gitignored).
 
 | Row | Card | File | Pexels photo |
 |---|---|---|---|

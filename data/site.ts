@@ -264,6 +264,7 @@ export const cardRows: CardRow[] = [
     title: 'Buy',
     pill: 'Every listing verified',
     tone: 'olive',
+    layout: 'photo',
     cards: [
       { title: 'Homes under ₹1 Cr', image: '/images/explore/buy-under-1cr.webp', photo: true, icon: 'Home', href: '/buy#under-1cr' },
       { title: 'Premium homes', image: '/images/explore/buy-premium.webp', photo: true, icon: 'Building2', href: '/buy#premium' },
@@ -276,6 +277,7 @@ export const cardRows: CardRow[] = [
     id: 'sell',
     title: 'Sell',
     tone: 'burgundy',
+    layout: 'photo',
     cards: [
       { title: 'Check value', image: '/images/explore/sell-check-value.webp', photo: true, icon: 'Calculator', href: '/sell#check-value' },
       { title: 'Fix my papers', pill: 'Popular', image: '/images/explore/sell-fix-papers.webp', photo: true, icon: 'FileCheck', href: '/property-check#fix-papers' },
@@ -286,6 +288,7 @@ export const cardRows: CardRow[] = [
     id: 'loans',
     title: 'Loans',
     tone: 'brown',
+    layout: 'photo',
     cards: [
       { title: 'Home loan', image: '/images/explore/loan-home.webp', photo: true, icon: 'Home', href: '/loans' },
       { title: 'Loan against property', image: '/images/explore/loan-lap.webp', photo: true, icon: 'Landmark', href: '/loans#lap' },
@@ -298,6 +301,7 @@ export const cardRows: CardRow[] = [
     id: 'check',
     title: 'Property check',
     tone: 'olive',
+    layout: 'photo',
     cards: [
       { title: 'Title report', image: '/images/explore/pc-title-report.webp', photo: true, icon: 'FileSearch', href: '/property-check#title' },
       { title: 'Encumbrance check', image: '/images/explore/pc-encumbrance.webp', photo: true, icon: 'ShieldCheck', href: '/property-check#encumbrance' },
