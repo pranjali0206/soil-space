@@ -37,6 +37,8 @@
   ],
   "exclude": [
     "node_modules",
-    "_legacy-vite"
+    "_legacy-vite",
+    ".open-next",
+    ".wrangler"
   ]
 }

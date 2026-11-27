@@ -1,0 +1,31 @@
+/**
+ * Cloudflare Workers deploy (OpenNext adapter).
+ * Worker name must match the Worker in the Cloudflare dashboard: soil-space.
+ * Cloudflare build settings: build `npx opennextjs-cloudflare build`,
+ * deploy `npx opennextjs-cloudflare deploy`.
+ */
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "soil-space",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-11-23",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "services": [
+    {
+      // the Worker calls itself for some internal routing; must be this Worker's own name
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "soil-space"
+    }
+  ],
+  // next/image optimisation through Cloudflare Images
+  "images": {
+    "binding": "IMAGES"
+  },
+  "observability": {
+    "enabled": true
+  }
+}
