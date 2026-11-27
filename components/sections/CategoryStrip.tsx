@@ -69,8 +69,8 @@ export default function CategoryStrip() {
           <ul className="-mx-3 mt-6 flex snap-x snap-mandatory gap-2 overflow-x-auto px-3 pt-3 pb-1 text-left [scrollbar-width:none] md:mx-0 md:mt-8 md:grid md:snap-none md:grid-cols-4 md:gap-y-6 md:overflow-visible md:px-0 lg:grid-cols-8 lg:gap-1 [&::-webkit-scrollbar]:hidden">
             {categoryTabs.map((tab, i) => (
               <li key={tab.id} className="es-fade-up shrink-0 snap-start" style={{ animationDelay: `${0.45 + i * 0.06}s` }}>
-                <Link href={tab.href} data-ripple className="es-lift group relative flex w-[92px] flex-col items-center gap-2.5 rounded-[24px] px-1 py-1 md:w-auto">
-                  <span className="relative flex h-[76px] w-[76px] items-center justify-center rounded-[24px] border border-hairline bg-white md:h-[84px] md:w-[84px]">
+                <Link href={tab.href} data-ripple className="es-lift-tilt group relative flex w-[92px] flex-col items-center gap-2.5 rounded-[24px] px-1 py-1 md:w-auto">
+                  <span className="es-tilt-face relative flex h-[76px] w-[76px] items-center justify-center rounded-[24px] border border-hairline bg-white md:h-[84px] md:w-[84px]">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={STICKERS[tab.id] ?? '/icons/home.png'}

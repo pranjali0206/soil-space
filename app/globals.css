@@ -319,6 +319,37 @@ dialog.es-sheet[open] {
   }
 }
 
+/* Category strip: 4px lift + a slight sticker tilt on hover, a 0.97 press on tap.
+   translate/rotate/scale properties, so nothing fights another transform. */
+.es-lift-tilt {
+  transition:
+    translate var(--dur-micro) var(--ease-earth),
+    scale 0.15s var(--ease-earth);
+}
+.es-lift-tilt .es-tilt-face {
+  transition: rotate 0.25s var(--ease-earth);
+}
+.es-lift-tilt:active {
+  scale: 0.97;
+}
+@media (hover: hover) and (pointer: fine) {
+  .es-lift-tilt:hover {
+    translate: 0 -4px;
+  }
+  .es-lift-tilt:hover .es-tilt-face {
+    rotate: -4deg;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .es-lift-tilt,
+  .es-lift-tilt .es-tilt-face {
+    transition: none;
+    translate: none !important;
+    rotate: none !important;
+    scale: none !important;
+  }
+}
+
 /* Reading progress — scroll-driven, zero JS */
 .es-progress {
   position: fixed;
