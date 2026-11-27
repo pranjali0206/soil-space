@@ -114,7 +114,7 @@ export default function Comparison() {
                   <h3 className="font-heading text-lg font-bold text-olive sm:text-xl">{earthColumnHeader}</h3>
                   <span className="rounded-full bg-olive px-2.5 py-0.5 text-[11px] font-bold text-white">{raceBadges.earth.label}</span>
                 </div>
-                <ol className="flex flex-col gap-2">
+                <ol data-stagger className="flex flex-col gap-2">
                   {earthRaceCards.map((c) => (
                     <Row key={c.id} title={earthShort[c.id] ?? c.title} pill={c.pill} variant="earth" />
                   ))}
@@ -127,7 +127,7 @@ export default function Comparison() {
                   <h3 className="font-heading text-lg font-bold text-ink-muted sm:text-xl">{traditionalColumnHeader}</h3>
                   <span className="rounded-full bg-white px-2.5 py-0.5 text-[11px] font-bold text-ink-muted">~4–5 months</span>
                 </div>
-                <ol className="flex flex-col gap-2">
+                <ol data-stagger className="flex flex-col gap-2">
                   {traditionalRaceCards.map((c) => (
                     <Row key={c.id} title={tradShort[c.id] ?? c.title} pill={c.pill} variant="trad" />
                   ))}
