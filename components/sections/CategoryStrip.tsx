@@ -38,7 +38,7 @@ const LEAF =
  */
 export default function CategoryStrip() {
   return (
-    <div id="category-strip" className="relative z-10 mt-12 px-4 md:px-8 lg:mt-24">
+    <div id="category-strip" className="relative z-10 mt-12 px-4 md:mt-16 md:px-8">
       <nav
         aria-labelledby="category-strip-heading"
         className="es-rise relative mx-auto max-w-[1180px]"
