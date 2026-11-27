@@ -21,7 +21,7 @@ const STICKERS: Record<string, string> = {
  */
 export default function CategoryStrip() {
   return (
-    <div id="category-strip" className="relative z-10 -mt-12 px-4 md:px-8">
+    <div id="category-strip" className="relative z-10 mt-12 px-4 md:px-8 lg:mt-24">
       <nav
         aria-labelledby="category-strip-heading"
         className="es-rise relative mx-auto max-w-[1180px] rounded-[28px] border border-hairline bg-white"

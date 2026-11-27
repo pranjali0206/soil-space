@@ -26,6 +26,8 @@ interface CinematicVideoProps {
   className?: string
   /** 'cover' fills the section; 'contain' is for strips. */
   fit?: 'cover' | 'contain'
+  /** extra classes for the pause button, e.g. to move it clear of an overlapping card */
+  pauseClassName?: string
 }
 
 type Connection = { saveData?: boolean; effectiveType?: string }
@@ -44,6 +46,7 @@ export default function CinematicVideo({
   isHero = false,
   className,
   fit = 'cover',
+  pauseClassName,
 }: CinematicVideoProps) {
   const wrapRef = useRef<HTMLDivElement>(null)
   const videoRef = useRef<HTMLVideoElement>(null)
@@ -174,7 +177,7 @@ export default function CinematicVideo({
         <button
           type="button"
           onClick={togglePause}
-          className="absolute bottom-4 right-4 z-20 inline-flex h-11 w-11 items-center justify-center rounded-full border border-ivory bg-brown text-white transition-colors hover:bg-burgundy"
+          className={cn('absolute right-4 bottom-4 z-20 inline-flex h-11 w-11 items-center justify-center rounded-full border border-ivory bg-brown text-white transition-colors hover:bg-burgundy', pauseClassName)}
         >
           {paused ? (
             <Play className="ml-0.5 h-4 w-4 fill-current" aria-hidden="true" />

@@ -238,7 +238,7 @@ function SellPanel({ tab }: { tab: SearchTab }) {
  * Invest, with a sliding indicator. ARIA tabs pattern with roving tabindex and
  * arrow keys. No framer-motion: the indicator is a CSS transform.
  */
-export default function HeroSearchCard() {
+export default function HeroSearchCard({ title, footnote }: { title?: string; footnote?: string } = {}) {
   const [active, setActive] = useState(0)
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([])
   const uid = useId()
@@ -258,6 +258,7 @@ export default function HeroSearchCard() {
 
   return (
     <div className="es-panel w-full rounded-[28px] p-4 text-ink sm:p-5 md:p-6">
+      {title && <p className="font-heading mb-4 text-center text-[20px] leading-snug font-bold text-brown md:text-[22px]">{title}</p>}
       <div
         role="tablist"
         aria-label="What would you like to do?"
@@ -307,6 +308,7 @@ export default function HeroSearchCard() {
           {tab.id === 'sell' ? <SellPanel tab={tab} /> : <SearchPanel tab={tab} />}
         </div>
       ))}
+      {footnote && <p className="mt-4 border-t border-hairline pt-3 text-[12px] leading-relaxed text-ink-muted">{footnote}</p>}
     </div>
   )
 }

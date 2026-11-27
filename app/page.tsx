@@ -8,7 +8,6 @@ import CustomCursor from '@/components/motion/CustomCursor'
 import dynamic from 'next/dynamic'
 import JsonLd from '@/components/seo/JsonLd'
 import { faqs } from '@/data/faqs'
-import { hero } from '@/data/search'
 import Hero from '@/components/sections/Hero'
 import CategoryStrip from '@/components/sections/CategoryStrip'
 
@@ -57,7 +56,8 @@ export default function Home() {
     <>
       <JsonLd data={faqJsonLd} />
       <ScrollProgress />
-      <Header overFilm={Boolean(hero.media)} />
+      {/* Header sits on white above the Cars24-style hero, so it keeps dark text */}
+      <Header overFilm={false} />
       <FooterReveal footer={<Footer />}>
         <main id="main" tabIndex={-1} className="outline-none">
           <Hero />
