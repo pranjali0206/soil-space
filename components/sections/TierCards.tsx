@@ -25,7 +25,7 @@ function TierCard({ tier, index }: { tier: Tier; index: number }) {
         )}
       >
         {/* Photo — on top on phones, filling the right half from md */}
-        <div className="relative aspect-[16/10] md:order-2 md:aspect-auto">
+        <div data-clip className="relative aspect-[16/10] md:order-2 md:aspect-auto">
           <Image
             src={tier.image}
             alt={tier.imageAlt}

@@ -100,6 +100,7 @@ function PhotoCard({ card }: { card: CardRowCard }) {
       data-cursor="view"
       data-tilt
       data-ripple
+      data-clip
       className="group relative block aspect-[16/10] w-[300px] shrink-0 snap-start overflow-hidden rounded-[20px] border border-hairline bg-bg-warm hover:shadow-lifted md:w-[352px]"
     >
       <Image
@@ -144,7 +145,7 @@ export default function CardRows() {
 
         <div className="mt-12 space-y-12 md:mt-16 md:space-y-16">
           {cardRows.map((row) => (
-            <div key={row.id} data-reveal>
+            <div key={row.id} data-reveal data-clip-group>
               <div className="mb-4 flex flex-wrap items-center gap-3">
                 <h3 className="font-heading text-[24px] font-bold text-brown md:text-[30px]">{row.title}</h3>
                 {row.pill && (

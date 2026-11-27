@@ -872,3 +872,65 @@ dialog.es-sheet[open] {
     padding-block: 16px;
   }
 }
+
+/* ===========================================================================
+   Premium motion layer (2026-11-27). Flat colours only.
+   =========================================================================== */
+/* word masks for split headings (MotionProvider) — the padding keeps
+   descenders from being clipped */
+.es-wmask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+.es-w {
+  display: inline-block;
+  will-change: transform;
+}
+
+/* 24-hour dial ticks: pale until their hour has passed */
+.es-tick {
+  stroke: var(--hairline);
+  transition: stroke 0.25s var(--ease-earth);
+}
+.es-tick[data-on] {
+  stroke: var(--burgundy);
+}
+
+/* slow rotation for the dial's outer dots */
+@keyframes es-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.es-spin-slow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: es-spin 90s linear infinite;
+}
+
+/* outlined display words in the ribbon */
+/* white fill painted over a doubled stroke: hides the inner contour lines that
+   variable fonts (Fraunces) show when outlined, leaving a clean 1.5px edge.
+   The ribbon sits on white, so the fill is invisible. */
+.es-outline-text {
+  color: #ffffff;
+  -webkit-text-stroke: 3px var(--brown);
+  paint-order: stroke fill;
+}
+@supports not (-webkit-text-stroke: 1px black) {
+  .es-outline-text {
+    color: var(--brown);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .es-spin-slow {
+    animation: none;
+  }
+  .es-tick {
+    transition: none;
+  }
+}

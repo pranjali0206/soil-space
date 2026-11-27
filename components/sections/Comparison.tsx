@@ -90,7 +90,7 @@ export default function Comparison() {
               </ul>
             </div>
 
-            <figure className="relative mt-9 w-[220px] -rotate-3 rounded-lg bg-white p-2.5 pb-8 shadow-lifted sm:w-[240px]">
+            <figure data-clip className="relative mt-9 w-[220px] -rotate-3 rounded-lg bg-white p-2.5 pb-8 shadow-lifted sm:w-[240px]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/images/polaroid-family.jpg"

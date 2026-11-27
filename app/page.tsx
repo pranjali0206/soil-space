@@ -12,6 +12,8 @@ import Hero from '@/components/sections/Hero'
 import CategoryStrip from '@/components/sections/CategoryStrip'
 
 // Below-the-fold sections ship as separate chunks (SSR kept) to spread hydration work
+const PromiseClock = dynamic(() => import('@/components/sections/PromiseClock'))
+const Ribbon = dynamic(() => import('@/components/sections/Ribbon'))
 const CardRows = dynamic(() => import('@/components/sections/CardRows'))
 const SellEasyWay = dynamic(() => import('@/components/sections/SellEasyWay'))
 const Comparison = dynamic(() => import('@/components/sections/Comparison'))
@@ -37,7 +39,8 @@ const faqJsonLd = {
 
 /*
  * Page flow (your order, 2026-11-27):
- *   1 Hero (+ the sticker strip that overlaps its bottom edge)
+ *   1 Hero (pure film) + the house ("Where would you like to begin?")
+ *     → The 24-hour promise (pinned dial; the one donation line) → ribbon
  *   2 Everything around your property, in one place   CardRows
  *   3 Sell your property the easy way                  SellEasyWay
  *   4 An offer today, not in months                    Comparison
@@ -62,6 +65,8 @@ export default function Home() {
         <main id="main" tabIndex={-1} className="outline-none">
           <Hero />
           <CategoryStrip />
+          <PromiseClock />
+          <Ribbon />
           <CardRows />
           <SellEasyWay />
           <Comparison />

@@ -83,6 +83,100 @@ export default function MotionProvider() {
       )
       pending.forEach((el) => revealIO.observe(el))
 
+      /*
+       * Section headings rise word by word out of a mask. Only plain-text <h2>s
+       * are split (no child elements), the original text moves to aria-label,
+       * and headings already on screen at boot are left exactly as they are.
+       * [data-nosplit] opts out (e.g. a heading with its own scene).
+       */
+      // Text is only rewritten after every chunk has loaded and hydrated —
+      // changing it earlier would be a hydration mismatch for lazy sections.
+      if (document.readyState !== 'complete') {
+        await new Promise((r) => window.addEventListener('load', r, { once: true }))
+        if (cancelled) return
+      }
+      const splitHeads = gsap.utils
+        .toArray<HTMLElement>('main h2:not(.sr-only):not([data-nosplit])')
+        .filter((h) => h.children.length === 0 && (h.textContent ?? '').trim().length > 0 && !onScreen(h))
+      splitHeads.forEach((h) => {
+        const text = h.textContent ?? ''
+        h.setAttribute('aria-label', text.trim())
+        h.textContent = ''
+        for (const part of text.split(/(\s+)/)) {
+          if (!part) continue
+          if (/^\s+$/.test(part)) {
+            h.append(document.createTextNode(' '))
+            continue
+          }
+          const mask = document.createElement('span')
+          mask.className = 'es-wmask'
+          mask.setAttribute('aria-hidden', 'true')
+          const word = document.createElement('span')
+          word.className = 'es-w'
+          word.textContent = part
+          mask.append(word)
+          h.append(mask)
+        }
+        gsap.set(h.querySelectorAll('.es-w'), { yPercent: 110 })
+      })
+      const headIO = new IntersectionObserver(
+        (entries) => {
+          for (const e of entries) {
+            if (!e.isIntersecting) continue
+            headIO.unobserve(e.target)
+            tweens.push(
+              gsap.to(e.target.querySelectorAll('.es-w'), {
+                yPercent: 0,
+                duration: desktop ? 0.95 : 0.7,
+                ease: 'power4.out',
+                stagger: 0.06,
+                clearProps: 'transform',
+              })
+            )
+          }
+        },
+        { rootMargin: '0px 0px -10% 0px' }
+      )
+      splitHeads.forEach((h) => headIO.observe(h))
+
+      /*
+       * Curtain reveals for photos: [data-clip] opens upward while its image
+       * settles from a slight zoom. Cards inside a horizontal row are revealed
+       * together when the row ([data-clip-group]) enters, since cards scrolled
+       * off to the side never intersect on their own.
+       */
+      const clipFrom = { clipPath: 'inset(100% 0% 0% 0%)' }
+      const clips = gsap.utils.toArray<HTMLElement>('[data-clip]').filter((el) => !onScreen(el))
+      gsap.set(clips, clipFrom)
+      gsap.set(clips.map((c) => c.querySelector('img')).filter(Boolean), { scale: 1.14 })
+      const openClips = (els: HTMLElement[]) => {
+        tweens.push(
+          gsap.to(els, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.1, ease: 'power3.inOut', stagger: 0.08, clearProps: 'clipPath' }),
+          gsap.to(els.map((c) => c.querySelector('img')).filter(Boolean), { scale: 1, duration: 1.5, ease: 'power3.out', stagger: 0.08, clearProps: 'transform' })
+        )
+      }
+      const clipIO = new IntersectionObserver(
+        (entries) => {
+          for (const e of entries) {
+            if (!e.isIntersecting) continue
+            clipIO.unobserve(e.target)
+            const group = e.target as HTMLElement
+            const els = group.matches('[data-clip-group]')
+              ? Array.from(group.querySelectorAll<HTMLElement>('[data-clip]')).filter((c) => clips.includes(c))
+              : [group]
+            openClips(els)
+          }
+        },
+        { rootMargin: '0px 0px -12% 0px' }
+      )
+      const groups = new Set<HTMLElement>()
+      clips.forEach((c) => {
+        const g = c.closest<HTMLElement>('[data-clip-group]')
+        if (g) groups.add(g)
+        else clipIO.observe(c)
+      })
+      groups.forEach((g) => clipIO.observe(g))
+
       // Self-drawing line icons and growing bars: [data-draw] gets .es-drawn once in view
       const drawIO = new IntersectionObserver(
         (entries) => {
@@ -152,6 +246,8 @@ export default function MotionProvider() {
       cleanup = () => {
         mm.revert()
         revealIO.disconnect()
+        headIO.disconnect()
+        clipIO.disconnect()
         drawIO.disconnect()
         groupIO.disconnect()
         watchNew.disconnect()
