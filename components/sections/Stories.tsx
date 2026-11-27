@@ -31,12 +31,10 @@ export default function Stories() {
           {storiesSampleNote}
         </p>
 
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+        <div data-stagger className="grid grid-cols-1 gap-6 md:grid-cols-3">
           {stories.map((story, i) => (
             <figure
               key={story.name}
-              data-reveal
-              data-reveal-delay={String(i * 0.08)}
               className="flex h-full flex-col gap-5 rounded-[28px] border border-hairline bg-bg-warm p-6 shadow-card"
             >
                 <SampleTag className="w-fit" />
