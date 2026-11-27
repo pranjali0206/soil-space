@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { Calculator, Camera, FileText, Play, ShieldCheck, Stamp, Wallet, type LucideIcon } from 'lucide-react'
+import { Calculator, Camera, FileText, Pause, Play, ShieldCheck, Stamp, Wallet, type LucideIcon } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import TextRollButton from '@/components/motion/TextRollButton'
 import { sellSteps, sellSectionEyebrow, sellSectionTitle, sellSectionIntro, sellStepsCta } from '@/data/steps'
@@ -35,13 +35,14 @@ function StepVisual({ index, active }: { index: number; active: boolean }) {
 
   if (media.video) {
     return (
+      // No `loop`: the step advances when its clip ends (see the tick in SellEasyWay)
       <video
         ref={videoRef}
+        data-step={index}
         className="h-full w-full object-cover"
         src={media.video}
         poster={media.poster ?? undefined}
         muted
-        loop
         playsInline
         preload={active ? 'auto' : 'metadata'}
         aria-hidden="true"
@@ -65,8 +66,8 @@ function StepVisual({ index, active }: { index: number; active: boolean }) {
   )
 }
 
-/* counter + handwritten caption drawn over a media frame */
-function MediaOverlay({ index }: { index: number }) {
+/* counter + handwritten caption + pause/play drawn over a media frame */
+function MediaOverlay({ index, paused, onToggle }: { index: number; paused: boolean; onToggle: () => void }) {
   return (
     <>
       <span className="absolute top-4 right-4 z-20 rounded-full bg-white px-2.5 py-1 text-[11px] font-bold text-brown tabular-nums">
@@ -75,6 +76,16 @@ function MediaOverlay({ index }: { index: number }) {
       <figure className="absolute bottom-4 left-4 z-20 max-w-[62%] -rotate-2 rounded-xl bg-white px-3.5 py-2 shadow-lifted">
         <figcaption className="font-heading text-[15px] leading-snug text-brown italic">{sellStepMedia[index].caption}</figcaption>
       </figure>
+      {/* WCAG 2.2.2: moving content needs a way to stop it */}
+      <button
+        type="button"
+        onClick={onToggle}
+        aria-pressed={paused}
+        className="absolute right-4 bottom-4 z-20 inline-flex h-10 w-10 items-center justify-center rounded-full bg-brown text-white transition-colors hover:bg-burgundy motion-reduce:transition-none"
+      >
+        {paused ? <Play className="ml-0.5 h-4 w-4 fill-current" aria-hidden="true" /> : <Pause className="h-4 w-4 fill-current" aria-hidden="true" />}
+        <span className="sr-only">{paused ? 'Play the steps' : 'Pause the steps'}</span>
+      </button>
     </>
   )
 }
@@ -90,10 +101,22 @@ function MediaOverlay({ index }: { index: number }) {
 export default function SellEasyWay() {
   const [active, setActive] = useState(0)
   const [isMobile, setIsMobile] = useState(false)
+  const [paused, setPaused] = useState(false) // the visitor's pause button
+  const activeRef = useRef(0)
   const pausedRef = useRef(false)
+  const inViewRef = useRef(false) // nothing runs while the section is off-screen
   const reducedRef = useRef(false)
   const barRef = useRef<HTMLSpanElement | null>(null)
   const resetRef = useRef<() => void>(() => {})
+
+  // only advance while the section is on screen, so visitors never arrive mid-way
+  useEffect(() => {
+    const el = document.getElementById(ROOT_ID)
+    if (!el) return
+    const io = new IntersectionObserver(([e]) => (inViewRef.current = e.isIntersecting), { threshold: 0.25 })
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
 
   // layout: inline media on narrow screens, side panel from lg (1024px)
   useEffect(() => {
@@ -114,21 +137,54 @@ export default function SellEasyWay() {
     let raf = 0
     let last = performance.now()
     let elapsed = 0
+    let heldByUs: HTMLVideoElement | null = null // a clip we paused, to resume later
+
+    const clipFor = (i: number) => document.querySelector<HTMLVideoElement>(`#${ROOT_ID} video[data-step="${i}"]`)
+
     resetRef.current = () => {
       elapsed = 0
       last = performance.now()
       if (barRef.current) barRef.current.style.transform = 'scaleX(0)'
     }
+    // 1 → 2 → … → 6 → back to 1, forever
+    const advance = () => {
+      const next = (activeRef.current + 1) % N
+      activeRef.current = next // set now, so an ended clip can't trigger twice
+      setActive(next)
+      resetRef.current()
+    }
+
     const tick = (now: number) => {
       const dt = now - last
       last = now
-      if (!pausedRef.current) {
+      const clip = clipFor(activeRef.current)
+      const hold = pausedRef.current || !inViewRef.current
+
+      if (hold) {
+        if (clip && !clip.paused) {
+          clip.pause()
+          heldByUs = clip
+        }
+      } else {
+        if (heldByUs) {
+          if (heldByUs === clip) heldByUs.play().catch(() => {})
+          heldByUs = null
+        }
         elapsed += dt
-        const p = Math.min(elapsed / stepAdvanceMs, 1)
-        if (barRef.current) barRef.current.style.transform = `scaleX(${p})`
-        if (p >= 1) {
-          elapsed = 0
-          setActive((i) => (i + 1) % N)
+        if (clip) {
+          // Steps with a clip advance when the clip ends; the bar follows it.
+          const d = clip.duration
+          if (Number.isFinite(d) && d > 0) {
+            if (barRef.current) barRef.current.style.transform = `scaleX(${Math.min(clip.currentTime / d, 1)})`
+            if (clip.ended || clip.currentTime >= d - 0.05) advance()
+          } else if (elapsed > 12000) {
+            advance() // safety: a clip that never loads can't stall the loop
+          }
+        } else {
+          // Photo / placeholder steps use the fixed timer.
+          const p = Math.min(elapsed / stepAdvanceMs, 1)
+          if (barRef.current) barRef.current.style.transform = `scaleX(${p})`
+          if (p >= 1) advance()
         }
       }
       raf = requestAnimationFrame(tick)
@@ -138,9 +194,24 @@ export default function SellEasyWay() {
   }, [])
 
   const go = (i: number) => {
+    if (i === activeRef.current) {
+      // re-clicking the current step replays its clip from the start
+      const clip = document.querySelector<HTMLVideoElement>(`#${ROOT_ID} video[data-step="${i}"]`)
+      if (clip) {
+        clip.currentTime = 0
+        if (!pausedRef.current) clip.play().catch(() => {})
+      }
+    }
+    activeRef.current = i
     setActive(i)
     resetRef.current()
     if (reducedRef.current) requestAnimationFrame(() => barRef.current && (barRef.current.style.transform = 'scaleX(1)'))
+  }
+
+  const togglePause = () => {
+    const next = !pausedRef.current
+    pausedRef.current = next
+    setPaused(next)
   }
 
   return (
@@ -148,10 +219,6 @@ export default function SellEasyWay() {
       id={ROOT_ID}
       aria-labelledby={`${ROOT_ID}-title`}
       className="flex min-h-screen items-center overflow-x-clip bg-white py-12 md:py-14"
-      onMouseEnter={() => (pausedRef.current = true)}
-      onMouseLeave={() => (pausedRef.current = false)}
-      onFocusCapture={() => (pausedRef.current = true)}
-      onBlurCapture={() => (pausedRef.current = false)}
     >
       <div className="mx-auto w-full max-w-[1320px] px-4 md:px-8">
         <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1fr)] lg:gap-16">
@@ -168,7 +235,7 @@ export default function SellEasyWay() {
                     <StepVisual index={i} active={i === active} />
                   </div>
                 ))}
-                <MediaOverlay index={active} />
+                <MediaOverlay index={active} paused={paused} onToggle={togglePause} />
               </div>
             </div>
           )}
@@ -238,7 +305,7 @@ export default function SellEasyWay() {
                     {isMobile && on && (
                       <div className="relative mb-4 aspect-[16/11] w-full overflow-hidden rounded-[22px] bg-ivory shadow-lifted">
                         <StepVisual index={i} active />
-                        <MediaOverlay index={i} />
+                        <MediaOverlay index={i} paused={paused} onToggle={togglePause} />
                       </div>
                     )}
                   </li>
