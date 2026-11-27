@@ -15,7 +15,7 @@ export default function Hero() {
     <section
       id="hero"
       aria-labelledby="hero-title"
-      className="relative h-[92svh] min-h-[560px] w-full overflow-hidden bg-ivory"
+      className="relative h-[92svh] min-h-[560px] w-full overflow-hidden bg-white"
     >
       <h1 id="hero-title" className="sr-only">
         {hero.headline} {hero.sub}
@@ -24,7 +24,7 @@ export default function Hero() {
       {film ? (
         <CinematicVideo sources={film} isHero fit="cover" />
       ) : (
-        <div className="absolute inset-0 bg-ivory" aria-hidden="true" />
+        <div className="absolute inset-0 bg-white" aria-hidden="true" />
       )}
     </section>
   )

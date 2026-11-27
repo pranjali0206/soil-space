@@ -29,9 +29,10 @@
   --ink-muted: #6a564a; /* 6.9 / 5.9 */
   --brown-line: #6a4a38; /* hairlines on brown */
 
-  /* --- The only gradients --- */
-  --ivory-fade: linear-gradient(180deg, #ffffff 0%, #fbf5e6 100%);
-  --ivory-band: linear-gradient(180deg, #ffffff 0%, #fbf5e6 28%, #fbf5e6 72%, #ffffff 100%);
+  /* Section backgrounds — now flat white across the whole site (was white→ivory).
+     Card/pill/input surfaces still use --ivory / --bg-warm and are unaffected. */
+  --ivory-fade: #ffffff;
+  --ivory-band: #ffffff;
 
   /* Text over film needs a wash; it is one flat tone, never a fade. */
   --scrim: rgba(59, 36, 23, 0.72);
