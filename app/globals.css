@@ -934,3 +934,30 @@ dialog.es-sheet[open] {
     transition: none;
   }
 }
+
+/* Earth Insights — one colour (brown) on white, so the focus ring goes brown too */
+#insights :focus-visible {
+  outline-color: var(--brown);
+}
+/* soft entrance when switching cities */
+.es-panel-in {
+  animation: es-fade-up 0.6s var(--ease-earth) both;
+}
+/* slow Ken Burns drift on the city photo */
+@keyframes es-kenburns {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.08);
+  }
+}
+.es-kenburns {
+  animation: es-kenburns 18s ease-in-out infinite alternate;
+}
+@media (prefers-reduced-motion: reduce) {
+  .es-panel-in,
+  .es-kenburns {
+    animation: none;
+  }
+}

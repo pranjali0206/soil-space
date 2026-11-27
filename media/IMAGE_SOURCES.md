@@ -23,3 +23,17 @@ Each was cropped to 5:4 and exported as WebP; originals are in `media/raw/proper
 ## Explore → Buy row
 
 Back to the Higgsfield clay renders (`public/images/explore/*.webp`, see `media/CREDIT_LEDGER.md`) at your request. The photo grid you supplied was removed from the site; its source stays in `media/raw/cards/buy-grid.png` and `scripts/split-grid.mjs` can split it again.
+
+## Earth Insights → city photos (added 2026-11-27)
+
+Pexels License (free commercial use, no attribution required — credited on the page anyway). `public/images/insights/*.webp`, 1200×800:
+
+| City | Pexels photo | Photographer |
+|---|---|---|
+| Delhi NCR | https://www.pexels.com/photo/29849577/ (Mughal pavilion at sunset) | Ashutosh Anand |
+| Mumbai MMR | https://www.pexels.com/photo/39969973/ (skyline across the sea) | Abhishek Biradar |
+| Bengaluru | https://www.pexels.com/photo/739987/ (Vidhana Soudha) | Vivek Chugh |
+| Pune | https://www.pexels.com/photo/15623165/ (Aga Khan Palace) | Charlie Heng |
+| Hyderabad | https://www.pexels.com/photo/16573687/ (Durgam Cheruvu bridge) | Jansher Chakkittammal |
+| Chennai | https://www.pexels.com/photo/8572308/ (aerial near Marina Beach) | MARI PANDY |
+| Kolkata | https://www.pexels.com/photo/28737040/ (Howrah Bridge at night) | Kuntal Biswas |
