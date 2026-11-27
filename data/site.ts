@@ -228,10 +228,10 @@ export const cardRows: CardRow[] = [
     tone: 'olive',
     cards: [
       { title: 'Homes under ₹1 Cr', image: '/images/explore/homes-under-1cr.webp', icon: 'Home', href: '/buy#under-1cr' },
-      { title: 'Premium homes', image: null, icon: 'Building2', href: '/buy#premium' },
-      { title: 'Luxury & Platinum', pill: 'Private', image: null, icon: 'Gem', href: '/platinum' },
-      { title: 'New projects', pill: 'New', image: null, icon: 'Sparkles', href: '/buy#new-projects' },
-      { title: 'Bank auction properties', image: null, icon: 'Landmark', href: '/invest#auctions' },
+      { title: 'Premium homes', image: '/images/explore/premium-homes.webp', icon: 'Building2', href: '/buy#premium' },
+      { title: 'Luxury & Platinum', pill: 'Private', image: '/images/explore/luxury-platinum.webp', icon: 'Gem', href: '/platinum' },
+      { title: 'New projects', pill: 'New', image: '/images/explore/new-projects.webp', icon: 'Sparkles', href: '/buy#new-projects' },
+      { title: 'Bank auction properties', image: '/images/explore/bank-auction.webp', icon: 'Landmark', href: '/invest#auctions' },
     ],
   },
   {
@@ -239,9 +239,9 @@ export const cardRows: CardRow[] = [
     title: 'Sell',
     tone: 'burgundy',
     cards: [
-      { title: 'Check value', image: null, icon: 'Calculator', href: '/sell#check-value' },
-      { title: 'Fix my papers', pill: 'Popular', image: null, icon: 'FileCheck', href: '/property-check#fix-papers' },
-      { title: 'Sell & upgrade', image: null, icon: 'ArrowUpRight', href: '/sell#upgrade' },
+      { title: 'Check value', image: '/images/explore/check-value.webp', icon: 'Calculator', href: '/sell#check-value' },
+      { title: 'Fix my papers', pill: 'Popular', image: '/images/explore/fix-papers.webp', icon: 'FileCheck', href: '/property-check#fix-papers' },
+      { title: 'Sell & upgrade', image: '/images/explore/sell-upgrade.webp', icon: 'ArrowUpRight', href: '/sell#upgrade' },
     ],
   },
   {
@@ -249,11 +249,11 @@ export const cardRows: CardRow[] = [
     title: 'Loans',
     tone: 'brown',
     cards: [
-      { title: 'Home loan', image: null, icon: 'Home', href: '/loans' },
-      { title: 'Loan against property', image: null, icon: 'Landmark', href: '/loans#lap' },
-      { title: 'Balance transfer', image: null, icon: 'ArrowLeftRight', href: '/loans#balance-transfer' },
+      { title: 'Home loan', image: '/images/explore/home-loan.webp', icon: 'Home', href: '/loans' },
+      { title: 'Loan against property', image: '/images/explore/loan-against-property.webp', icon: 'Landmark', href: '/loans#lap' },
+      { title: 'Balance transfer', image: '/images/explore/balance-transfer.webp', icon: 'ArrowLeftRight', href: '/loans#balance-transfer' },
       { title: 'Credit score', image: '/images/explore/credit-score.webp', icon: 'Gauge', href: '/loans#credit-score' },
-      { title: 'Home insurance', image: null, icon: 'Shield', href: '/loans#insurance' },
+      { title: 'Home insurance', image: '/images/explore/home-insurance.webp', icon: 'Shield', href: '/loans#insurance' },
     ],
   },
   {
