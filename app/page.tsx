@@ -11,7 +11,6 @@ import { faqs } from '@/data/faqs'
 import { hero } from '@/data/search'
 import Hero from '@/components/sections/Hero'
 import CategoryStrip from '@/components/sections/CategoryStrip'
-import TrustBar from '@/components/sections/TrustBar'
 
 // Below-the-fold sections ship as separate chunks (SSR kept) to spread hydration work
 const SellEasyWay = dynamic(() => import('@/components/sections/SellEasyWay'))
@@ -51,7 +50,6 @@ export default function Home() {
         <main id="main" tabIndex={-1} className="outline-none">
           <Hero />
           <CategoryStrip />
-          <TrustBar />
           <SellEasyWay />
           <Comparison />
           <TrustWhy />
