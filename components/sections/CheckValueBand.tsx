@@ -175,7 +175,7 @@ export default function CheckValueBand() {
                   </div>
 
                   <p className="mt-6 text-sm font-semibold text-ink">{copy.breakdownTitle}</p>
-                  <ul className="mt-3 space-y-4">
+                  <ul data-stagger className="mt-3 space-y-4">
                     {copy.rows.map((row) => (
                       <li key={row.id}>
                         <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5">
