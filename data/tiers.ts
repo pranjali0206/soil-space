@@ -9,6 +9,11 @@ export interface Tier {
   cta?: { label: string; href: string }
   /** Platinum only — brief §7.11 */
   privacyLine?: string
+  /** atmosphere photo for the card (public/images/tiers) — never an actual listing */
+  image: string
+  imageAlt: string
+  /** small visible note on the photo, e.g. "Illustrative image" / "AI-generated image" */
+  imageNote: string
 }
 
 export const tiersSection = {
@@ -26,6 +31,9 @@ export const tiers: Tier[] = [
     range: 'Up to ₹1 Cr',
     types: 'Flats, independent houses, small plots',
     service: 'Self-serve + dedicated expert',
+    image: '/images/tiers/silver-family.webp',
+    imageAlt: 'A family picking guavas in the garden of an apartment community',
+    imageNote: 'AI-generated image',
   },
   {
     id: 'gold',
@@ -34,6 +42,9 @@ export const tiers: Tier[] = [
     range: '₹1 Cr – ₹25 Cr',
     types: 'Villas, commercial units, larger land',
     service: 'Personal relationship manager',
+    image: '/images/tiers/gold-balcony.webp',
+    imageAlt: 'A furnished balcony looking out over a city skyline at dusk',
+    imageNote: 'Illustrative image',
   },
   {
     id: 'platinum',
@@ -43,6 +54,9 @@ export const tiers: Tier[] = [
     types: 'Large land parcels, agricultural land, buildings',
     service: 'Private deal team, NDA, invite-only',
     cta: { label: 'Request private access', href: '/platinum' },
+    image: '/images/tiers/platinum-estate.webp',
+    imageAlt: 'A large villa with terracotta roofs and a wide lawn among coconut palms',
+    imageNote: 'Illustrative image',
     privacyLine: 'Private · Invite-only · Under NDA',
   },
 ]
