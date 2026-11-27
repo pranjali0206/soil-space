@@ -650,7 +650,9 @@ dialog.es-sheet[open] {
   background: var(--brown);
 }
 .es-cursor-dot[data-mode='view'],
-.es-cursor-dot[data-mode='drag'] {
+.es-cursor-dot[data-mode='drag'],
+.es-cursor-dot[data-mode='field'],
+.es-cursor-ring[data-mode='field'] {
   opacity: 0;
 }
 .es-cursor-ring {

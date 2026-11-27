@@ -45,8 +45,10 @@ export default function CustomCursor() {
     }
     const onOver = (e: PointerEvent) => {
       const t = e.target as Element | null
-      const mode = t?.closest?.('[data-cursor]')?.getAttribute('data-cursor')
-      const m = mode === 'view' || mode === 'drag' ? mode : ''
+      // form fields keep the normal text cursor: the dot and ring step aside
+      const field = !!t?.closest?.('input, textarea, select, [contenteditable="true"]')
+      const mode = field ? 'field' : t?.closest?.('[data-cursor]')?.getAttribute('data-cursor')
+      const m = mode === 'view' || mode === 'drag' || mode === 'field' ? mode : ''
       r.dataset.mode = m
       d.dataset.mode = m
       if (label.current) label.current.textContent = m === 'view' ? 'View' : m === 'drag' ? 'Drag' : ''
