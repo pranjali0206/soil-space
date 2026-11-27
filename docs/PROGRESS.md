@@ -436,3 +436,11 @@ Your order: Hero (+ sticker strip) → Everything around your property (`CardRow
 - **Removed from the page:** `TrustWhy` ("…deserves an explanation"), `EarthInvest`, `CalculatorSuite`, `ConsciousCommitment`. Components kept in the repo.
 - **Kept although not in your list (awaiting your call):** the sticker strip (overlaps the hero), "Meet our experts" (after testimonials), and the Final CTA (leads into the footer).
 - **LAUNCH BLOCKER — testimonials:** `SHOW_REVIEWS` is now `true` but `data/stories.ts` still holds 3 SAMPLE quotes. Every card and the section carry a visible Sample tag. Replace them with real, consented stories, or set the flag back to `false`, before launch.
+
+### Later on 2026-11-27 · committed
+- **Hero:** Cars24-style split tried (`c267aaa`), then at your request back to the **pure film, uncropped** at its own aspect (16:9 / 9:16 phones), below the white header (`77397df`). The offer form (`HeroSearchCard`) is unused on the home page.
+- **House:** "Where would you like to begin?" is drawn as a house (burgundy roof, chimney, leaf in the gable) with the heading in the gable on desktop (`08d0ff0`).
+- **Explore:** Buy row = six full-photo cards split from your grid (`scripts/split-grid.mjs`, `bb26f6c`); Sell/Loans = Higgsfield clay renders; Property check = Pexels photos. Sources in `media/IMAGE_SOURCES.md`, spend in `media/CREDIT_LEDGER.md` (11.50 credits).
+- **How it works:** each clip plays to its end, then 6 → 1 loops; pause button instead of hover-pause (`b3ba5f9`).
+- **Premium motion (`2f72982`):** new **"The 24-hour promise"** section after the house — pinned 24-hour dial on desktop, plays once on phones — ending with the **only** donation line on the site ("Everything we earn from it goes to charity", Legal review). Site-wide word-by-word heading reveals (after window load), curtain photo reveals, a two-row text ribbon. No new dependencies.
+- **Open for you:** confirm the donation wording (what "earn" covers, which charity); real testimonials still a launch blocker; rights/model releases for supplied photos.
