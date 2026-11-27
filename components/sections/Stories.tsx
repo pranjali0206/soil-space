@@ -20,7 +20,7 @@ export default function Stories() {
         <h2
           id="stories-heading"
           data-reveal
-          className="font-heading mb-12 text-center text-[32px] leading-[1.08] font-bold text-brown md:text-[52px]"
+          className="es-sparkle es-sparkle-center font-heading mb-12 text-center text-[32px] leading-[1.08] font-bold text-brown md:text-[52px]"
         >
           {storiesSectionTitle}
         </h2>

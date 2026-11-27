@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next'
 import { Fraunces, Manrope } from 'next/font/google'
 import MotionProvider from '@/components/motion/MotionProvider'
 import MagneticEnhancer from '@/components/motion/MagneticEnhancer'
+import RippleEnhancer from '@/components/motion/RippleEnhancer'
 import JsonLd from '@/components/seo/JsonLd'
 import { site } from '@/data/site'
 import './globals.css'
@@ -92,6 +93,7 @@ export default function RootLayout({
         {children}
         <MotionProvider />
         <MagneticEnhancer />
+        <RippleEnhancer />
       </body>
     </html>
   )

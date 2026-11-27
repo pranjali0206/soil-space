@@ -15,7 +15,7 @@ export default function NRIBand() {
       <div className="mx-auto grid max-w-[1320px] gap-10 px-4 md:px-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-16">
         <div data-reveal>
           <p className="text-[12px] font-semibold tracking-[0.14em] text-olive uppercase">{nriDesk.eyebrow}</p>
-          <h2 id="nri-title" className="font-heading mt-4 text-[32px] leading-[1.08] font-bold text-brown md:text-[52px]">
+          <h2 id="nri-title" className="es-sparkle font-heading mt-4 text-[32px] leading-[1.08] font-bold text-brown md:text-[52px]">
             {nriDesk.heading}
           </h2>
           <p className="mt-4 max-w-lg text-base text-ink md:text-lg">{nriDesk.sub}</p>

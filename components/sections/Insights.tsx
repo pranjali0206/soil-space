@@ -18,7 +18,7 @@ export default function Insights() {
             <p className="text-[12px] font-semibold tracking-[0.14em] text-olive uppercase">{insightsSection.eyebrow}</p>
             <SampleTag label={insightsSection.sampleLabel} />
           </div>
-          <h2 id="insights-title" className="font-heading mt-4 text-[32px] leading-[1.08] font-bold text-brown md:text-[52px]">
+          <h2 id="insights-title" className="es-sparkle font-heading mt-4 text-[32px] leading-[1.08] font-bold text-brown md:text-[52px]">
             {insightsSection.title}
           </h2>
           <p className="mt-4 text-base text-ink-muted md:text-lg">{insightsSection.paragraph}</p>

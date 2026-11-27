@@ -92,7 +92,7 @@ export default function CheckValueBand() {
           <p className="text-[12px] font-semibold tracking-[0.14em] text-ivory uppercase">{copy.eyebrow}</p>
           <h2
             id="check-value-title"
-            className="font-heading mt-4 text-[34px] leading-[1.06] font-bold text-white md:text-[52px]"
+            className="es-sparkle es-sparkle-light font-heading mt-4 text-[34px] leading-[1.06] font-bold text-white md:text-[52px]"
           >
             {copy.heading}
           </h2>

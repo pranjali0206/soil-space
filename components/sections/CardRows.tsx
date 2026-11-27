@@ -55,6 +55,7 @@ function ExploreCard({ card, tone }: { card: CardRowCard; tone: CardRow['tone'] 
       href={card.href}
       data-cursor="view"
       data-tilt
+      data-ripple
       className="group relative block h-[232px] w-[248px] shrink-0 snap-start overflow-hidden rounded-[28px] border border-hairline bg-bg-warm p-6 hover:shadow-lifted md:w-[264px]"
     >
       <h3 className="font-heading relative max-w-[170px] text-[21px] leading-snug font-bold text-brown">{card.title}</h3>
@@ -98,7 +99,7 @@ export default function CardRows() {
       <div className="mx-auto max-w-[1320px] px-4 md:px-8">
         <div className="max-w-2xl" data-reveal>
           <p className="text-[12px] font-semibold tracking-[0.14em] text-olive uppercase">{exploreSection.eyebrow}</p>
-          <h2 id="explore-title" className="font-heading mt-4 text-[32px] leading-[1.08] font-bold text-brown md:text-[52px]">
+          <h2 id="explore-title" className="es-sparkle font-heading mt-4 text-[32px] leading-[1.08] font-bold text-brown md:text-[52px]">
             {exploreSection.heading}
           </h2>
         </div>

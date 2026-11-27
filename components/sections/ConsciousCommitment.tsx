@@ -71,7 +71,7 @@ export default function ConsciousCommitment() {
           <p className="text-[12px] font-semibold tracking-[0.14em] text-olive uppercase" data-reveal>
             {copy.eyebrow}
           </p>
-          <h2 id="commitment-heading" className="font-heading mt-4 text-[34px] leading-[1.06] font-bold text-brown md:text-[56px]" data-reveal>
+          <h2 id="commitment-heading" className="es-sparkle es-sparkle-center font-heading mt-4 text-[34px] leading-[1.06] font-bold text-brown md:text-[56px]" data-reveal>
             {copy.heading}
           </h2>
 

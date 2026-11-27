@@ -92,7 +92,7 @@ export default function TrustWhy() {
       <div className="mx-auto max-w-[1320px] px-4 md:px-8">
         <div className="relative z-20 mx-auto mb-10 max-w-2xl text-center md:mb-14" data-reveal>
           <p className="text-[12px] font-semibold tracking-[0.14em] text-olive uppercase">{whyStatement.eyebrow}</p>
-          <h2 id="why-title" className="font-heading mt-4 text-[32px] leading-[1.1] font-bold text-brown md:text-[52px]">
+          <h2 id="why-title" className="es-sparkle es-sparkle-center font-heading mt-4 text-[32px] leading-[1.1] font-bold text-brown md:text-[52px]">
             {whyStatement.heading}
           </h2>
           <p className="mx-auto mt-5 text-base leading-relaxed text-ink-muted md:text-lg">{whyStatement.sub}</p>

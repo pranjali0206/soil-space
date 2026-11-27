@@ -321,7 +321,7 @@ export default function CalculatorSuite() {
       <div className="mx-auto max-w-[1320px] px-4 md:px-8">
         <div className="max-w-2xl" data-reveal>
           <p className="text-[12px] font-semibold tracking-[0.14em] text-olive uppercase">{copy.eyebrow}</p>
-          <h2 id="calculators-title" className="font-heading mt-4 text-[32px] leading-[1.08] font-bold text-brown md:text-[52px]">
+          <h2 id="calculators-title" className="es-sparkle font-heading mt-4 text-[32px] leading-[1.08] font-bold text-brown md:text-[52px]">
             {copy.heading}
           </h2>
           <p className="mt-4 text-base text-ink-muted md:text-lg">{copy.sub}</p>

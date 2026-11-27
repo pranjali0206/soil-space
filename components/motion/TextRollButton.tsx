@@ -104,16 +104,19 @@ export default function TextRollButton({
     </>
   )
 
+  // Ripple on every pill button; plain text links stay quiet.
+  const ripple = isLink ? undefined : ''
+
   if (href) {
     return (
-      <Link href={href} className={classes} onClick={onClick} data-magnetic={magnetic ? '' : undefined}>
+      <Link href={href} className={classes} onClick={onClick} data-magnetic={magnetic ? '' : undefined} data-ripple={ripple}>
         {inner}
       </Link>
     )
   }
 
   return (
-    <button type={type} className={classes} onClick={onClick} data-magnetic={magnetic ? '' : undefined}>
+    <button type={type} className={classes} onClick={onClick} data-magnetic={magnetic ? '' : undefined} data-ripple={ripple}>
       {inner}
     </button>
   )

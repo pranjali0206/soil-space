@@ -152,7 +152,7 @@ export default function EarthInvest() {
         <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
           <div data-reveal>
             <p className="text-[12px] font-semibold tracking-[0.14em] text-olive uppercase">{investSection.eyebrow}</p>
-            <h2 id="invest-heading" className="font-heading mt-4 text-[34px] leading-[1.06] font-bold text-brown md:text-[56px]">
+            <h2 id="invest-heading" className="es-sparkle font-heading mt-4 text-[34px] leading-[1.06] font-bold text-brown md:text-[56px]">
               {investSection.heading}
             </h2>
             <p className="mt-4 max-w-xl text-base leading-relaxed text-ink-muted md:text-lg">{investSection.sub}</p>

@@ -61,7 +61,7 @@ export default function Comparison() {
             <p className="text-[12px] font-semibold tracking-[0.14em] text-ink-muted uppercase">{comparisonIntro.eyebrow}</p>
             <h2
               id="comparison-heading"
-              className="font-heading mt-3 text-[clamp(2rem,4.2vw,3rem)] leading-[1.04] font-bold text-brown"
+              className="es-sparkle font-heading mt-3 text-[clamp(2rem,4.2vw,3rem)] leading-[1.04] font-bold text-brown"
             >
               {comparisonIntro.heading}
             </h2>

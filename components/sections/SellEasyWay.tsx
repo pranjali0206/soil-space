@@ -176,7 +176,7 @@ export default function SellEasyWay() {
           {/* RIGHT: the step list */}
           <div className="lg:order-2" data-reveal data-reveal-delay="0.1">
             <p className="text-[12px] font-semibold tracking-[0.14em] text-olive uppercase">{sellSectionEyebrow}</p>
-            <h2 id={`${ROOT_ID}-title`} className="font-heading mt-3 text-[clamp(1.9rem,3.8vw,2.75rem)] leading-[1.04] font-bold text-brown">
+            <h2 id={`${ROOT_ID}-title`} className="es-sparkle font-heading mt-3 text-[clamp(1.9rem,3.8vw,2.75rem)] leading-[1.04] font-bold text-brown">
               {sellSectionTitle}
             </h2>
             <p className="mt-3 max-w-[52ch] text-[15px] leading-relaxed text-ink-muted md:text-base">{sellSectionIntro}</p>
@@ -192,7 +192,8 @@ export default function SellEasyWay() {
                       onClick={() => go(i)}
                       aria-current={on ? 'step' : undefined}
                       aria-expanded={on}
-                      className="group flex w-full items-start gap-3.5 py-2.5 text-left md:py-3"
+                      data-ripple
+                      className="group relative flex w-full items-start gap-3.5 rounded-xl py-2.5 text-left md:py-3"
                     >
                       <span
                         className={cn(

@@ -28,7 +28,7 @@ export default function CategoryStrip() {
         style={{ animationDelay: '0.35s' }}
       >
         <div className="px-5 pt-7 text-center md:px-10 md:pt-10">
-          <h2 id="category-strip-heading" className="font-heading text-[26px] leading-tight font-bold text-brown md:text-[34px]">
+          <h2 id="category-strip-heading" className="es-sparkle es-sparkle-center font-heading text-[26px] leading-tight font-bold text-brown md:text-[34px]">
             {categoryStripIntro.heading}
           </h2>
           <p className="mx-auto mt-3 max-w-2xl text-[15px] leading-relaxed text-ink-muted md:text-base">{categoryStripIntro.sub}</p>
@@ -37,7 +37,7 @@ export default function CategoryStrip() {
         <ul className="mt-6 flex snap-x snap-mandatory gap-2 overflow-x-auto px-4 pt-3 pb-6 [scrollbar-width:none] md:mt-8 md:grid md:snap-none md:grid-cols-8 md:gap-1 md:overflow-visible md:px-6 md:pb-8 [&::-webkit-scrollbar]:hidden">
           {categoryTabs.map((tab, i) => (
             <li key={tab.id} className="es-fade-up shrink-0 snap-start" style={{ animationDelay: `${0.45 + i * 0.06}s` }}>
-              <Link href={tab.href} className="es-lift group flex w-[92px] flex-col items-center gap-2.5 rounded-[24px] px-1 py-1 md:w-auto">
+              <Link href={tab.href} data-ripple className="es-lift group relative flex w-[92px] flex-col items-center gap-2.5 rounded-[24px] px-1 py-1 md:w-auto">
                 <span className="relative flex h-[76px] w-[76px] items-center justify-center rounded-[24px] border border-hairline bg-white md:h-[84px] md:w-[84px]">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img

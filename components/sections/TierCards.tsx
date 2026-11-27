@@ -75,7 +75,7 @@ export default function TierCards() {
       <div className="mx-auto max-w-[1320px] px-4 md:px-8">
         <div className="mx-auto mb-12 max-w-2xl text-center md:mb-16" data-reveal>
           <p className="text-[12px] font-semibold tracking-[0.14em] text-olive uppercase">{tiersSection.eyebrow}</p>
-          <h2 id="tiers-title" className="font-heading mt-4 text-[32px] leading-[1.08] font-bold text-brown md:text-[52px]">
+          <h2 id="tiers-title" className="es-sparkle es-sparkle-center font-heading mt-4 text-[32px] leading-[1.08] font-bold text-brown md:text-[52px]">
             {tiersSection.heading}
           </h2>
           <p className="mt-4 text-base text-ink-muted md:text-lg">{tiersSection.sub}</p>
