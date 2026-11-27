@@ -67,9 +67,9 @@ function TimeCard({
           </span>
           {time !== '--:--' &&
             (day ? (
-              <Sun className="h-4 w-4 text-olive md:h-5 md:w-5" strokeWidth={2} aria-label="daytime" />
+              <Sun className="h-4 w-4 text-olive md:h-5 md:w-5" strokeWidth={2} role="img" aria-label="daytime" />
             ) : (
-              <Moon className="h-4 w-4 text-brown md:h-5 md:w-5" strokeWidth={2} aria-label="night-time" />
+              <Moon className="h-4 w-4 text-brown md:h-5 md:w-5" strokeWidth={2} role="img" aria-label="night-time" />
             ))}
         </span>
         <span className="mt-1 block truncate text-[12px] text-ink-muted md:text-[14px]">{sub}</span>
