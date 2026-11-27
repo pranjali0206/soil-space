@@ -40,15 +40,17 @@ export default function PromiseClock() {
   const words = promiseSection.headline.split(' ')
 
   return (
-    <section id={ROOT_ID} aria-labelledby={`${ROOT_ID}-title`} className="relative overflow-hidden bg-white lg:flex lg:h-svh lg:items-center">
-      <div className="mx-auto grid w-full max-w-[1320px] items-center gap-10 px-4 py-20 md:px-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16 lg:py-0">
-        {/* Words + steps */}
-        <div>
-          <p className="text-[12px] font-semibold tracking-[0.14em] text-olive uppercase">{promiseSection.eyebrow}</p>
+    <section id={ROOT_ID} aria-labelledby={`${ROOT_ID}-title`} className="relative flex h-svh items-center overflow-hidden bg-white">
+      {/* Phones: headline → dial → steps, all inside one screen (the section pins).
+          Desktop: headline + steps on the left, the dial on the right. */}
+      <div className="mx-auto grid w-full max-w-[1320px] items-center gap-y-4 px-4 md:px-8 lg:grid-cols-[1.05fr_0.95fr] lg:grid-rows-[auto_auto] lg:gap-x-16 lg:gap-y-0">
+        {/* Headline */}
+        <div className="lg:col-start-1 lg:row-start-1 lg:self-end">
+          <p className="text-[11px] font-semibold tracking-[0.14em] text-olive uppercase sm:text-[12px]">{promiseSection.eyebrow}</p>
           <h2
             id={`${ROOT_ID}-title`}
             data-nosplit
-            className="es-sparkle font-heading mt-4 text-[clamp(36px,8vw,44px)] leading-[1.04] font-bold tracking-[-0.02em] text-brown [text-wrap:balance] md:text-[56px] lg:text-[clamp(48px,4.4vw,68px)]"
+            className="es-sparkle font-heading mt-2 text-[clamp(26px,7.4vw,34px)] leading-[1.04] sm:mt-4 md:text-[52px] font-bold tracking-[-0.02em] text-brown [text-wrap:balance] lg:text-[clamp(48px,4.4vw,68px)]"
           >
             {words.map((w, i) => (
               <span key={i}>
@@ -59,37 +61,48 @@ export default function PromiseClock() {
               </span>
             ))}
           </h2>
-          <p className="mt-4 max-w-[46ch] text-[15px] leading-relaxed text-ink-muted md:text-base">{promiseSection.qualifier}</p>
+          <p className="mt-2 max-w-[46ch] text-[13px] leading-relaxed text-ink-muted sm:mt-4 sm:text-[15px] md:text-base">{promiseSection.qualifier}</p>
           <LegalReviewTag className="mt-2" />
+        </div>
 
-          <ol className="mt-7 max-w-xl">
+        {/* Steps + the donation line */}
+        <div className="lg:col-start-1 lg:row-start-2 lg:self-start">
+          <ol className="grid max-w-xl grid-cols-2 gap-2 lg:mt-7 lg:block">
             {promiseSection.steps.map((s, i) => (
-              <li key={s.title} data-step data-on="" className="group flex gap-4 border-b border-hairline py-3 last:border-b-0">
-                <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-2 border-hairline text-[13px] font-bold text-ink-muted tabular-nums transition-colors duration-300 group-data-[on]:border-olive group-data-[on]:bg-olive group-data-[on]:text-white motion-reduce:transition-none">
+              <li
+                key={s.title}
+                data-step
+                data-on=""
+                className="group flex items-center gap-2.5 rounded-xl border border-hairline px-2.5 py-2 lg:items-start lg:gap-4 lg:rounded-none lg:border-x-0 lg:border-t-0 lg:px-0 lg:py-3 lg:last:border-b-0"
+              >
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border-2 border-hairline text-[12px] font-bold text-ink-muted tabular-nums transition-colors duration-300 group-data-[on]:border-olive group-data-[on]:bg-olive group-data-[on]:text-white motion-reduce:transition-none lg:mt-0.5 lg:h-8 lg:w-8 lg:text-[13px]">
                   {i + 1}
                 </span>
-                <div>
-                  <p className="font-heading text-[19px] leading-snug font-bold text-ink-muted transition-colors duration-300 group-data-[on]:text-brown motion-reduce:transition-none">
+                <div className="min-w-0">
+                  <p className="font-heading text-[14px] leading-tight font-bold sm:text-[16px] lg:text-[19px] lg:leading-snug text-ink-muted transition-colors duration-300 group-data-[on]:text-brown motion-reduce:transition-none">
                     {s.title}
                   </p>
-                  <p className="text-[14px] leading-relaxed text-ink-muted">{s.text}</p>
+                  <p className="hidden text-[14px] leading-relaxed text-ink-muted lg:block">{s.text}</p>
                 </div>
               </li>
             ))}
           </ol>
 
           {/* The one place the donation is mentioned */}
-          <p data-giving className="mt-6 flex max-w-xl items-center gap-3">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-burgundy text-white">
+          <p data-giving className="mt-4 flex max-w-xl items-center gap-3 lg:mt-6">
+            <span className="flex h-9 w-9 shrink-0 lg:h-10 lg:w-10 items-center justify-center rounded-full bg-burgundy text-white">
               <HandHeart className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
             </span>
-            <span className="font-heading text-[18px] leading-snug text-brown italic md:text-[20px]">{promiseSection.giving}</span>
+            <span className="font-heading text-[15px] leading-snug text-brown italic sm:text-[18px] md:text-[20px]">{promiseSection.giving}</span>
             <LegalReviewTag />
           </p>
         </div>
 
-        {/* The dial */}
-        <div className="relative mx-auto w-full max-w-[300px] sm:max-w-[400px] lg:max-w-[480px]" aria-hidden="true">
+        {/* The dial — sized to the screen height on phones so the whole scene fits one screen */}
+        <div
+          className="relative row-start-2 mx-auto w-[min(62vw,32svh)] sm:w-[min(52vw,36svh)] lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:w-full lg:max-w-[480px] lg:self-center"
+          aria-hidden="true"
+        >
           <svg viewBox="0 0 400 400" className="block h-auto w-full">
             {/* slow-turning outer dots — a quiet sign of life */}
             <circle cx={C} cy={C} r="188" fill="none" className="es-spin-slow stroke-hairline" strokeWidth="2" strokeDasharray="1.5 11" strokeLinecap="round" />

@@ -9,8 +9,8 @@ const STEP_AT = [0.03, 0.5, 0.78, 0.985]
 /**
  * Drives "The 24-hour promise". The section is server-rendered finished; this
  * rewinds it to hour 00 and replays it:
- *   ≥1024px  pinned, scrubbed by scroll over ~1.8 screens
- *   <1024px  no pin; plays once (~3s) when the section scrolls into view
+ *   every size: pinned and scrubbed by scroll — ~1.8 screens on desktop,
+ *   ~1.5 on phones (the phone layout is built to fit one screen, so it can pin)
  * Reduced motion: useScrollScene never runs, so the finished state stays.
  */
 export default function PromiseClockScene({ rootId }: { rootId: string }) {
@@ -37,7 +37,7 @@ export default function PromiseClockScene({ rootId }: { rootId: string }) {
       steps.forEach((s, i) => (state.p >= STEP_AT[i] ? s.setAttribute('data-on', '') : s.removeAttribute('data-on')))
     }
 
-    const build = (scrub: boolean) => {
+    const build = (distance: string) => {
       gsap.set(words, { opacity: 0.14 })
       const len = Number(ring.dataset.len)
       gsap.set(ring, { attr: { 'stroke-dashoffset': len } })
@@ -48,29 +48,26 @@ export default function PromiseClockScene({ rootId }: { rootId: string }) {
 
       const tl = gsap.timeline({
         defaults: { ease: 'none' },
-        scrollTrigger: scrub
-          ? { trigger: el, start: 'top top', end: '+=180%', pin: true, scrub: 0.6, anticipatePin: 1 }
-          : { trigger: el, start: 'top 65%', once: true },
+        scrollTrigger: { trigger: el, start: 'top top', end: `+=${distance}`, pin: true, scrub: 0.6, anticipatePin: 1 },
       })
       tl.to(words, { opacity: 1, duration: 0.08, stagger: 0.045 }, 0)
         .to(ring, { attr: { 'stroke-dashoffset': 0 }, duration: 1 }, 0)
         .to(hand, { rotation: 360, duration: 1 }, 0)
         .to(state, { p: 1, duration: 1, onUpdate: render }, 0)
         .to(giving, { opacity: 1, y: 0, duration: 0.1, ease: 'power2.out' }, 0.92)
-      if (!scrub) tl.timeScale(1 / 3) // ~3s on phones
       return tl
     }
 
     const mm = gsap.matchMedia()
     mm.add('(min-width: 1024px)', () => {
-      const tl = build(true)
+      const tl = build('180%')
       return () => {
         tl.scrollTrigger?.kill()
         tl.kill()
       }
     })
     mm.add('(max-width: 1023.98px)', () => {
-      const tl = build(false)
+      const tl = build('150%')
       return () => {
         tl.scrollTrigger?.kill()
         tl.kill()
