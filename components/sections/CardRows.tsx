@@ -68,7 +68,11 @@ function ExploreCard({ card, tone }: { card: CardRowCard; tone: CardRow['tone'] 
       {/* Clay cut-out render (Cars24-style, bottom-right); a drawn line icon until one exists */}
       <div className="absolute right-4 bottom-4 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.06]">
         {card.image ? (
+          card.photo ? (
+          <Image src={card.image} alt="" width={140} height={112} sizes="(min-width: 768px) 140px, 120px" className="h-[96px] w-[120px] rounded-2xl border border-hairline object-cover md:h-[112px] md:w-[140px]" />
+        ) : (
           <Image src={card.image} alt="" width={132} height={136} sizes="(min-width: 768px) 132px, 120px" className="h-[124px] w-[120px] object-contain object-right-bottom md:h-[136px] md:w-[132px]" />
+        )
         ) : (
           <span
             data-draw

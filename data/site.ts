@@ -8,6 +8,8 @@ export interface CardRowCard {
   pill?: string
   /** clay cut-out render (public/images/explore/*.webp, transparent) — null shows the line icon */
   image: string | null
+  /** true for a real photo (shown as a rounded tile) rather than a transparent clay render */
+  photo?: boolean
   /** line icon drawn as placeholder art while `image` is null */
   icon: string
   href: string
@@ -261,11 +263,11 @@ export const cardRows: CardRow[] = [
     title: 'Property check',
     tone: 'olive',
     cards: [
-      { title: 'Title report', image: null, icon: 'FileSearch', href: '/property-check#title' },
-      { title: 'Encumbrance check', image: null, icon: 'ShieldCheck', href: '/property-check#encumbrance' },
-      { title: 'Land records / namantaran status', image: null, icon: 'ScrollText', href: '/property-check#land-records' },
-      { title: 'RERA project check', pill: 'New', image: null, icon: 'BadgeCheck', href: '/property-check#rera' },
-      { title: 'Property tax & dues', image: null, icon: 'Receipt', href: '/legal#dues' },
+      { title: 'Title report', image: '/images/explore/pc-title-report.webp', photo: true, icon: 'FileSearch', href: '/property-check#title' },
+      { title: 'Encumbrance check', image: '/images/explore/pc-encumbrance.webp', photo: true, icon: 'ShieldCheck', href: '/property-check#encumbrance' },
+      { title: 'Land records / namantaran status', image: '/images/explore/pc-land-records.webp', photo: true, icon: 'ScrollText', href: '/property-check#land-records' },
+      { title: 'RERA project check', pill: 'New', image: '/images/explore/pc-rera.webp', photo: true, icon: 'BadgeCheck', href: '/property-check#rera' },
+      { title: 'Property tax & dues', image: '/images/explore/pc-property-tax.webp', photo: true, icon: 'Receipt', href: '/legal#dues' },
     ],
   },
 ]
