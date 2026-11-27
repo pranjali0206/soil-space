@@ -47,21 +47,20 @@ export default function FinalCTA() {
         </>
       )}
 
-      <div className="mx-auto max-w-[1320px] px-4 pt-24 pb-32 text-center md:px-8 md:pt-40 md:pb-48">
-        <p className={`text-[12px] font-semibold tracking-[0.14em] uppercase ${film ? 'text-ivory' : 'text-olive'}`} data-reveal>
+      <div data-stagger className="mx-auto max-w-[1320px] px-4 pt-24 pb-32 text-center md:px-8 md:pt-40 md:pb-48">
+        <p className={`text-[12px] font-semibold tracking-[0.14em] uppercase ${film ? 'text-ivory' : 'text-olive'}`}>
           {finalCta.eyebrow}
         </p>
         <h2
           id="final-cta-heading"
-          data-reveal
           className={`font-heading mx-auto mt-5 max-w-4xl text-[40px] leading-[1.04] font-bold md:text-[72px] lg:text-[84px] ${film ? '' : 'es-sparkle es-sparkle-center'}`}
         >
           {finalCta.heading}
         </h2>
-        <p className={`mx-auto mt-5 max-w-xl text-base md:text-lg ${film ? 'text-white' : 'text-ink-muted'}`} data-reveal>
+        <p className={`mx-auto mt-5 max-w-xl text-base md:text-lg ${film ? 'text-white' : 'text-ink-muted'}`}>
           {finalCta.sub}
         </p>
-        <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row" data-reveal>
+        <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
           <TextRollButton href={finalCta.primary.href} size="lg" arrow magnetic>
             {finalCta.primary.label}
           </TextRollButton>
