@@ -1,17 +1,23 @@
 import Link from 'next/link'
-import { Building2, FileSearch, Globe, HandCoins, Home, Landmark, Stamp, TrendingUp, type LucideIcon } from 'lucide-react'
-import { cn } from '@/lib/utils'
 import { categoryTabs, categoryStripIntro } from '@/data/categories'
 
-const TONE = { burgundy: 'bg-burgundy', olive: 'bg-olive', brown: 'bg-brown' } as const
-
-const ICONS: Record<string, LucideIcon> = { Building2, FileSearch, Globe, HandCoins, Home, Landmark, Stamp, TrendingUp }
+/** Clay 3D stickers (public/icons). NRI borrows the house sticker. */
+const STICKERS: Record<string, string> = {
+  sell: '/icons/sell.png',
+  buy: '/icons/buy.png',
+  invest: '/icons/invest.png',
+  commercial: '/icons/commercial.png',
+  loans: '/icons/loans.png',
+  'property-check': '/icons/property-check.png',
+  legal: '/icons/legal.png',
+  nri: '/icons/home.png',
+}
 
 /**
- * Brief §7.3 — the category strip rises from the hero's bottom edge and
- * overlaps it by 48px. Eight line icons, each on a solid brown, burgundy or
- * olive tile, lifting 6px on hover. A swipe row with scroll-snap on mobile. Server component:
- * entrance and hover are CSS only.
+ * Brief §7.3 — the category strip rises from the hero's bottom edge and overlaps
+ * it. Eight soft clay 3D stickers, each on a clean white tile, lifting 6px on
+ * hover. A swipe row with scroll-snap on mobile. Server component: entrance and
+ * hover are CSS only.
  */
 export default function CategoryStrip() {
   return (
@@ -22,42 +28,26 @@ export default function CategoryStrip() {
         style={{ animationDelay: '0.35s' }}
       >
         <div className="px-5 pt-7 text-center md:px-10 md:pt-10">
-          <h2
-            id="category-strip-heading"
-            className="font-heading text-[26px] leading-tight font-bold text-brown md:text-[34px]"
-          >
+          <h2 id="category-strip-heading" className="font-heading text-[26px] leading-tight font-bold text-brown md:text-[34px]">
             {categoryStripIntro.heading}
           </h2>
-          <p className="mx-auto mt-3 max-w-2xl text-[15px] leading-relaxed text-ink-muted md:text-base">
-            {categoryStripIntro.sub}
-          </p>
+          <p className="mx-auto mt-3 max-w-2xl text-[15px] leading-relaxed text-ink-muted md:text-base">{categoryStripIntro.sub}</p>
         </div>
 
-        <ul
-          className={cn(
-            'mt-6 flex snap-x snap-mandatory gap-2 overflow-x-auto px-4 pt-3 pb-6 md:mt-8 md:grid md:snap-none md:grid-cols-8 md:gap-1 md:overflow-visible md:px-6 md:pb-8',
-            '[scrollbar-width:none] [&::-webkit-scrollbar]:hidden'
-          )}
-        >
-          {categoryTabs.map((tab, i) => {
-            const Icon = ICONS[tab.icon] ?? Home
-            return (
-            <li
-              key={tab.id}
-              className="es-fade-up shrink-0 snap-start"
-              style={{ animationDelay: `${0.45 + i * 0.06}s` }}
-            >
-              <Link
-                href={tab.href}
-                className="es-lift group flex w-[92px] flex-col items-center gap-2.5 rounded-[24px] px-1 py-1 md:w-auto"
-              >
-                <span
-                  className={cn(
-                    'relative flex h-[76px] w-[76px] items-center justify-center rounded-[24px] md:h-[84px] md:w-[84px]',
-                    TONE[tab.tone]
-                  )}
-                >
-                  <Icon className="h-8 w-8 text-white md:h-9 md:w-9" strokeWidth={1.5} aria-hidden="true" />
+        <ul className="mt-6 flex snap-x snap-mandatory gap-2 overflow-x-auto px-4 pt-3 pb-6 [scrollbar-width:none] md:mt-8 md:grid md:snap-none md:grid-cols-8 md:gap-1 md:overflow-visible md:px-6 md:pb-8 [&::-webkit-scrollbar]:hidden">
+          {categoryTabs.map((tab, i) => (
+            <li key={tab.id} className="es-fade-up shrink-0 snap-start" style={{ animationDelay: `${0.45 + i * 0.06}s` }}>
+              <Link href={tab.href} className="es-lift group flex w-[92px] flex-col items-center gap-2.5 rounded-[24px] px-1 py-1 md:w-auto">
+                <span className="relative flex h-[76px] w-[76px] items-center justify-center rounded-[24px] border border-hairline bg-white md:h-[84px] md:w-[84px]">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={STICKERS[tab.id] ?? '/icons/home.png'}
+                    alt=""
+                    width={72}
+                    height={72}
+                    loading="lazy"
+                    className="h-[64px] w-[64px] object-contain md:h-[72px] md:w-[72px]"
+                  />
                   {tab.badge && (
                     <span className="absolute -top-2 -right-2 rounded-full border-2 border-white bg-olive px-2 py-0.5 text-[10px] font-bold whitespace-nowrap text-white">
                       {tab.badge}
@@ -69,8 +59,7 @@ export default function CategoryStrip() {
                 </span>
               </Link>
             </li>
-            )
-          })}
+          ))}
         </ul>
       </nav>
     </div>
