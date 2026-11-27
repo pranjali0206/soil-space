@@ -5,7 +5,9 @@
 
 ## Current phase
 
-**Phase 5 (Polish and verify) — complete and committed.** Every pass in brief §12 has run. Two items cannot close yet: contrast over video (no films exist) and Lighthouse 90+ (see the Phase 5 log). Phase 3 (Higgsfield) is the only phase not started; it waits on Q8.
+**Phase 5 (Polish and verify) — complete and committed.** Every pass in brief §12 has run. Two items cannot close yet: contrast over video and Lighthouse 90+ (see the Phase 5 log). Phase 3 (Higgsfield) is the only phase not started; it waits on Q8.
+
+**Then a user-directed design iteration (2026-11-25 → 27), committed — see its log at the end.** It overrides parts of the brief at your request: flat white background everywhere, a text-free full-bleed video hero (your own clip), one-screen §5 and §6, the trust bar removed, and on-brand polish effects.
 
 **Exact next step:** Phase 3, Higgsfield, once you answer Q8 (route, unlimited images or not, credit budget as a number). After the films land: the over-video contrast pass (12 frames per film), then a final Lighthouse median of 3.
 
@@ -25,10 +27,10 @@ Low-memory note: if a build dies with "memory allocation failed", the machine is
 - **Rendering:** static SSG for every page; `/api/lead` is the only dynamic route.
 - **shadcn/ui here wraps Base UI, not Radix.** Triggers take `render={...}` not `asChild`; Accordion takes `multiple={false}` not `type="single" collapsible`.
 - **Git:** initialised. Baseline `c11d499`. **Commit at the end of every phase** (your standing instruction); local only, never pushed.
-- **Tokens: EARTH SOLID (2026-11-25, replaces EARTH BRIGHT).** `app/globals.css`. Backgrounds are pure white or a white → ivory fade (`.es-ivory-band`, `.es-ivory-fade` — the only gradients on the site). Colours are dark brown `#3B2417`, burgundy `#7A1B2E` (the one action colour; hover `#5E1222`) and olive `#5D6C20` (verified, success, focus, charts), **flat solid fills only**: no gradients, blur, glow, grain, sheen, blurred shadow or `/opacity` washes. Tailwind names: `bg`, `bg-warm`, `ivory`, `hairline`, `input-border`, `ink`, `ink-muted`, `brown`, `brown-line`, `burgundy`, `burgundy-deep`, `olive`, `scrim`. The v1 aliases and all EARTH BRIGHT names are gone.
+- **Tokens: EARTH SOLID (2026-11-25, replaces EARTH BRIGHT).** `app/globals.css`. Backgrounds are **flat white on every section** since 2026-11-27 (`--ivory-band` / `--ivory-fade` now resolve to `#ffffff`; card, pill and input surfaces keep `--ivory` / `--bg-warm`). Colours are dark brown `#3B2417`, burgundy `#7A1B2E` (the one action colour; hover `#5E1222`) and olive `#5D6C20` (verified, success, focus, charts), **flat solid fills only**: no gradients, blur, glow, grain, sheen, blurred shadow or `/opacity` washes. Tailwind names: `bg`, `bg-warm`, `ivory`, `hairline`, `input-border`, `ink`, `ink-muted`, `brown`, `brown-line`, `burgundy`, `burgundy-deep`, `olive`, `scrim`. The v1 aliases and all EARTH BRIGHT names are gone.
 - **Motion:** `components/motion/MotionProvider.tsx` dynamic-imports GSAP + ScrollTrigger + Lenis on the first idle callback. GSAP's ticker drives Lenis; `lenis.on('scroll', ScrollTrigger.update)`; `gsap.matchMedia()` splits desktop/mobile; reduced motion skips it entirely. Any element with `data-reveal` (optional `data-reveal-delay`, `data-reveal-y`) gets a one-time rise. framer-motion is still used by the v1 sections until each act migrates them.
 - **CTA system:** `components/motion/TextRollButton.tsx` — `solid` (primary, burgundy), `outline-ivory` (premium, Platinum only), `outline-brown` (secondary), `link` (tertiary), plus `white` / `outline-white` for over-video.
-- **Video:** `components/media/CinematicVideo.tsx` per §9.7. Hero media is `hero.media` in `data/search.ts` — `null` until Phase 3.
+- **Video:** `components/media/CinematicVideo.tsx` per §9.7 (now `autoPlay`s — before, `play()` ran before the `<video>` mounted). Hero media is `hero.media` in `data/search.ts`, set to **your own film** in `public/media/video/hero/` (H.264 + VP9, desktop + 9:16 mobile, AVIF/WebP poster). The 51 MB HEVC source in `_legacy-vite/src/assets/` is left untracked. §5 step clips are in `public/videos/sell/` (mapped in `data/sellFlow.ts`).
 - **Forms:** `components/forms/FormParts.tsx` (TextField, SelectField, Honeypot), `components/forms/ConsentBlock.tsx` (DPDP, two unticked boxes), `lib/lead.ts` (one validator for browser + server), `app/api/lead/route.ts` (stub: validates, honeypot, Turnstile when configured, 5/min/IP rate limit, **stores nothing**, logs no personal data). Consent copy: `data/legal.ts` (Sample).
 - **Flags:** `lib/flags.ts` — `SHOW_REVIEWS = false`, `SHOW_AI_ASSISTANT = false`. Both are wired.
 - **Markers:** `components/ui/SampleTag.tsx` — `<SampleTag />` (visible everywhere) and `<LegalReviewTag />` (dev builds only).
@@ -406,3 +408,25 @@ Performance did not move, as expected: Phase 2 adds foundations but does not yet
   - All suites pass: Act 1 42/42, Act 2 26/26, Act 3 21/21, Act 4 18/18, Act 5 28/28, a11y 14/14, cross-browser 18/18, and visibility 107/107 at 1440 and 390.
   - npm audit: production 0, all dependencies 4 moderate (unchanged).
   - Act 1's lead submit failed once on a cold server. Its 800 ms wait can be shorter than the API route's first response; it passed on the re-run. That's a test timing flake, not a site bug.
+
+### Design iteration (user-directed) · 2026-11-25 → 27 · complete, committed
+Each item below was your explicit request; together they override parts of the brief.
+
+| Commit | Change |
+|---|---|
+| `b9d0298` | §5 "Sell your property the easy way" rebuilt as Opendoor's one-screen stepper: auto-advancing step list (active step expands with a filling timer bar, clickable, pauses on hover/focus) beside a media panel that swaps per step. Family photo saved to `public/images/polaroid-family.jpg`. |
+| `b9980ff` | Your 4 clips wired to steps 1–4 (`public/videos/sell/`); step 5 placeholder, step 6 the family photo. Active clip plays, others pause/rewind. |
+| `b53443c` | Your hero film transcoded (HEVC 52 MB → H.264/VP9, ≤2 MB desktop, ≤1 MB mobile, 110 KB AVIF poster) and set as `hero.media`. `CinematicVideo` autoplay bug fixed. Comparison polaroid now shows the family photo. |
+| `ea14a55` | Hero: pure full-bleed video — headline, kicker, subhead and search card removed (your pick); sr-only `<h1>` kept for SEO. |
+| `92fcf57` | §6 "An offer today, not in months" condensed to one screen: race clock, "We handle the hard parts" bento, fee card, paragraphs and closing line removed; compact Earth Spaces vs Traditional card. |
+| `c7c4ea9` | Category strip uses the clay sticker PNGs again (NRI borrows the house). |
+| `11d07a0` | Whole-site background flat white. |
+| `21ad7a9` | Trust bar removed from the page (component + data kept). |
+| `eb4ba7c` | Mobile §5: the active step's clip plays inline under its text. |
+| `a4cf26e` | On-brand polish (you chose this over a generic neon/gradient template): ripple on CTAs/tiles/cards/steps, hairline grid floor + cream wave band in the Final CTA, twinkling sparkle line under every main heading, all stopped under reduced motion. Short-viewport padding keeps §5/§6 one screen. |
+
+**Standing constraint:** §5 and §6 must each be exactly one screen on desktop — verified at 1920×1080, 1440×900, 1280×800 and 1366×768. Re-measure after any edit to them.
+
+**Not re-run this iteration:** the full act 1–5 interaction suites (they live in a wiped scratchpad and assert the old hero, race clock and trust bar, so they'd need rewriting), Lighthouse, and the over-video contrast pass. Each change was checked with tsc, ESLint, a production build and targeted Playwright checks (0 console errors).
+
+**Superseded by this iteration:** the hero search card, `StepSync.tsx` (deleted), `RaceClock.tsx` (unused), `TrustBar.tsx` (unused), `HeroSearchCard.tsx` (unused).
